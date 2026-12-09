@@ -1,0 +1,11 @@
+[general]
+name=Estrato Geología
+description=Importa estaciones geológicas, fotos y notas de voz de Estrato Geología a un GeoPackage.
+version=1.12.0
+qgisMinimumVersion=3.34
+qgisMaximumVersion=4.99
+author=Henry Conteron
+email=
+about=Importación de paquetes de campo y recepción desde una carpeta local sincronizada con Drive.
+repository=https://github.com/henryconteron/estrato-pwa
+category=Vector

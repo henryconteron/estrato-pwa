@@ -3,54 +3,55 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#202b2d">
+<meta name="theme-color" content="#4a2c23">
 <meta name="description" content="Tu cuaderno de campo geológico. Estaciones, medidas y fotografías sin conexión.">
+<meta name="apple-mobile-web-app-title" content="Estrato Geología">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-192.png">
-<title>Estrato · Cuaderno de campo</title>
-<style>
-:root{color-scheme:light dark;--bg:#e9e2d2;--paper:#fbf7ec;--field:#fffdf5;--ink:#222b2c;--muted:#58605a;--line:#9b9d8f;--rule:#cabfa7;--accent:#9f3d25;--accent-ink:#fff8ed;--ochre:#d5ac59;--strong:#202b2d;--on-strong:#fbf7ec;--soft:#dfdecd;--error:#a82920;--danger-bg:#ffe5db;--shadow:3px 4px 0 #222b2c0c;--mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;--serif:Georgia,"Times New Roman",serif}
-*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);background-image:radial-gradient(var(--rule) .65px,transparent .65px);background-size:14px 14px;color:var(--ink);font:17px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button,.file-button{min-height:56px;border-radius:3px;border:1.5px solid var(--ink);padding:12px 16px;background:var(--paper);color:var(--ink);font-weight:750;cursor:pointer;touch-action:manipulation}button:hover,.file-button:hover{background:var(--soft)}button:active{transform:translateY(1px)}button:disabled{opacity:.55;cursor:wait}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:4px}.primary,.accent{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}.primary:hover,.accent:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}.danger{color:var(--error);border-color:var(--error)}.full{width:100%}
-header{position:relative;background:var(--strong);color:var(--on-strong);padding:17px max(20px,env(safe-area-inset-right)) 0;border-top:4px solid var(--accent);overflow:hidden}header .inner,main,.status-inner{max-width:620px;margin:auto}.brand{position:relative;display:flex;align-items:center;gap:12px;padding-bottom:13px}.brand-mark{width:46px;height:46px;flex:none;color:var(--on-strong)}.brand-mark .fault{stroke:var(--ochre)}.brand-name{font-family:var(--serif);font-style:italic;font-size:38px;letter-spacing:-2px;font-weight:700;line-height:1}.brand-sub{margin-top:6px;font:10px/1.4 var(--mono);letter-spacing:1.8px;text-transform:uppercase;color:var(--on-strong)}.version{margin-left:auto;font:11px var(--mono);border:1px solid #89918c;padding:6px 9px;border-radius:0;white-space:nowrap}.strata-art{display:block;width:100%;height:27px;margin:auto;color:var(--ochre);max-width:620px;opacity:.85;pointer-events:none}
-.status{border-bottom:1px solid var(--ink);background:var(--paper);padding:10px 20px;font:11px/1.5 var(--mono)}.status-inner{display:flex;flex-wrap:wrap;gap:5px 13px;justify-content:space-between}#network{font-weight:800}#network::before{content:'';display:inline-block;width:7px;height:7px;background:var(--accent);margin-right:6px;transform:rotate(45deg)}main{padding:30px 20px 132px}h1{font:700 36px/1.08 var(--serif);letter-spacing:-1.1px;margin:12px 0}h2{font-size:18px;line-height:1.35;margin:0 0 18px;letter-spacing:-.3px}h3{font:700 25px/1.2 var(--serif);margin:8px 0}.eyebrow{display:flex;align-items:center;gap:12px;font:700 11px/1.5 var(--mono);letter-spacing:1.1px;text-transform:uppercase;color:var(--accent)}.eyebrow::after{content:'';height:1px;background:var(--accent);flex:1;opacity:.6}.intro{color:var(--muted);margin:0 0 23px;font-size:15px;max-width:48ch}
-.card{position:relative;background:var(--paper);border:1px solid var(--ink);border-radius:2px;padding:22px;margin:24px 0;box-shadow:var(--shadow)}.card::before{content:'';position:absolute;top:24px;bottom:20px;left:-6px;width:10px;background-image:radial-gradient(circle,var(--bg) 3px,var(--line) 3px,var(--line) 4px,transparent 4px);background-size:10px 42px;background-repeat:repeat-y;pointer-events:none}.card::after{content:'';position:absolute;top:0;right:0;width:12px;height:12px;background:linear-gradient(45deg,var(--soft) 48%,var(--ink) 49%,var(--ink) 54%,var(--bg) 55%);pointer-events:none}.section-number{display:inline-flex;align-items:center;justify-content:center;min-width:34px;min-height:30px;margin-right:10px;padding:4px 6px;font:700 12px var(--mono);color:var(--accent-ink);background:var(--accent);border-radius:0}#station-form>.card>h2{padding-bottom:14px;border-bottom:1px solid var(--rule);font:750 14px/1.5 var(--mono);letter-spacing:.1px}label{display:block;font-weight:700;font-size:14px;margin:18px 0 7px}input:not([type=file]),textarea,select{width:100%;min-height:56px;background:var(--field);color:var(--ink);border:1px solid var(--line);border-bottom:2px solid var(--ink);border-radius:2px;padding:12px;appearance:auto}input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}textarea{min-height:130px;resize:vertical;background-image:repeating-linear-gradient(transparent,transparent 28px,var(--rule) 29px,transparent 30px);background-position:0 14px;line-height:30px}input[readonly]{background:var(--soft);font-family:var(--mono);font-size:17px}#station-id{font-size:24px;letter-spacing:.5px;color:var(--accent);border-left:4px solid var(--accent);font-weight:750}input[aria-invalid=true]{border:2px solid var(--error)}.hint{color:var(--muted);font-size:13px;margin:8px 0}.buttons{display:flex;flex-direction:column;gap:10px;margin-top:16px}.info-strip{border-left:3px solid var(--accent);background:var(--soft);padding:10px 13px;margin:16px 0;font-size:13px;color:var(--ink)}#draft-status{font:12px/1.6 var(--mono)}#message{position:sticky;top:8px;z-index:5;background:var(--paper);border:2px solid var(--accent);padding:14px;border-radius:2px;margin-bottom:18px;font-size:15px;box-shadow:var(--shadow)}#message.error{background:var(--danger-bg);border-color:var(--error);color:var(--error)}.error-text{color:var(--error);font-size:13px;margin:5px 0}
-.photo{margin:16px 0;border:1px solid var(--ink);border-radius:2px;overflow:hidden}.photo img{width:100%;height:190px;object-fit:cover;display:block}.photo-footer{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;gap:12px;font:12px/1.5 var(--mono);background:var(--soft)}.photo-footer button{min-height:48px;padding:8px 14px}.station-id{display:inline-block;font:800 22px/1.3 var(--mono);color:var(--accent);padding:0 0 8px;border-bottom:2px solid var(--accent)}.station-meta{color:var(--muted);font:12px/1.7 var(--mono);margin:10px 0;overflow-wrap:anywhere}.badge{display:inline-block;border:1px solid var(--line);background:var(--soft);border-radius:0;padding:4px 8px;font:750 11px/1.5 var(--mono);letter-spacing:.3px}.empty{text-align:center;padding:34px 18px;background:var(--paper);border:1px dashed var(--ink);border-radius:2px;margin-top:24px;color:var(--muted)}.empty svg{height:48px;width:48px;margin-bottom:12px}.count{font:12px/1.7 var(--mono);color:var(--muted);margin-top:20px}.export-card{border-top:4px solid var(--accent)}.export-card h2{font:700 26px/1.2 var(--serif)}.export-card p{font-size:15px;color:var(--muted)}
-nav{position:fixed;bottom:0;left:0;right:0;padding:6px 12px calc(8px + env(safe-area-inset-bottom));background:var(--strong);color:var(--on-strong);border-top:3px solid var(--ochre);z-index:10}nav .nav-inner{max-width:620px;margin:auto;display:flex;gap:6px}nav button{position:relative;flex:1;min-width:0;min-height:65px;border:0;border-top:3px solid transparent;background:transparent;color:var(--on-strong);font:700 11px/1.5 var(--mono);letter-spacing:.3px;padding:7px 4px 5px;border-radius:0}nav button svg{display:block;width:23px;height:23px;margin:0 auto 5px}nav button:hover{background:#ffffff12}nav button[aria-selected=true]{background:#ffffff10;color:#f1bb75;border-top-color:#f1bb75}nav button:focus-visible{outline-color:#f1bb75;outline-offset:-2px}
-dialog{border:2px solid var(--ink);border-top:5px solid var(--accent);border-radius:3px;background:var(--paper);color:var(--ink);padding:22px;max-width:580px;width:calc(100% - 32px);max-height:85dvh;overflow:auto}dialog::backdrop{background:#10191dcc}dialog img,video{max-width:100%;border:1px solid var(--line);border-radius:2px;display:block}video{width:100%;background:#10191d}dl{margin:0}dt{font:700 11px var(--mono);letter-spacing:.3px;text-transform:uppercase;color:var(--muted);margin-top:18px}dd{margin:5px 0;padding-bottom:10px;border-bottom:1px solid var(--rule);overflow-wrap:anywhere;white-space:pre-wrap}.dialog-title{display:flex;align-items:center;justify-content:space-between;gap:8px}.dialog-title h2{margin:0;font:700 25px var(--serif)}.file-button{display:block;text-align:center}footer{color:var(--muted);font:11px/1.7 var(--mono);text-align:center;margin-top:25px}summary{cursor:pointer;min-height:52px;padding:12px 0;font:750 14px/1.5 var(--mono)}a{color:var(--ink)}
-.map-toolbar{display:flex;gap:10px;margin-top:16px}.map-toolbar button{flex:1;padding:10px 8px}.map-frame{position:relative;border:2px solid var(--ink);border-radius:2px;overflow:hidden;margin-top:16px;background:var(--paper);box-shadow:var(--shadow)}#field-map{display:block;width:100%;height:380px;touch-action:none;cursor:grab}#field-map:active{cursor:grabbing}.map-zoom{position:absolute;right:10px;top:48px;display:flex;flex-direction:column;gap:8px}.map-zoom button{width:56px;padding:6px;font-size:24px;box-shadow:var(--shadow)}.map-north{position:absolute;right:20px;top:10px;font:800 14px var(--mono);pointer-events:none}.map-legend{display:flex;flex-wrap:wrap;gap:8px;font:12px/1.5 var(--mono)}.map-legend span{display:inline-flex;align-items:center;gap:7px;background:var(--soft);border-bottom:1px solid var(--line);padding:6px 9px;border-radius:0;overflow-wrap:anywhere}.map-dot{width:12px;height:12px;border-radius:50%;display:inline-block;flex:none}.map-layer{padding-top:18px;margin-top:18px;border-top:1px solid var(--line)}.map-layer label{display:flex;gap:10px;align-items:center;overflow-wrap:anywhere}.map-layer input[type=checkbox]{width:28px;height:28px;min-height:28px;flex:none;accent-color:var(--accent)}.map-layer .buttons{margin-top:10px}#map-selected{scroll-margin-top:12px}
-@media(prefers-color-scheme:dark){:root{--bg:#161e20;--paper:#202c2f;--field:#192326;--ink:#f5eedf;--muted:#c0c9c2;--line:#697674;--rule:#526364;--accent:#ee9974;--accent-ink:#1d2525;--ochre:#d5ac59;--strong:#121a1d;--on-strong:#f5eedf;--soft:#29383a;--error:#ffb2a1;--danger-bg:#442724;--shadow:3px 4px 0 #00000022}body{background-image:radial-gradient(#344346 .65px,transparent .65px)}}
-@media(min-width:650px){main{padding-top:35px}.card{padding:28px}h1{font-size:43px}.brand-name{font-size:42px}.strata-art{height:30px}}
-@media(max-width:360px){main{padding-right:16px;padding-left:16px}h1{font-size:33px}.brand-name{font-size:34px}.brand-sub{letter-spacing:1px}.brand-mark{width:39px;height:39px}.version{padding:5px 7px}nav button{font-size:10px}#field-map{height:340px}.card{padding:19px}}
-.sample-card{min-width:0;margin:20px 0;padding:16px;border:1px solid var(--ink);border-left:4px solid var(--ochre);background:var(--field)}.sample-card legend{font:700 14px var(--mono);padding:0 8px}.sample-card img{display:block;width:100%;margin:12px 0}.sample-card p{white-space:pre-wrap;overflow-wrap:anywhere}#campaign-error{color:var(--error)}
-#rose-canvas{display:block;width:100%;height:auto;border:1px solid var(--ink);margin:18px 0}.rose-table-wrap{overflow-x:auto}.rose-table{width:100%;border-collapse:collapse;font:12px/1.5 var(--mono)}.rose-table th,.rose-table td{padding:10px 5px;border-bottom:1px solid var(--rule);text-align:left;overflow-wrap:anywhere}.rose-table th{background:var(--soft)}.rose-table td:last-child{min-width:90px}input[type=file]{display:block;max-width:100%;width:100%}.quality-box{border:1px solid var(--ink);border-left:5px solid var(--ochre);background:var(--soft);padding:16px;margin:18px 0;overflow-wrap:anywhere}.quality-box h3{font:700 14px var(--mono);margin:0 0 12px}.quality-box ul,#template-guide ul{padding-left:22px}.quality-box li,#template-guide li{margin:10px 0}.quality-tag{border-color:var(--ink);white-space:normal}#quality-summary{padding:12px 0;font:12px/1.7 var(--mono)}
-header{padding:0;background:#202b2d}.identity-banner{position:relative;max-width:620px;margin:auto}.identity-banner img{display:block;width:100%;height:auto}.identity-banner .version{position:absolute;top:8px;right:8px;margin:0;color:#f5eedf;background:#202b2de8;border-color:#89918c;font-size:10px;padding:4px 6px}
-</style><link rel="stylesheet" href="./interface.css">
+<title>Estrato Geología · Cuaderno de campo</title>
+<link rel="stylesheet" href="./interface.css">
 </head>
 <body>
-<header><div class="identity-banner"><img src="./estrato-banner-v2.png" width="2172" height="724" alt="Estrato · Geología de campo" fetchpriority="high"><span class="version">v1.11.1</span></div></header>
-<div class="status"><div class="status-inner"><span id="network">Comprobando conexión</span><span id="storage">Abriendo almacenamiento…</span><span id="offline-ready">Preparando uso offline…</span></div></div>
-<main>
+<header class="top">
+  <div class="wrap top-inner">
+    <div class="brand"><img src="./icon-192.png" width="44" height="44" alt=""><div><strong>Estrato Geología</strong><span>Cuaderno de campo</span></div></div>
+    <div class="connection"><span id="network">Comprobando conexión</span><span id="offline-ready" role="status">Preparando uso offline…</span></div>
+  </div>
+</header>
+<nav class="nav" role="tablist" aria-label="Secciones del cuaderno">
+  <div class="wrap nav-inner">
+    <button id="tab-new" type="button" role="tab" aria-controls="panel-new" aria-selected="true" data-tab="new"><span class="symbol" aria-hidden="true">edit_note</span>Registrar</button>
+    <button id="tab-list" type="button" role="tab" aria-controls="panel-list" aria-selected="false" data-tab="list"><span class="symbol" aria-hidden="true">book</span>Estaciones</button>
+    <button id="tab-map" type="button" role="tab" aria-controls="panel-map" aria-selected="false" data-tab="map"><span class="symbol" aria-hidden="true">map</span>Mapa</button>
+    <button id="tab-export" type="button" role="tab" aria-controls="panel-export" aria-selected="false" data-tab="export" aria-label="QGIS y respaldo"><span class="symbol" aria-hidden="true">ios_share</span><span>QGIS<span class="wide-label"> y respaldo</span></span></button>
+  </div>
+</nav>
+<main class="wrap">
+<div class="status-storage" id="storage" hidden>Abriendo almacenamiento…</div>
 <noscript>Activa JavaScript para registrar y guardar estaciones.</noscript>
 <div id="message" role="status" aria-live="polite" hidden></div>
+<div class="campaign-bar"><span id="current-campaign">Mi cuaderno geológico</span><button id="campaigns-jump" type="button">Cuadernos de equipo</button></div>
 <section id="panel-new" role="tabpanel" aria-labelledby="tab-new">
-<div class="eyebrow">Registro en terreno</div><h1 id="form-title">Nueva estación</h1><p class="intro">Observa, mide y guarda. Tus datos se quedan en este dispositivo.</p>
+<div class="intro cover">
+  <div class="cover-copy">
+    <div class="locality">Geología de campo</div>
+    <h1 id="form-title">Nueva estación</h1>
+    <p>Registra el afloramiento, sus mediciones y la evidencia de campo.</p>
+  </div>
+  <figure class="field-plate">
+    <img src="./recursos/arenisca-cuaderno.webp" width="300" height="180" alt="">
+    <figcaption>Arenisca estratificada</figcaption>
+  </figure>
+</div>
 <section id="draft-recovery" hidden aria-labelledby="recovery-title"><h2 id="recovery-title">Borradores recuperables</h2><p class="hint">Recupera un formulario pendiente, incluyendo sus fotos. Cada pestaña mantiene su propio borrador.</p><div id="recovery-list"></div></section><p id="draft-status" class="info-strip" role="status">El borrador se guarda automáticamente al escribir.</p>
+<div role="navigation" class="field-shortcuts" aria-label="Ir a la ficha"><a href="#gps">Ubicación</a><a href="#observaciones">Evidencia</a><a href="#add-sample">Muestras</a></div>
 <form id="station-form" novalidate>
 <details class="card" id="quick-entry"><summary>Registro rápido y guías</summary><p class="hint">Reutiliza el contexto de la última estación de esta campaña o elige una guía de observación.</p><button type="button" id="reuse-last" class="full">Reutilizar geología anterior</button><p id="reuse-hint" class="hint"></p><label for="field-template">Guía de observación</label><select id="field-template"><option value="">Sin guía</option><option value="sedimentaria">Sedimentaria</option><option value="ignea">Ígnea</option><option value="metamorfica">Metamórfica</option></select><div id="template-guide"></div><button type="button" id="insert-guide" class="full" disabled>Añadir guía a las notas</button><p class="hint">Solo añade apartados para completar. No asigna litología ni medidas. Las notas existentes se conservan.</p></details>
-<div class="card"><h2><span class="section-number">01</span>Estación y ubicación</h2>
-<label for="campaign">Campaña de campo</label><select id="campaign"><option value="">Sin campaña</option></select><button type="button" id="manage-campaigns" class="full" style="margin-top:12px">Gestionar campañas</button><p class="hint">Separa proyectos y jornadas. Las estaciones anteriores quedan sin campaña.</p>
-<label for="station-id">ID de estación</label><input id="station-id" readonly aria-describedby="id-hint"><p id="id-hint" class="hint">El ID definitivo se asigna al guardar.</p>
-<label for="date-display">Fecha y hora</label><input id="date-display" readonly><p class="hint">Automática al crear; se conserva al editar.</p>
-<button type="button" id="gps" class="accent full" style="margin-top:18px">◎ Tomar GPS</button><p class="hint" id="gps-status" role="status">Coordenadas en grados decimales (WGS84). También puedes escribirlas.</p>
-<label for="lat">Latitud *</label><input id="lat" name="lat" type="number" inputmode="decimal" step="any" min="-90" max="90" placeholder="Ej. -0.180653" required><p id="err-lat" class="error-text" hidden></p>
-<label for="lon">Longitud *</label><input id="lon" name="lon" type="number" inputmode="decimal" step="any" min="-180" max="180" placeholder="Ej. -78.467834" required><p id="err-lon" class="error-text" hidden></p>
-<label for="alt">Altitud (m)</label><input id="alt" name="alt" type="number" inputmode="decimal" step="any" placeholder="Opcional"><p id="err-alt" class="error-text" hidden></p>
-<label for="precision_m">Precisión GPS (± m)</label><input id="precision_m" type="number" inputmode="decimal" step="any" min="0" readonly placeholder="Sin lectura GPS" aria-describedby="precision-hint"><p id="precision-hint" class="hint">Se vacía si modificas las coordenadas a mano.</p><p id="err-precision_m" class="error-text" hidden></p>
-</div>
-<div class="card"><h2><span class="section-number">02</span>Geología y orientación</h2>
+<div class="stack">
+<div class="card"><h2 class="sheet-heading"><span class="symbol" aria-hidden="true">edit_note</span>Geología y orientación</h2>
 <label for="litologia">Litología *</label><input id="litologia" name="litologia" list="lithologies" maxlength="200" placeholder="Ej. Arenisca" required autocomplete="off" aria-describedby="litologia-hint"><datalist id="lithologies"></datalist><p id="err-litologia" class="error-text" hidden></p><p id="litologia-hint" class="hint">Las litologías guardadas aparecerán como sugerencias.</p>
 <label for="tipo">Estructura de la orientación principal</label><select id="tipo" name="tipo"><option value="estratificación">Estratificación</option><option value="falla">Falla</option><option value="diaclasa">Diaclasa</option><option value="foliación">Foliación</option><option value="otra">Otra</option></select><p id="err-tipo" class="error-text" hidden></p>
 <label for="rumbo">Rumbo (0–360°)</label><input id="rumbo" name="rumbo" type="number" inputmode="decimal" min="0" max="360" step="any" placeholder="Opcional"><p id="err-rumbo" class="error-text" hidden></p>
@@ -69,22 +70,47 @@ header{padding:0;background:#202b2d}.identity-banner{position:relative;max-width
 <button type="button" id="add-measurement" class="full">＋ Añadir medición</button><p id="measurement-error" class="error-text" role="alert" hidden></p><div id="measurement-list"></div>
 </section>
 </div>
-<div class="card"><h2><span class="section-number">03</span>Notas y fotografías</h2>
+<details class="card"><summary>Interpretación, revisión y nota de voz</summary>
+<label for="field-evidence">Rasgos observados</label><textarea id="field-evidence" maxlength="2000"></textarea>
+<button type="button" id="compare-rocks">Comparar rasgos de roca</button><p id="rock-comparison" class="hint"></p><div id="rock-options"></div>
+<label for="field-alternative">Interpretación alternativa o dudas</label><input id="field-alternative" maxlength="300">
+<label for="field-review">Determinación posterior</label><input id="field-review" maxlength="300">
+<label for="field-reviewer">Revisó</label><input id="field-reviewer" maxlength="100">
+<label for="field-date">Fecha de revisión</label><input type="date" id="field-date">
+<label for="field-reason">Fundamento y fuente</label><textarea id="field-reason" maxlength="1500"></textarea>
+<label for="field-audio">Nota de voz (hasta 15 MiB)</label><input type="file" id="field-audio" accept="audio/*,.m4a,.mp3,.wav,.ogg,.opus,.webm,.aac">
+<audio id="field-player" controls hidden></audio><button type="button" id="audio-remove" hidden>Quitar audio</button></details>
+</div>
+<div class="stack">
+<div class="card"><h2 class="sheet-heading"><span class="symbol" aria-hidden="true">map</span>Estación y ubicación</h2>
+<label for="campaign">Campaña de campo</label><select id="campaign"><option value="">Sin campaña</option></select><button type="button" id="manage-campaigns" class="full" style="margin-top:12px">Gestionar campañas</button><p class="hint">Separa proyectos y jornadas. Las estaciones anteriores quedan sin campaña.</p>
+<label for="station-id">ID de estación</label><input id="station-id" readonly aria-describedby="id-hint"><p id="id-hint" class="hint">El ID definitivo se asigna al guardar.</p>
+<label for="field-team">Equipo u observador</label><input id="field-team" maxlength="100">
+<label><input type="checkbox" id="field-private"> Estación reservada (excluir de los paquetes para compartir)</label>
+<label for="date-display">Fecha y hora</label><input id="date-display" readonly><p class="hint">Automática al crear; se conserva al editar.</p>
+<button type="button" id="gps" class="accent full" style="margin-top:18px">◎ Tomar GPS</button><p class="hint" id="gps-status" role="status">Coordenadas en grados decimales (WGS84). También puedes escribirlas.</p>
+<label for="lat">Latitud *</label><input id="lat" name="lat" type="number" inputmode="decimal" step="any" min="-90" max="90" placeholder="Ej. -0.180653" required><p id="err-lat" class="error-text" hidden></p>
+<label for="lon">Longitud *</label><input id="lon" name="lon" type="number" inputmode="decimal" step="any" min="-180" max="180" placeholder="Ej. -78.467834" required><p id="err-lon" class="error-text" hidden></p>
+<label for="alt">Altitud (m)</label><input id="alt" name="alt" type="number" inputmode="decimal" step="any" placeholder="Opcional"><p id="err-alt" class="error-text" hidden></p>
+<label for="precision_m">Precisión GPS (± m)</label><input id="precision_m" type="number" inputmode="decimal" step="any" min="0" readonly placeholder="Sin lectura GPS" aria-describedby="precision-hint"><p id="precision-hint" class="hint">Se vacía si modificas las coordenadas a mano.</p><p id="err-precision_m" class="error-text" hidden></p>
+</div>
+<div class="card"><h2 class="sheet-heading"><span class="symbol" aria-hidden="true">attach_file</span>Notas y fotografías</h2>
 <label for="observaciones">Observaciones</label><textarea id="observaciones" name="observaciones" maxlength="20000" placeholder="Textura, estructuras, alteración, contexto del afloramiento…"></textarea><p id="err-observaciones" class="error-text" hidden></p>
 <div class="buttons"><button type="button" id="camera">▣ Tomar foto</button><button type="button" id="gallery">＋ Añadir desde galería</button></div><input id="photo-input" type="file" accept="image/*" multiple hidden>
 <p class="hint" id="photo-count">0 de 5 fotos · Se reducen a 1280 px y se guardan localmente.</p><p class="hint">Si no se abre la cámara o galería, habilita sus permisos en los ajustes del navegador. Puedes seguir registrando sin fotos.</p><div id="photos"></div>
 </div>
-<div class="card"><h2><span class="section-number">04</span>Muestras y bolsas</h2><p class="hint">Código propio o automático al guardar. Los códigos son únicos dentro de esta estación; identifica la bolsa también con su ID de estación.</p><button type="button" id="add-sample" class="full">＋ Añadir muestra</button><p id="sample-count" class="count"></p><div id="samples"></div></div>
+<div class="card"><h2>Muestras y bolsas</h2><p class="hint">Código propio o automático al guardar. Los códigos son únicos dentro de esta estación; identifica la bolsa también con su ID de estación.</p><button type="button" id="add-sample" class="full">＋ Añadir muestra</button><p id="sample-count" class="count"></p><div id="samples"></div></div>
+</div>
 <div id="form-quality" role="status" aria-live="polite"></div>
 <div class="buttons"><button id="save" type="submit" class="primary">Guardar estación</button><button id="save-as-new" type="button" hidden>Guardar como nueva</button><button id="reset" type="button">Limpiar formulario</button></div><p class="hint">* Campos obligatorios. El borrador se guarda automáticamente; «Guardar estación» finaliza el registro.</p>
 </form></section>
-<section id="panel-list" role="tabpanel" aria-labelledby="tab-list" hidden><div class="eyebrow">Tu archivo de campo</div><h1>Estaciones</h1><p class="intro">Cada punto, con su contexto. Disponible sin conexión.</p><button id="list-manage-campaigns" class="full">Gestionar campañas</button><label for="list-campaign">Filtrar por campaña</label><select id="list-campaign"><option value="">Todas las campañas</option></select><label for="search">Buscar estaciones</label><input type="search" id="search" placeholder="ID, litología, notas o código de muestra"><label for="filter">Filtrar por litología</label><select id="filter"><option value="">Todas las litologías</option></select><label for="quality-filter">Revisión de campo</label><select id="quality-filter"><option value="">Todas las estaciones</option><option value="review">Con avisos de revisión</option><option value="duplicates">Con códigos de bolsa repetidos</option></select><p id="quality-summary" role="status"></p><p id="list-count" class="count"></p><div id="stations"></div><details id="trash-section" class="card"><summary>Papelera · <span id="trash-count">0 estaciones</span></summary><p class="hint">Las estaciones y fotos se conservan hasta que decidas eliminarlas definitivamente. Se incluyen en el respaldo JSON.</p><div id="trash-list"></div></details></section>
+<section id="panel-list" role="tabpanel" aria-labelledby="tab-list" hidden><h1>Estaciones</h1><p class="section-description">Cada punto, con su contexto. Disponible sin conexión.</p><button id="list-manage-campaigns" class="full">Gestionar campañas</button><label for="list-campaign">Filtrar por campaña</label><select id="list-campaign"><option value="">Todas las campañas</option></select><label for="search">Buscar estaciones</label><input type="search" id="search" placeholder="ID, litología, notas o código de muestra"><label for="filter">Filtrar por litología</label><select id="filter"><option value="">Todas las litologías</option></select><label for="quality-filter">Revisión de campo</label><select id="quality-filter"><option value="">Todas las estaciones</option><option value="review">Con avisos de revisión</option><option value="duplicates">Con códigos de bolsa repetidos</option></select><p id="quality-summary" role="status"></p><p id="list-count" class="count"></p><div id="stations"></div><details id="trash-section" class="card"><summary>Papelera · <span id="trash-count">0 estaciones</span></summary><p class="hint">Las estaciones y fotos se conservan hasta que decidas eliminarlas definitivamente. Se incluyen en el respaldo JSON.</p><div id="trash-list"></div></details></section>
 <section id="panel-map" role="tabpanel" aria-labelledby="tab-map" hidden>
-<div class="eyebrow">Tu recorrido de campo</div><h1>Mapa offline</h1><p class="intro">Tus estaciones y capas, disponibles sin conexión.</p>
+<h1>Mapa offline</h1><p class="section-description">Tus estaciones y capas, disponibles sin conexión.</p>
 <p class="info-strip">Mapa offline. Añade una imagen en «Mapa base offline» y referencias en «Capas guardadas».</p>
 <div id="map-filters"><label for="map-campaign">Filtrar puntos por campaña</label><select id="map-campaign"><option value="">Todas las campañas</option></select>
 <label for="map-filter">Filtrar puntos por litología</label><select id="map-filter"><option value="">Todas las litologías</option></select></div>
-<div class="map-toolbar"><button id="map-fit" class="primary">Ver estaciones</button><button id="map-gps">◎ Mi ubicación</button></div><p id="map-gps-status" class="hint" role="status">GPS opcional. No modifica tus estaciones.</p>
+<label><input id="napo-reference" type="checkbox"> Referencia de Napo · Natural Earth</label><div class="map-toolbar"><button id="map-fit" class="primary">Ver estaciones</button><button id="map-gps">◎ Mi ubicación</button></div><p id="map-gps-status" class="hint" role="status">GPS opcional. No modifica tus estaciones.</p>
 <div class="map-frame" id="map-frame"><canvas id="field-map" tabindex="0" aria-label="Mapa de estaciones. Usa las flechas para desplazarte y más o menos para acercar o alejar. También puedes seleccionar una estación debajo."></canvas><div id="map-empty" class="map-empty" hidden><span class="map-empty-mark" aria-hidden="true">◎</span><h2>Tu mapa comienza con una estación</h2><p>Registra una ubicación para ver tus puntos aquí. También puedes añadir capas o un mapa base offline.</p><button id="map-new" type="button" class="primary">Registrar estación</button></div><div class="map-zoom"><button id="map-in" aria-label="Acercar mapa">＋</button><button id="map-out" aria-label="Alejar mapa">−</button></div><span class="map-north" aria-hidden="true">↑ N</span></div>
 <div id="map-measure-actions" class="buttons"><button id="map-measure" aria-pressed="false">Medir distancia</button></div><p id="map-measure-status" class="hint" role="status">Distancia entre dos puntos del mapa, en línea recta.</p>
 <p id="map-view" class="hint"></p><p id="map-count" class="count" role="status"></p><div id="map-legend" class="map-legend" aria-label="Colores por litología"></div>
@@ -117,23 +143,68 @@ header{padding:0;background:#202b2d}.identity-banner{position:relative;max-width
 <details class="card"><summary>Capas guardadas · <span id="map-layer-count">0</span></summary><p class="hint">Importa GeoJSON en WGS84 (longitud, latitud): puntos, líneas y polígonos. Máximo 8 capas, 20 MB por archivo y 100.000 coordenadas por capa. Las capas se guardan en este dispositivo y en tu respaldo JSON. Puedes añadir un fondo de imagen en «Mapa base offline». Las referencias dependen de los archivos que cargues. Usa datos que tengas permiso de utilizar.</p><button id="map-import" class="full">＋ Importar capa GeoJSON</button><input id="map-file" type="file" accept=".geojson,.json,application/geo+json,application/json" hidden><div id="map-layers"></div></details>
 </section>
 
-<section id="panel-export" role="tabpanel" aria-labelledby="tab-export" hidden><div class="eyebrow">Del terreno a tu escritorio</div><h1>Exportar y respaldar</h1><p class="intro">Lleva tus registros contigo. Elige una campaña para exportar sus datos. El respaldo JSON siempre conserva la colección completa.</p>
-<label for="export-campaign">Campaña para informe, CSV, ZIP y GeoJSON</label><select id="export-campaign"><option value="">Todas las campañas</option></select>
-<div class="card export-card"><span class="badge">INFORME DE CAMPAÑA</span><h2 style="margin-top:12px">Tu jornada en un informe</h2><p>Mapa, estaciones, medidas, muestras, fotos y avisos de revisión. Un archivo HTML autónomo: ábrelo sin conexión y usa Imprimir / Guardar PDF.</p><button id="export-report" class="full primary">Descargar informe de campaña</button><p class="hint">Usa la campaña elegida arriba y el fondo seleccionado en Mapa, si corresponde. Incluye estaciones guardadas; los borradores se conservan en el respaldo.</p></div>
-<div class="card export-card"><span class="badge">ENTRENAMIENTO / DATOS FICTICIOS</span><h2 style="margin-top:12px">Explora con una demostración</h2><p>Añade una campaña DEMO con 3 estaciones, 2 muestras, imágenes sintéticas y un mapa ficticio. Tus registros y el formulario se conservan. Repetir el botón abre la misma demo.</p><button id="load-demo" class="full">Cargar demostración</button></div>
-<div class="card export-card"><span class="badge">MUESTRAS / LABORATORIO</span><h2 style="margin-top:12px">Registro de bolsas</h2><p>CSV con campaña, estación, código, descripción, estado y nombres de fotos de cada muestra.</p><button id="export-samples" class="full primary">Descargar CSV de muestras</button></div>
-<div class="card export-card"><span class="badge">TABLA DE DATOS</span><h2 style="margin-top:12px">CSV para Excel</h2><p>Una fila por estación, con coordenadas, medidas y nombres de fotos. UTF-8 con BOM.</p><button id="export-csv" class="full primary">Descargar CSV</button></div>
-<div class="card export-card"><span class="badge">DATOS + FOTOGRAFÍAS</span><h2 style="margin-top:12px">Paquete de campo</h2><p>Un ZIP con estaciones.csv, muestras.csv, campanas.csv y fotos de estaciones y muestras. Los nombres de archivos vinculan cada imagen con su fila.</p><button id="export-zip" class="full primary">Descargar ZIP</button></div>
-<div class="card export-card"><span class="badge">SIG / QGIS</span><h2 style="margin-top:12px">Estaciones en GeoJSON</h2><p>Puntos WGS84 con datos geológicos y nombres de fotos. Abre el archivo en QGIS o impórtalo como capa de referencia. No incluye las imágenes.</p><button id="export-geojson" class="full primary">Descargar GeoJSON</button></div>
-<div class="card export-card"><span class="badge">RESPALDO COMPLETO</span><h2 style="margin-top:12px">Protege tu trabajo</h2><p>El JSON contiene campañas, estaciones, muestras, todas sus fotos, borradores, papelera, versiones anteriores y capas y fondos del mapa. Guarda una copia fuera del navegador después de cada jornada.</p><div class="buttons"><button id="export-json" class="accent">Descargar respaldo JSON</button><button id="import-json">Importar respaldo JSON</button></div><input id="backup-input" type="file" accept=".json,application/json" hidden><p class="hint">La importación muestra una vista previa. IDs iguales de distintos celulares se conservan con una numeración nueva. Admite respaldos v1, v2, v3 y v4. El respaldo v4 incluye mapas base y requiere Estrato v1.6 o posterior.</p></div>
+<section id="panel-export" role="tabpanel" aria-labelledby="tab-export" hidden><h1>Exportar y respaldar</h1><p class="section-description">Lleva tus registros contigo. Elige una campaña para exportar sus datos. El respaldo JSON siempre conserva la colección completa.</p>
+<details id="drive-campaigns" class="card campaign-settings">
+        <summary>Campañas de Google Drive</summary>
+        <div class="campaign-controls">
+          <div>
+            <label for="campaign-select">Cuaderno</label><select id="campaign-select"></select>
+            <button id="campaign-open" type="button" class="btn subtle">Abrir cuaderno</button>
+            <p id="campaign-account" class="hint"></p>
+            <button id="campaign-connect" type="button" class="btn primary" disabled>Conectar Google Drive</button>
+          </div>
+          <div>
+            <form>
+              <label for="drive-campaign-name">Nombre de la campaña nueva</label>
+              <input id="drive-campaign-name" maxlength="90" pattern=".*\S.*" required>
+              <button id="campaign-create" type="submit" class="btn subtle" disabled>Crear campaña</button>
+            </form>
+            <form>
+              <label for="campaign-link">Enlace del QR de invitación</label>
+              <input id="campaign-link" maxlength="1000" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+              <button id="campaign-join" type="submit" class="btn subtle" disabled>Unirme a campaña</button>
+            </form>
+          </div>
+        </div>
+        <form id="campaign-invite" hidden>
+          <label for="campaign-email">Correo de Google de la persona invitada</label>
+          <input id="campaign-email" type="email" maxlength="254" autocomplete="off" required>
+          <button type="submit" class="btn subtle">Dar acceso de edición y generar QR</button>
+        </form>
+        <div id="campaign-invitation" hidden>
+          <canvas id="campaign-qr" role="img" aria-label="QR de invitación a la campaña"></canvas>
+          <label for="campaign-qr-link">Enlace de invitación</label>
+          <input id="campaign-qr-link" readonly>
+          <button id="campaign-copy" type="button" class="btn subtle">Copiar enlace</button>
+        </div>
+        <p id="campaign-status" class="hint" role="status"></p>
+        <p><a id="campaign-drive-link" target="_blank" rel="noopener noreferrer" hidden>Abrir carpeta de esta campaña en Drive</a></p>
+      </details>
+<label><input type="checkbox" id="include-private"> Incluir estaciones reservadas en las exportaciones locales</label><label for="export-campaign">Campaña para informe, CSV, ZIP y GeoJSON</label><select id="export-campaign"><option value="">Todas las campañas</option></select>
+<div class="transfer-grid"><div class="card export-card"><h2>Tu jornada en un informe</h2><p>Mapa, estaciones, medidas, muestras, fotos y avisos de revisión. Un archivo HTML autónomo: ábrelo sin conexión y usa Imprimir / Guardar PDF.</p><button id="export-report" class="full primary">Descargar informe de campaña</button><p class="hint">Usa la campaña elegida arriba y el fondo seleccionado en Mapa, si corresponde. Incluye estaciones guardadas; los borradores se conservan en el respaldo.</p></div>
+<div class="card export-card"><h2>Explora con una demostración</h2><p>Añade una campaña DEMO con 3 estaciones, 2 muestras, imágenes sintéticas y un mapa ficticio. Tus registros y el formulario se conservan. Repetir el botón abre la misma demo.</p><button id="load-demo" class="full">Cargar demostración</button></div>
+<div class="card export-card"><h2>Registro de bolsas</h2><p>CSV con campaña, estación, código, descripción, estado y nombres de fotos de cada muestra.</p><button id="export-samples" class="full primary">Descargar CSV de muestras</button></div>
+<div class="card export-card"><h2>CSV para Excel</h2><p>Una fila por estación, con coordenadas, medidas y nombres de fotos. UTF-8 con BOM.</p><button id="export-csv" class="full primary">Descargar CSV</button><button id="export-measurements" class="full">Descargar CSV por medición</button></div>
+<div class="card export-card"><h2>Paquete de campo</h2><p>Un ZIP con estaciones.csv, muestras.csv, campanas.csv y fotos de estaciones y muestras. Los nombres de archivos vinculan cada imagen con su fila.</p><button id="export-zip" class="full primary">Descargar ZIP</button></div>
+<div class="card export-card"><h2>Estaciones en GeoJSON</h2><p>Puntos WGS84 con datos geológicos y nombres de fotos. Abre el archivo en QGIS o impórtalo como capa de referencia. No incluye las imágenes.</p><button id="export-geojson" class="full primary">Descargar GeoJSON</button></div>
+<div class="card export-card"><h2>Protege tu trabajo</h2><p>El JSON contiene campañas, estaciones, muestras, todas sus fotos, borradores, papelera, versiones anteriores y capas y fondos del mapa. Guarda una copia fuera del navegador después de cada jornada.</p><div class="buttons"><button id="export-json" class="accent">Descargar respaldo JSON</button><button id="import-json">Importar respaldo JSON</button></div><input id="backup-input" type="file" accept=".json,application/json" hidden><p class="hint">La importación muestra una vista previa. IDs iguales de distintos celulares se conservan con una numeración nueva. Admite respaldos v1, v2, v3 y v4. El respaldo v4 incluye mapas base y requiere Estrato v1.6 o posterior.</p></div>
 <div class="card export-card"><h2>Este dispositivo</h2><p id="storage-detail">Calculando uso…</p><p id="persistence">Comprobando protección del almacenamiento…</p><div class="buttons"><button id="persist">Pedir almacenamiento persistente</button><button id="install">Cómo instalar la app</button><button id="update">Buscar actualización</button><button id="apply-update" hidden class="accent">Aplicar actualización</button></div><p id="update-status" class="hint" role="status"></p><details><summary>Antes de salir al campo</summary><p>Abre la app con conexión y espera «Lista para usar offline». Instálala y prueba abrirla en modo avión. No borres los datos del sitio ni uses modo privado. El navegador puede negar el almacenamiento persistente; mantén respaldos JSON externos.</p><p>Para instalar en iPhone: abre en Safari, usa Compartir → Añadir a pantalla de inicio. En Android: menú de Chrome → Instalar app.</p></details></div>
-<footer>Estrato v1.11.1 · Creado por Henry Conteron · Sin cuenta, sin servidor, sin seguimiento.</footer></section>
+<div class="card"><h2>Entrega a QGIS y al equipo</h2>
+<p class="hint">Drive recibe las estaciones de la selección que autorizaste compartir. Los paquetes de trabajo locales pueden incluir estaciones reservadas.</p>
+
+<button type="button" id="drive-send">Poner selección en cola para Drive</button>
+<button type="button" id="drive-retry">Reintentar envíos</button>
+<button type="button" id="drive-map">Actualizar mapa de equipo</button>
+<p role="status" id="drive-status"></p>
+<a href="./qgis/Estrato_Geologia_QGIS.zip" download>Descargar complemento para QGIS</a></div>
+</div><footer>Estrato Geología v1.12.1 · Creado por Henry Conteron</footer></section>
 </main>
-<nav role="tablist" aria-label="Secciones del cuaderno"><div class="nav-inner"><button id="tab-new" role="tab" aria-controls="panel-new" aria-selected="true" data-tab="new"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nueva</button><button id="tab-list" role="tab" aria-controls="panel-list" aria-selected="false" data-tab="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/></svg>Lista</button><button id="tab-map" role="tab" aria-controls="panel-map" aria-selected="false" data-tab="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15M15 6v15"/></svg>Mapa</button><button id="tab-export" role="tab" aria-controls="panel-export" aria-selected="false" data-tab="export"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Exportar</button></div></nav>
+
 <dialog id="detail-dialog" aria-labelledby="detail-title"><div class="dialog-title"><h2 id="detail-title">Estación</h2><button type="button" id="close-detail" aria-label="Cerrar detalle">Cerrar</button></div><div id="detail-content"></div><div class="buttons"><button id="detail-edit" class="primary">Editar estación</button><button id="restore-history" hidden>Recuperar versión anterior</button></div></dialog>
 <dialog id="camera-dialog" aria-labelledby="camera-title"><h2 id="camera-title">Fotografía de campo</h2><video id="camera-video" autoplay muted playsinline></video><div class="buttons"><button id="capture" class="accent">Capturar foto</button><button id="close-camera">Cancelar</button></div></dialog>
 <dialog id="import-dialog" aria-labelledby="import-title"><h2 id="import-title">Revisar importación</h2><p id="import-summary" class="hint"></p><label for="import-policy">Si la misma estación tiene cambios</label><select id="import-policy"><option value="both">Conservar ambas versiones (recomendado)</option><option value="replace">Actualizar la misma identidad</option></select><p class="hint">Dos estaciones de distinta identidad nunca se reemplazan por compartir EST-001. En respaldos v1, sin identidad, los registros diferentes se añaden por separado.</p><div id="import-preview"></div><div class="buttons"><button id="confirm-import" class="accent">Confirmar importación</button><button id="cancel-import">Cancelar</button></div></dialog>
 <dialog id="campaign-dialog" aria-labelledby="campaign-title"><div class="dialog-title"><h2 id="campaign-title">Campañas de campo</h2><button id="close-campaigns">Cerrar</button></div><p class="hint">Archivar conserva todos los registros. Puedes reactivar o seguir consultando y exportando una campaña archivada.</p><div id="campaign-list"></div><form id="campaign-editor"><h3 id="campaign-editor-title">Nueva campaña</h3><label for="campaign-name">Nombre *</label><input id="campaign-name" required maxlength="120" placeholder="Ej. Río Pastaza · septiembre"><label for="campaign-area">Zona o proyecto</label><input id="campaign-area" maxlength="200"><label for="campaign-start">Fecha de inicio</label><input id="campaign-start" type="date"><label for="campaign-end">Fecha de fin</label><input id="campaign-end" type="date"><label for="campaign-description">Notas de campaña</label><textarea id="campaign-description" maxlength="2000"></textarea><p id="campaign-error" role="alert"></p><div class="buttons"><button id="campaign-save" class="primary">Crear campaña</button><button id="campaign-new" type="button">Nueva campaña</button></div></form></dialog>
+<script src="./geologia.js"></script>
 <script>
 'use strict';
 const $ = id => document.getElementById(id);
@@ -143,7 +214,7 @@ const MEASUREMENT_METHODS = ['compass','phone','map','other','not-recorded'];
 const MEASUREMENT_QUALITIES = ['unassessed','good','fair','poor'];
 const FIELDS = ['lat','lon','alt','precision_m','litologia','rumbo','buzamiento','dir_buzamiento','tipo','observaciones'];
 const COLUMNS = ['id','fecha',...FIELDS,'nombres_fotos','numero_mediciones','mediciones_estructurales_json'];
-const DB_NAME = 'estrato-field-notebook';
+let DB_NAME = 'estrato-field-notebook';
 let db, stations = [], draftPhotos = [], editingId = null, draftDate, dirty = false, draftEpoch = 0, busy = false, photoBusy = false, cameraStream, registration, installPrompt, detailId;
 let draftMeasurements = [], primaryMeasurementId = null, primaryMeasurementPhotoIds = [];
 let photoUrls = [], detailUrls = [], measurementPhotoUrls = [], stopCompass = () => {};
@@ -279,6 +350,7 @@ async function saveRecord(record,items,existingId,expected={}) {
       meta.put({key:'sequence',value:next});id=formatId(next);uid=newUID();revision=1;
     }
     const campaignData=await request(meta.get('campaigns'));if(record.campaignUid&&!(campaignData?.value||[]).some(c=>c.uid===record.campaignUid))throw new Error('La campaña no existe. Revisa la selección.');
+    if(record.field?.reserved)await queueWithdrawal(meta,uid,revision);
     record.samples=samplesForSave(record.samples||[],id);
     store.put({...record,id,uid,revision,updatedAt:new Date().toISOString(),photoCount:items.length});
     photos.put({stationId:id,items});if(expected.draftKey)tx.objectStore('drafts').delete(expected.draftKey);
@@ -288,7 +360,7 @@ async function saveRecord(record,items,existingId,expected={}) {
 function draftSnapshot() {
   const values={};FIELDS.forEach(key=>values[key]=$(key).value);
   const measurementDraft={primaryId:primaryMeasurementId||newUID(),method:$('primary-measurement-method').value,quality:$('primary-measurement-quality').value,notes:$('primary-measurement-notes').value,photoIds:[...primaryMeasurementPhotoIds],additional:structuredClone(draftMeasurements)};
-  return {key:draftKey,editingId,editingUid,editingRevision,draftDate,values,campaignUid:$('campaign').value||null,templateKey:$('field-template').value,samples:structuredClone(draftSamples),photos:[...draftPhotos],measurementDraft,savedAt:new Date().toISOString()};
+  return {field:readFieldNotes(),key:draftKey,editingId,editingUid,editingRevision,draftDate,values,campaignUid:$('campaign').value||null,templateKey:$('field-template').value,samples:structuredClone(draftSamples),photos:[...draftPhotos],measurementDraft,savedAt:new Date().toISOString()};
 }
 function persistDraft() {
   clearTimeout(draftTimer);if(!db||!dirty)return draftWrites;
@@ -318,7 +390,7 @@ async function restoreDraft(key) {
   try{
     clearTimeout(draftTimer);await draftWrites.catch(()=>{});const target=newUID(),oldKey=draftKey;
     const d=await writeTransaction('drafts',async tx=>{const store=tx.objectStore('drafts'),source=await request(store.get(key));if(!source)throw new Error('Este borrador ya se recuperó en otra pestaña.');const moved={...source,key:target};store.put(moved);store.delete(key);store.delete(oldKey);return moved;});
-    draftEpoch++;stopCompass();closeCamera();draftKey=target;editingId=d.editingId;editingUid=d.editingUid;editingRevision=d.editingRevision;draftDate=d.draftDate;draftPhotos=(d.photos||[]).map(photo=>validUID(photo.id)?photo:{...photo,id:newUID()});draftSamples=structuredClone(d.samples||[]);const measurementDraft=d.measurementDraft||{};primaryMeasurementId=validUID(measurementDraft.primaryId)?measurementDraft.primaryId:newUID();primaryMeasurementPhotoIds=[...(measurementDraft.photoIds||[])];draftMeasurements=structuredClone(measurementDraft.additional||[]);$('primary-measurement-method').value=MEASUREMENT_METHODS.includes(measurementDraft.method)?measurementDraft.method:'not-recorded';$('primary-measurement-quality').value=MEASUREMENT_QUALITIES.includes(measurementDraft.quality)?measurementDraft.quality:'unassessed';$('primary-measurement-notes').value=measurementDraft.notes||'';$('field-template').value=d.templateKey||'';renderTemplate();selectFormCampaign(d.campaignUid);renderSamples();dirty=true;
+    draftEpoch++;stopCompass();closeCamera();draftKey=target;editingId=d.editingId;editingUid=d.editingUid;editingRevision=d.editingRevision;draftDate=d.draftDate;fillFieldNotes(d.field);draftPhotos=(d.photos||[]).map(photo=>validUID(photo.id)?photo:{...photo,id:newUID()});draftSamples=structuredClone(d.samples||[]);const measurementDraft=d.measurementDraft||{};primaryMeasurementId=validUID(measurementDraft.primaryId)?measurementDraft.primaryId:newUID();primaryMeasurementPhotoIds=[...(measurementDraft.photoIds||[])];draftMeasurements=structuredClone(measurementDraft.additional||[]);$('primary-measurement-method').value=MEASUREMENT_METHODS.includes(measurementDraft.method)?measurementDraft.method:'not-recorded';$('primary-measurement-quality').value=MEASUREMENT_QUALITIES.includes(measurementDraft.quality)?measurementDraft.quality:'unassessed';$('primary-measurement-notes').value=measurementDraft.notes||'';$('field-template').value=d.templateKey||'';renderTemplate();selectFormCampaign(d.campaignUid);renderSamples();dirty=true;
     FIELDS.forEach(field=>$(field).value=d.values[field]??'');$('station-id').value=editingId||await nextId();$('date-display').value=readableDate(draftDate);
     $('form-title').textContent=editingId?'Editar estación':'Nueva estación';$('save').textContent=editingId?'Guardar cambios':'Guardar estación';$('save-as-new').hidden=!editingId;$('reset').textContent=editingId?'Cancelar edición':'Limpiar formulario';
     clearErrors();renderPhotos();renderMeasurements();renderQuickEntry();scheduleQuality();$('draft-status').textContent='Borrador recuperado, incluyendo fotos y mediciones. Pulsa Guardar para finalizar.';await refresh();switchTab('new');notify('Borrador recuperado.');
@@ -339,7 +411,7 @@ function renderTrash() {
 async function deleteStation(id) {
   if(!confirm('¿Mover '+id+' y sus fotos a la papelera? Podrás restaurarlas desde Lista.'))return;
   setBusy(true);try{
-    await writeTransaction(STORES,async tx=>{const store=tx.objectStore('stations'),old=await request(store.get(id));if(!old)throw new Error('La estación ya no está disponible.');const p=await request(tx.objectStore('photos').get(id));tx.objectStore('trash').put({uid:old.uid,record:old,photos:p?.items||[],deletedAt:new Date().toISOString()});store.delete(id);tx.objectStore('photos').delete(id);await bumpGeneration(tx.objectStore('meta'));});
+    await writeTransaction(STORES,async tx=>{const store=tx.objectStore('stations'),old=await request(store.get(id));if(!old)throw new Error('La estación ya no está disponible.');const p=await request(tx.objectStore('photos').get(id));const deleted={...old,revision:old.revision+1};await queueWithdrawal(tx.objectStore('meta'),old.uid,deleted.revision);tx.objectStore('trash').put({uid:old.uid,record:deleted,photos:p?.items||[],deletedAt:new Date().toISOString()});store.delete(id);tx.objectStore('photos').delete(id);await bumpGeneration(tx.objectStore('meta'));});
     // An open edit remains recoverable as a draft; deletion never discards it.
     if(editingId===id&&dirty)await persistDraft();await refresh();notify(id+' movida a la papelera. Sus fotos se conservan.');
   }finally{setBusy(false);}
@@ -360,18 +432,52 @@ async function purgeTrash(uid) {
 async function restoreHistory(uid) {
   if(!confirm('¿Recuperar la versión anterior, incluyendo sus fotos? La versión actual quedará guardada como anterior.'))return;
   setBusy(true);try{
-    const id=await writeTransaction(STORES,async tx=>{const store=tx.objectStore('stations'),history=tx.objectStore('history'),old=await request(history.get(uid)),current=await request(store.index('uid').get(uid));if(!old||!current)throw new Error('La versión o estación ya no está disponible.');const pictures=await request(tx.objectStore('photos').get(current.id));history.put({uid,record:current,photos:pictures?.items||[],savedAt:new Date().toISOString()});store.put({...old.record,id:current.id,uid,revision:current.revision+1,updatedAt:new Date().toISOString()});tx.objectStore('photos').put({stationId:current.id,items:old.photos});await bumpGeneration(tx.objectStore('meta'));return current.id;});
+    const id=await writeTransaction(STORES,async tx=>{const store=tx.objectStore('stations'),history=tx.objectStore('history'),old=await request(history.get(uid)),current=await request(store.index('uid').get(uid));if(!old||!current)throw new Error('La versión o estación ya no está disponible.');const pictures=await request(tx.objectStore('photos').get(current.id));history.put({uid,record:current,photos:pictures?.items||[],savedAt:new Date().toISOString()});await queueWithdrawalIfReserved(tx.objectStore('meta'),old.record,current.revision+1);store.put({...old.record,id:current.id,uid,revision:current.revision+1,updatedAt:new Date().toISOString()});tx.objectStore('photos').put({stationId:current.id,items:old.photos});await bumpGeneration(tx.objectStore('meta'));return current.id;});
     $('detail-dialog').close();await refresh();notify('Versión anterior de '+id+' recuperada.');
   }finally{setBusy(false);}
 }
 async function encodePhotos(items) {const encoded=[];for(const p of items){if(!validUID(p.id))p.id=newUID();encoded.push({id:p.id,data:await toDataURL(p.blob),width:p.width,height:p.height});}return encoded;}
-async function backupData(snap) {
-  const stations=[],trash=[],history=[],drafts=[];
-  for(const r of snap.records)stations.push({...r,measurements:measurementsForRecord(r),samples:await encodeSamples(r.samples),photos:await encodePhotos(r.photos)});
-  for(const e of snap.trash)trash.push({...e,record:{...e.record,measurements:measurementsForRecord(e.record),samples:await encodeSamples(e.record.samples)},photos:await encodePhotos(e.photos)});
-  for(const e of snap.history)history.push({...e,record:{...e.record,measurements:measurementsForRecord(e.record),samples:await encodeSamples(e.record.samples)},photos:await encodePhotos(e.photos)});
-  for(const e of snap.drafts)drafts.push({...e,samples:await encodeSamples(e.samples),photos:await encodePhotos(e.photos)});
-  return {app:'estrato',version:5,exportedAt:new Date().toISOString(),sequence:snap.sequence,stations,trash,history,drafts,mapLayers:snap.mapLayers||[],campaigns:snap.campaigns||[],baseMaps:await encodeBaseMaps(snap.baseMaps)};
+const MAX_BACKUP_BYTES = 250 * 1048576;
+function checkBackupSize(size) {
+  if (size > MAX_BACKUP_BYTES) throw new Error('El respaldo supera el límite de restauración de ' + bytes(MAX_BACKUP_BYTES) + '.');
+}
+async function makeBackupBlob(snap) {
+  const parts = [];
+  let size = 0;
+  function append(text) {
+    const part = new Blob([text]);
+    size += part.size;
+    checkBackupSize(size);
+    parts.push(part);
+  }
+  async function appendList(name, entries, encode = entry => entry) {
+    append(',' + JSON.stringify(name) + ':[');
+    for (const [index, entry] of entries.entries()) {
+      append((index ? ',' : '') + JSON.stringify(await encode(entry)));
+    }
+    append(']');
+  }
+  const encodeFields = async r => ({
+    ...r, measurements: measurementsForRecord(r), samples: await encodeSamples(r.samples)
+  });
+  const encodeArchived = async entry => ({
+    ...entry, record: await encodeFields(entry.record), photos: await encodePhotos(entry.photos)
+  });
+  const header = {app:'estrato',version:6,exportedAt:new Date().toISOString(),sequence:snap.sequence};
+  append(JSON.stringify(header).slice(0, -1));
+  await appendList('stations', snap.records, async r => ({
+    ...await encodeFields(r), photos: await encodePhotos(r.photos)
+  }));
+  await appendList('trash', snap.trash, encodeArchived);
+  await appendList('history', snap.history, encodeArchived);
+  await appendList('drafts', snap.drafts, async entry => ({
+    ...entry, samples: await encodeSamples(entry.samples), photos: await encodePhotos(entry.photos)
+  }));
+  await appendList('mapLayers', snap.mapLayers || []);
+  await appendList('campaigns', snap.campaigns || []);
+  await appendList('baseMaps', snap.baseMaps || [], encodeBaseMap);
+  append('}');
+  return new Blob(parts, {type:'application/json;charset=utf-8'});
 }
 async function decodePhotos(items,label) {
   if(!Array.isArray(items)||items.length>5)throw new Error(label+': se permiten hasta 5 fotos.');
@@ -393,10 +499,10 @@ function validateRecord(r,legacy=false) {
   if(!legacy&&(!validUID(r.uid)||!Number.isSafeInteger(r.revision)||r.revision<1||!validDate(r.updatedAt)))throw new Error(r.id+': identidad o versión inválida.');
   if(r.templateKey!=null&&!validTemplate(r.templateKey))throw new Error('Guía de observación inválida.');
   const measurements=r.measurements===undefined?legacyMeasurement({...fields,uid:r.uid}):validateStationMeasurements(r.measurements,fields,r.id);
-  return {...fields,measurements,templateKey:r.templateKey||'',campaignUid:r.campaignUid||null,uid:legacy?null:r.uid,revision:legacy?1:r.revision,updatedAt:legacy?r.fecha:r.updatedAt,...(validID(r.originalId)?{originalId:r.originalId}:{}),...(validUID(r.copyOfUid)?{copyOfUid:r.copyOfUid}:{})};
+  return {...fields,field:validateFieldNotes(r.field),measurements,templateKey:r.templateKey||'',campaignUid:r.campaignUid||null,uid:legacy?null:r.uid,revision:legacy?1:r.revision,updatedAt:legacy?r.fecha:r.updatedAt,...(validID(r.originalId)?{originalId:r.originalId}:{}),...(validUID(r.copyOfUid)?{copyOfUid:r.copyOfUid}:{})};
 }
 async function validateBackup(raw) {
-  if(!raw||raw.app!=='estrato'||![1,2,3,4,5].includes(raw.version)||!Array.isArray(raw.stations)||!Number.isSafeInteger(raw.sequence)||raw.sequence<0||raw.sequence>=Number.MAX_SAFE_INTEGER)throw new Error('Se requiere un respaldo JSON de Estrato, versión 1, 2, 3, 4 o 5.');
+  if(!raw||raw.app!=='estrato'||![1,2,3,4,5,6].includes(raw.version)||!Array.isArray(raw.stations)||!Number.isSafeInteger(raw.sequence)||raw.sequence<0||raw.sequence>=Number.MAX_SAFE_INTEGER)throw new Error('Se requiere un respaldo JSON de Estrato, versión 1 a 6.');
   if(raw.version>=3&&!Array.isArray(raw.campaigns))throw new Error('El respaldo v3 debe incluir las campañas.');
   const legacy=raw.version===1,ids=new Set(),uids=new Set(),records=[],trash=[],history=[],drafts=[];let max=raw.sequence;
   for(const r of raw.stations){const fields=validateRecord(r,legacy);fields.samples=await decodeSamples(r.samples);if(ids.has(fields.id)||(!legacy&&uids.has(fields.uid)))throw new Error('Identidad o ID repetidos en estaciones.');ids.add(fields.id);if(!legacy)uids.add(fields.uid);max=Math.max(max,idNumber(fields.id));const photos=await decodePhotos(r.photos,r.id),photoError=measurementPhotoError(fields.measurements,photos,r.id);if(photoError)throw new Error(photoError);records.push({...fields,photoCount:photos.length,photos});}
@@ -404,16 +510,16 @@ async function validateBackup(raw) {
     if(!Array.isArray(raw.trash)||!Array.isArray(raw.history)||!Array.isArray(raw.drafts))throw new Error('El respaldo v2 debe incluir papelera, versiones y borradores.');
     for(const e of raw.trash){const record=validateRecord(e.record);record.samples=await decodeSamples(e.record.samples);if(e.uid!==record.uid||uids.has(e.uid)||!validDate(e.deletedAt))throw new Error('Entrada de papelera inválida o repetida.');uids.add(e.uid);max=Math.max(max,idNumber(record.id));const photos=await decodePhotos(e.photos,'Papelera '+record.id),photoError=measurementPhotoError(record.measurements,photos,'Papelera '+record.id);if(photoError)throw new Error(photoError);trash.push({uid:e.uid,record:{...record,photoCount:photos.length},photos,deletedAt:e.deletedAt});}
     const historyUids=new Set();for(const e of raw.history){const record=validateRecord(e.record);record.samples=await decodeSamples(e.record.samples);if(e.uid!==record.uid||historyUids.has(e.uid)||!validDate(e.savedAt)||!uids.has(e.uid))throw new Error('Versión anterior inválida o sin estación asociada.');historyUids.add(e.uid);const photos=await decodePhotos(e.photos,'Versión '+record.id),photoError=measurementPhotoError(record.measurements,photos,'Versión '+record.id);if(photoError)throw new Error(photoError);history.push({uid:e.uid,record:{...record,photoCount:photos.length},photos,savedAt:e.savedAt});}
-    const draftKeys=new Set();for(const d of raw.drafts){if(!d||!validUID(d.key)||draftKeys.has(d.key)||!validDate(d.savedAt)||!validDate(d.draftDate)||!d.values||FIELDS.some(key=>typeof d.values[key]!=='string'||d.values[key].length>(key==='observaciones'?20000:key==='litologia'?200:100))||!TYPES.includes(d.values.tipo)||!(d.editingId===null||validID(d.editingId))||!(d.editingUid===null||validUID(d.editingUid))||!(d.editingRevision===null||(Number.isSafeInteger(d.editingRevision)&&d.editingRevision>0)))throw new Error('Borrador inválido.');draftKeys.add(d.key);const values={};FIELDS.forEach(key=>values[key]=d.values[key]);const samples=await decodeSamples(d.samples,true),photos=await decodePhotos(d.photos,'Borrador'),measurementDraft=validateMeasurementDraft(d.measurementDraft,photos,'Borrador');drafts.push({key:d.key,editingId:d.editingId,editingUid:d.editingUid,editingRevision:d.editingRevision,draftDate:d.draftDate,values,templateKey:validTemplate(d.templateKey)?d.templateKey:'',campaignUid:d.campaignUid||null,samples,photos,measurementDraft,savedAt:d.savedAt});}
+    const draftKeys=new Set();for(const d of raw.drafts){if(!d||!validUID(d.key)||draftKeys.has(d.key)||!validDate(d.savedAt)||!validDate(d.draftDate)||!d.values||FIELDS.some(key=>typeof d.values[key]!=='string'||d.values[key].length>(key==='observaciones'?20000:key==='litologia'?200:100))||!TYPES.includes(d.values.tipo)||!(d.editingId===null||validID(d.editingId))||!(d.editingUid===null||validUID(d.editingUid))||!(d.editingRevision===null||(Number.isSafeInteger(d.editingRevision)&&d.editingRevision>0)))throw new Error('Borrador inválido.');draftKeys.add(d.key);const values={};FIELDS.forEach(key=>values[key]=d.values[key]);const samples=await decodeSamples(d.samples,true),photos=await decodePhotos(d.photos,'Borrador'),measurementDraft=validateMeasurementDraft(d.measurementDraft,photos,'Borrador');drafts.push({field:validateFieldNotes(d.field),key:d.key,editingId:d.editingId,editingUid:d.editingUid,editingRevision:d.editingRevision,draftDate:d.draftDate,values,templateKey:validTemplate(d.templateKey)?d.templateKey:'',campaignUid:d.campaignUid||null,samples,photos,measurementDraft,savedAt:d.savedAt});}
   }
-  if(max>=Number.MAX_SAFE_INTEGER)throw new Error('El contador está fuera de rango.');const importedCampaigns=validateCampaigns(raw.campaigns),importedBaseMaps=await decodeBaseMaps(raw.baseMaps);if(raw.version>=4&&!Array.isArray(raw.baseMaps))throw new Error('El respaldo v4 o v5 debe incluir mapas base.');for(const m of importedBaseMaps)if(m.campaignUid&&!importedCampaigns.some(c=>c.uid===m.campaignUid))throw new Error('Mapa base con campaña inexistente.');for(const r of [...records,...trash.map(e=>e.record),...history.map(e=>e.record),...drafts])if(r.campaignUid&&!importedCampaigns.some(c=>c.uid===r.campaignUid))throw new Error('Una estación o borrador refiere a una campaña inexistente.');return {records,sequence:max,trash,history,drafts,legacy,mapLayers:validateMapLayers(raw.mapLayers),campaigns:importedCampaigns,baseMaps:importedBaseMaps};
+  if(max>=Number.MAX_SAFE_INTEGER)throw new Error('El contador está fuera de rango.');const importedCampaigns=validateCampaigns(raw.campaigns),importedBaseMaps=await decodeBaseMaps(raw.baseMaps);if(raw.version>=4&&!Array.isArray(raw.baseMaps))throw new Error('El respaldo debe incluir mapas base.');for(const m of importedBaseMaps)if(m.campaignUid&&!importedCampaigns.some(c=>c.uid===m.campaignUid))throw new Error('Mapa base con campaña inexistente.');for(const r of [...records,...trash.map(e=>e.record),...history.map(e=>e.record),...drafts])if(r.campaignUid&&!importedCampaigns.some(c=>c.uid===r.campaignUid))throw new Error('Una estación o borrador refiere a una campaña inexistente.');return {records,sequence:max,trash,history,drafts,legacy,mapLayers:validateMapLayers(raw.mapLayers),campaigns:importedCampaigns,baseMaps:importedBaseMaps};
 }
 async function fingerprint(r) {
   const fields=[r.fecha,...FIELDS.map(k=>r[k])],photos=[];
   for(const p of r.photos){const hash=await crypto.subtle.digest('SHA-256',await p.blob.arrayBuffer());photos.push([...new Uint8Array(hash)].map(n=>n.toString(16).padStart(2,'0')).join(''));}
   const samples=[];for(const s of r.samples||[]){const hashes=[];for(const p of s.photos){const hash=await crypto.subtle.digest('SHA-256',await p.blob.arrayBuffer());hashes.push([...new Uint8Array(hash)]);}samples.push([s.code,s.description,s.state,hashes]);}
   const measurements=measurementsForRecord(r).map(({id,photoIds,...m})=>[m,(photoIds||[]).map(photoId=>(r.photos||[]).findIndex(photo=>photo.id===photoId))]);
-  return JSON.stringify([fields,photos,r.campaignUid||null,samples,r.templateKey||'',measurements]);
+  return JSON.stringify([validateFieldNotes(r.field),fields,photos,r.campaignUid||null,samples,r.templateKey||'',measurements]);
 }
 async function importContext(parsed,local) {
   const campaignMerge=mergeCampaigns(local.campaigns||[],parsed.campaigns||[]);const remap=r=>{if(r.campaignUid)r.campaignUid=campaignMerge.mapping.get(r.campaignUid)||r.campaignUid;};parsed.records.forEach(remap);parsed.trash.forEach(e=>remap(e.record));parsed.history.forEach(e=>remap(e.record));parsed.drafts.forEach(remap);parsed.campaigns=campaignMerge.merged;for(const m of parsed.baseMaps||[])remap(m);const mergedBaseMaps=await mergeBaseMaps(local.baseMaps||[],parsed.baseMaps||[]);
@@ -432,13 +538,29 @@ function planImport(context,policy) {
       const updated={...r,id:same.id,uid:same.uid,revision:same.revision+1,updatedAt:new Date().toISOString()};updates.push(updated);history.push({uid:same.uid,record:(({photos,...fields})=>fields)(same),photos:same.photos,savedAt:new Date().toISOString()});mapping.set(r.uid,same.uid);rows.push({source:r.id,target:same.id,action:'Actualizar misma identidad · se guarda la versión actual',record:r,local:same});
     }else{
       const copyIdentity=usedUids.has(r.uid),uid=copyIdentity?newUID():r.uid,id=usedIds.has(r.id)?allocate():r.id;
-      const added={...r,id,uid,revision:1,updatedAt:new Date().toISOString(),...(id!==r.id?{originalId:r.id}:{}),...(copyIdentity?{copyOfUid:r.uid}:{})};adds.push(added);usedIds.add(id);usedUids.add(uid);mapping.set(r.uid,uid);rows.push({source:r.id,target:id,action:same?'Conservar ambas versiones':id!==r.id?'Añadir con nuevo ID · otra identidad':'Añadir estación',record:r,local:same});
+      const added={...r,id,uid,...(id!==r.id?{originalId:r.id}:{}),...(copyIdentity?{copyOfUid:r.uid}:{})};adds.push(added);usedIds.add(id);usedUids.add(uid);mapping.set(r.uid,uid);rows.push({source:r.id,target:id,action:same?'Conservar ambas versiones':id!==r.id?'Añadir con nuevo ID · otra identidad':'Añadir estación',record:r,local:same});
     }
   }
   const historyKnown=new Set([...local.history.map(e=>e.uid),...history.map(e=>e.uid)]);
   for(const e of parsed.trash){if(!usedUids.has(e.uid)){trash.push(e);usedUids.add(e.uid);mapping.set(e.uid,e.uid);}}
   for(const e of parsed.history){const uid=mapping.get(e.uid);if(!uid||historyKnown.has(uid))continue;const active=[...adds,...updates].find(r=>r.uid===uid);history.push({...e,uid,record:{...e.record,uid,id:active?.id||e.record.id}});historyKnown.add(uid);}
-  const draftKnown=new Set(local.drafts.map(d=>d.key));for(const d of parsed.drafts)if(!draftKnown.has(d.key)){const mapped=d.editingUid&&mapping.get(d.editingUid),active=[...adds,...updates,...local.records].find(r=>r.uid===mapped);drafts.push({...d,editingId:active?.id||d.editingId,editingUid:mapped||d.editingUid});}
+  const draftKnown = new Set(local.drafts.map(d => d.key));
+  const sourceStations = new Map(incoming.map(({record}) => [record.uid, record]));
+  const targetStations = new Map([...local.records, ...adds, ...updates].map(r => [r.uid, r]));
+  for (const draft of parsed.drafts) {
+    if (draftKnown.has(draft.key)) continue;
+    const mapped = mapping.get(draft.editingUid);
+    const target = targetStations.get(mapped);
+    const source = sourceStations.get(draft.editingUid);
+    let revision = draft.editingRevision;
+    if (source && target && revision != null) {
+      // A draft based on the imported contents follows their new revision. A stale draft stays stale.
+      if (revision === source.revision) revision = target.revision;
+      else if (revision === target.revision) revision = source.revision;
+    }
+    drafts.push({...draft, editingId:target?.id ?? draft.editingId,
+      editingUid:mapped ?? draft.editingUid, editingRevision:revision});
+  }
   const layers=mergeMapLayers(local.mapLayers||[],parsed.mapLayers||[]);return {adds,updates,rows,history,trash,drafts,sequence,unchanged,layers,addedLayers:layers.length-(local.mapLayers||[]).length,campaigns:parsed.campaigns,baseMaps:context.mergedBaseMaps};
 }
 function showImportPreview(context) {
@@ -453,13 +575,14 @@ function showImportPreview(context) {
 async function importBackup(file) {
   if(!file||busy||photoBusy)return;setBusy(true);notify('Validando respaldo y fotos…');
   try{
-    await persistDraft();if(file.size>250*1048576)throw new Error('El respaldo supera 250 MB.');const parsed=await validateBackup(JSON.parse(await file.text())),local=await snapshot(),context=await importContext(parsed,local),policy=await showImportPreview(context);if(!policy){notify('Importación cancelada.');return;}
+    checkBackupSize(file.size);
+    await persistDraft();const parsed=await validateBackup(JSON.parse(await file.text())),local=await snapshot(),context=await importContext(parsed,local),policy=await showImportPreview(context);if(!policy){notify('Importación cancelada.');return;}
     const plan=planImport(context,policy);
     await writeTransaction(STORES,async tx=>{
       const meta=tx.objectStore('meta'),g=await request(meta.get('generation'));
       if((g?.value||0)!==local.generation)throw new Error('La colección cambió en otra pestaña durante la vista previa. Vuelve a importar para revisar los cambios.');
       const currentSeq=await request(meta.get('sequence'));if((currentSeq?.value||0)!==local.sequence)throw new Error('El contador cambió. Vuelve a importar.');
-      for(const r of [...plan.adds,...plan.updates]){const {photos,...fields}=r;tx.objectStore('stations').put(fields);tx.objectStore('photos').put({stationId:r.id,items:photos});}
+      for(const r of [...plan.adds,...plan.updates]){await queueWithdrawalIfReserved(meta,r,r.revision);const {photos,...fields}=r;tx.objectStore('stations').put(fields);tx.objectStore('photos').put({stationId:r.id,items:photos});}
       for(const e of plan.history)tx.objectStore('history').put(e);for(const e of plan.trash)tx.objectStore('trash').add(e);for(const d of plan.drafts)tx.objectStore('drafts').add(d);
       meta.put({key:'sequence',value:plan.sequence});meta.put({key:'mapLayers',value:plan.layers});meta.put({key:'campaigns',value:plan.campaigns});meta.put({key:'baseMaps',value:plan.baseMaps});await bumpGeneration(meta);
     });await refresh();if(!editingId)$('station-id').value=await nextId();notify('Importación completa: '+plan.adds.length+' nuevas, '+plan.updates.length+' actualizadas, '+plan.unchanged+' idénticas. Las estaciones de otra identidad se conservan por separado.');
@@ -470,12 +593,12 @@ async function submitStation(asNew=false) {
   try{clearTimeout(draftTimer);await draftWrites.catch(()=>{});const id=await saveRecord(record,draftPhotos,asNew?null:editingId,{uid:editingUid,revision:editingRevision,draftKey});await clearForm();await refresh();const saved=stations.find(s=>s.id===id),count=qualityIssues(saved).length;notify(id+' guardada en este dispositivo.'+(count?' Tiene '+count+' avisos de revisión; puedes consultarlos en Ver estación.':''));switchTab('list');}catch(e){notify(friendlyError(e),true);}finally{setBusy(false);}
 }
 
-function setBusy(value) { busy = value; $('station-form').inert = value; ['save','save-as-new','reset','import-json','export-csv','export-zip','export-json','export-geojson','export-samples','export-report','load-demo','basemap-save','map-import','apply-update'].forEach(id => $(id).disabled = value);renderTemplate();renderQuickEntry();renderRose(); }
+function setBusy(value) { busy = value; $('station-form').inert = value; ['save','save-as-new','reset','import-json','export-csv','export-zip','export-measurements','export-json','export-geojson','export-samples','export-report','load-demo','basemap-save','map-import','apply-update'].forEach(id => $(id).disabled = value);renderTemplate();renderQuickEntry();renderRose(); }
 function revoke(urls) { urls.splice(0).forEach(url => URL.revokeObjectURL(url)); }
 async function nextId() { const tx = db.transaction('meta','readonly'), done = txDone(tx); const r = await request(tx.objectStore('meta').get('sequence')); await done; return formatId((r?.value||0)+1); }
 async function clearForm() {
   await forgetCurrentDraft(); draftEpoch++; stopCompass(); revoke(photoUrls);revoke(measurementPhotoUrls); draftPhotos = [];draftSamples=[];draftMeasurements=[];primaryMeasurementId=newUID();primaryMeasurementPhotoIds=[];renderSamples(); editingId = null; editingUid = null; editingRevision = null; dirty = false; $('save-as-new').hidden = true; $('draft-status').textContent='El borrador se guarda automáticamente al escribir.';
-  HTMLFormElement.prototype.reset.call($('station-form')); draftDate = new Date().toISOString(); $('date-display').value = readableDate(draftDate);
+  HTMLFormElement.prototype.reset.call($('station-form'));fillFieldNotes(); draftDate = new Date().toISOString(); $('date-display').value = readableDate(draftDate);
   $('form-title').textContent = 'Nueva estación'; $('save').textContent = 'Guardar estación'; $('reset').textContent = 'Limpiar formulario';
   $('gps-status').textContent = 'Coordenadas en grados decimales (WGS84). También puedes escribirlas.';
   $('compass-status').textContent = 'Lectura sugerida. Sostén el teléfono plano y comprueba con tu brújula de campo.';
@@ -495,7 +618,7 @@ function validation(r) {
   return errors;
 }
 function collectForm() {
-  const r = {fecha:draftDate,campaignUid:$('campaign').value||null,templateKey:$('field-template').value,samples:structuredClone(draftSamples)};
+  const r = {field:readFieldNotes(),fecha:draftDate,campaignUid:$('campaign').value||null,templateKey:$('field-template').value,samples:structuredClone(draftSamples)};
   FIELDS.forEach(key => { const input = $(key); r[key] = ['litologia','tipo','observaciones'].includes(key) ? input.value.trim() : input.validity.badInput ? NaN : input.value === '' ? null : Number(input.value); });
   const method=$('primary-measurement-method').value,quality=$('primary-measurement-quality').value,notes=$('primary-measurement-notes').value.trim(),primaryHasValues=[r.rumbo,r.buzamiento,r.dir_buzamiento].some(value=>value!==null),primaryHasMetadata=method!=='compass'||quality!=='unassessed'||notes.length>0||primaryMeasurementPhotoIds.length>0;
   r.measurements=primaryHasValues||primaryHasMetadata?[{id:primaryMeasurementId||newUID(),kind:'planar',feature:r.tipo,strike:r.rumbo,dip:r.buzamiento,dipDirection:r.dir_buzamiento,trend:null,plunge:null,method,quality,notes,photoIds:[...primaryMeasurementPhotoIds]},...structuredClone(draftMeasurements)]:structuredClone(draftMeasurements);
@@ -565,6 +688,7 @@ async function showDetail(id) {
     if(linked.length){card.append(element('p','Evidencia fotográfica','badge'));for(const {photo,photoIndex} of linked){const url=URL.createObjectURL(photo.blob);detailUrls.push(url);const img=element('img');img.src=url;img.alt='Foto '+(photoIndex+1)+' asociada a M'+String(index+1).padStart(2,'0');img.style.marginTop='10px';card.append(img);}}
     section.append(card);
   }
+  appendFieldDetail($('detail-content'),s.field);
   $('detail-content').append(section);appendSampleDetail(s);
   for(const [i,p] of photos.entries()) { const url=URL.createObjectURL(p.blob);detailUrls.push(url);const img=element('img');img.src=url;img.alt=id+' · Foto '+(i+1);img.style.marginTop='18px';$('detail-content').append(img); }
   $('restore-history').hidden=!previousVersions.some(e=>e.uid===s.uid); $('restore-history').onclick=()=>restoreHistory(s.uid).catch(e=>notify(friendlyError(e),true)); $('detail-dialog').showModal();
@@ -572,7 +696,7 @@ async function showDetail(id) {
 async function editStation(id) {
   if(dirty && !confirm('Hay cambios sin guardar. ¿Descartarlos para editar '+id+'?'))return;
   const s=stations.find(r=>r.id===id);if(!s)return;
-  const items=await readPhotos(id),measurements=measurementsForRecord(s),primary=measurements.find(m=>isPrimaryMeasurement(m,s));await forgetCurrentDraft();draftEpoch++;stopCompass();revoke(photoUrls);draftPhotos=items;primaryMeasurementId=primary?.id||newUID();primaryMeasurementPhotoIds=[...(primary?.photoIds||[])];draftMeasurements=measurements.filter(m=>m!==primary).map(m=>structuredClone(m));$('primary-measurement-method').value=MEASUREMENT_METHODS.includes(primary?.method)?primary.method:'not-recorded';$('primary-measurement-quality').value=MEASUREMENT_QUALITIES.includes(primary?.quality)?primary.quality:'unassessed';$('primary-measurement-notes').value=primary?.notes||'';editingId=id;editingUid=s.uid;editingRevision=s.revision;draftDate=s.fecha;dirty=false;$('save-as-new').hidden=false;clearErrors();
+  const items=await readPhotos(id),measurements=measurementsForRecord(s),primary=measurements.find(m=>isPrimaryMeasurement(m,s));await forgetCurrentDraft();draftEpoch++;stopCompass();revoke(photoUrls);draftPhotos=items;primaryMeasurementId=primary?.id||newUID();primaryMeasurementPhotoIds=[...(primary?.photoIds||[])];draftMeasurements=measurements.filter(m=>m!==primary).map(m=>structuredClone(m));$('primary-measurement-method').value=MEASUREMENT_METHODS.includes(primary?.method)?primary.method:'not-recorded';$('primary-measurement-quality').value=MEASUREMENT_QUALITIES.includes(primary?.quality)?primary.quality:'unassessed';$('primary-measurement-notes').value=primary?.notes||'';fillFieldNotes(s.field);editingId=id;editingUid=s.uid;editingRevision=s.revision;draftDate=s.fecha;dirty=false;$('save-as-new').hidden=false;clearErrors();
   draftSamples=structuredClone(s.samples||[]);fillCampaignSelect('campaign');if(s.campaignUid&&!$('campaign').querySelector('option[value="'+s.campaignUid+'"]')){const o=element('option',campaignName(s.campaignUid)+' · archivada');o.value=s.campaignUid;$('campaign').append(o);}$('campaign').value=s.campaignUid||'';renderSamples();
   $('field-template').value=s.templateKey||'';renderTemplate();renderQuickEntry();scheduleQuality();
   FIELDS.forEach(key=>$(key).value=s[key]??'');$('station-id').value=id;$('date-display').value=readableDate(s.fecha);$('form-title').textContent='Editar estación';$('save').textContent='Guardar cambios';$('reset').textContent='Cancelar edición';renderPhotos();renderMeasurements();switchTab('new');
@@ -716,16 +840,28 @@ function photoName(id,i,p){const ext=p.blob.type==='image/png'?'png':p.blob.type
 // Quote every value; neutralize spreadsheet formulas only in free-text fields.
 function csvCell(value,text=false){let s=String(value??'');if(text&&/^[\s]*[=+\-@\t\r\n]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';}
 function makeCSV(records){return '\uFEFF'+COLUMNS.join(',')+'\r\n'+records.map(r=>{const measurements=measurementsForRecord(r),values={...r,nombres_fotos:r.photos.map((p,i)=>photoName(r.id,i,p)).join(';'),numero_mediciones:measurements.length,mediciones_estructurales_json:JSON.stringify(measurements.map(m=>measurementForExport(r,m)))};return COLUMNS.map(key=>csvCell(values[key],['litologia','observaciones','tipo','mediciones_estructurales_json'].includes(key))).join(',');}).join('\r\n')+(records.length?'\r\n':'');}
+function makeMeasurementsCSV(records) {
+  const rows = [['estacion_uid','estacion_id','campana_uid','numero','tipo_medicion','estructura',
+    'rumbo','buzamiento','direccion_buzamiento','tendencia','inmersion','metodo','calidad','notas','fotos']];
+  for (const record of records) {
+    for (const [index, measurement] of measurementsForRecord(record).entries()) {
+      const m = measurementForExport(record, measurement);
+      rows.push([record.uid, record.id, record.campaignUid, index + 1, m.kind, m.feature,
+        m.strike, m.dip, m.dipDirection, m.trend, m.plunge, m.method, m.quality, m.notes, m.evidence_photos.join(';')]);
+    }
+  }
+  return '\uFEFF' + rows.map(row => row.map(value => csvCell(value, typeof value === 'string')).join(',')).join('\r\n') + '\r\n';
+}
 function download(blob,name){const url=URL.createObjectURL(blob),a=element('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);}
 function fileStamp(){return new Date().toISOString().replace(/[:.]/g,'-');}
 // ZIP32, STORE (no compression), UTF-8 names, CRC32; JPEGs are already compressed.
 const CRC_TABLE=Uint32Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xedb88320^(n>>>1):n>>>1;return n>>>0;});
 function crc32(data){let c=0xffffffff;for(const b of data)c=CRC_TABLE[(c^b)&255]^(c>>>8);return (c^0xffffffff)>>>0;}
 function header(size){const b=new Uint8Array(size);return {bytes:b,view:new DataView(b.buffer)};}
-async function makeZIP(files){
+async function makeZIP(files, now = new Date()){
   if(files.length>65535)throw new Error('Demasiados archivos para ZIP32. Exporta JSON.');
   const encoder=new TextEncoder(),parts=[],central=[];let offset=0;
-  const now=new Date(),year=Math.max(1980,Math.min(2107,now.getFullYear())),time=(now.getHours()<<11)|(now.getMinutes()<<5)|(now.getSeconds()>>1),date=((year-1980)<<9)|((now.getMonth()+1)<<5)|now.getDate();
+  const year=Math.max(1980,Math.min(2107,now.getFullYear())),time=(now.getHours()<<11)|(now.getMinutes()<<5)|(now.getSeconds()>>1),date=((year-1980)<<9)|((now.getMonth()+1)<<5)|now.getDate();
   for(const file of files){const name=encoder.encode(file.name),data=new Uint8Array(await file.blob.arrayBuffer()),crc=crc32(data);if(data.length>0xffffffff||offset+30+name.length+data.length>0xffffffff)throw new Error('El paquete supera el límite de ZIP32 (4 GB). Exporta JSON.');
     const l=header(30),v=l.view;v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint16(6,0x0800,true);v.setUint16(10,time,true);v.setUint16(12,date,true);v.setUint32(14,crc,true);v.setUint32(18,data.length,true);v.setUint32(22,data.length,true);v.setUint16(26,name.length,true);parts.push(l.bytes,name,data);
     const c=header(46),w=c.view;w.setUint32(0,0x02014b50,true);w.setUint16(4,20,true);w.setUint16(6,20,true);w.setUint16(8,0x0800,true);w.setUint16(12,time,true);w.setUint16(14,date,true);w.setUint32(16,crc,true);w.setUint32(20,data.length,true);w.setUint32(24,data.length,true);w.setUint16(28,name.length,true);w.setUint32(42,offset,true);central.push(c.bytes,name);offset+=30+name.length+data.length;
@@ -734,14 +870,30 @@ async function makeZIP(files){
   const end=header(22),v=end.view;v.setUint32(0,0x06054b50,true);v.setUint16(8,files.length,true);v.setUint16(10,files.length,true);v.setUint32(12,centralSize,true);v.setUint32(16,offset,true);return new Blob([...parts,...central,end.bytes],{type:'application/zip'});
 }
 function toDataURL(blob){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(reader.error);reader.readAsDataURL(blob);});}
+async function geologyPackage(records,campaigns){
+  const snap={campaigns};
+  const files=[{name:'estaciones.csv',blob:new Blob([makeCSV(records)],{type:'text/csv;charset=utf-8'})}];files.push({name:'mediciones.csv',blob:new Blob([makeMeasurementsCSV(records)],{type:'text/csv;charset=utf-8'})});files.push({name:'muestras.csv',blob:new Blob([makeSamplesCSV(records,snap.campaigns)],{type:'text/csv;charset=utf-8'})});const included=snap.campaigns.filter(c=>records.some(r=>r.campaignUid===c.uid));files.push({name:'campanas.csv',blob:new Blob(['\uFEFFuid,nombre,zona,inicio,fin,notas,archivada,estaciones\r\n'+included.map(c=>[c.uid,c.name,c.area,c.start,c.end,c.description,c.archived,records.filter(r=>r.campaignUid===c.uid).map(r=>r.id).join(';')].map(v=>csvCell(v,true)).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'})});for(const r of records){r.photos.forEach((p,i)=>files.push({name:photoName(r.id,i,p),blob:p.blob}));for(const sample of r.samples||[])sample.photos.forEach((p,i)=>files.push({name:samplePhotoName(r,sample,i,p),blob:p.blob}));}
+  files.push({name:'estaciones.geojson',blob:new Blob([JSON.stringify(makeGeoJSON(records,campaigns))])});
+  for(const r of records)if(r.field?.audio){
+    files.push({name:audioName(r.id,r.field.audio),blob:await (await fetch(r.field.audio)).blob()});
+  }
+  return makeZIP(files, new Date(2000,0,1));
+}
 async function exportData(kind){
   if(busy||photoBusy)return;setBusy(true);notify('Preparando exportación…');
-  try{await persistDraft();const snap=await snapshot(),records=kind==='json'?snap.records:snap.records.filter(r=>campaignMatch(r,$('export-campaign').value)),stamp=fileStamp();
+  try{await persistDraft();const snap=await snapshot(),records=kind==='json'?snap.records:snap.records.filter(r=>campaignMatch(r,$('export-campaign').value)&&(!r.field?.reserved||$('include-private').checked)),stamp=fileStamp();
+    if(kind==='measurements')download(new Blob([makeMeasurementsCSV(records)],{type:'text/csv;charset=utf-8'}),'mediciones-'+stamp+'.csv');
     if(kind==='samples')download(new Blob([makeSamplesCSV(records,snap.campaigns)],{type:'text/csv;charset=utf-8'}),'muestras-'+stamp+'.csv');
     if(kind==='csv')download(new Blob([makeCSV(records)],{type:'text/csv;charset=utf-8'}),'estaciones-'+stamp+'.csv');
-    if(kind==='zip'){const files=[{name:'estaciones.csv',blob:new Blob([makeCSV(records)],{type:'text/csv;charset=utf-8'})}];files.push({name:'muestras.csv',blob:new Blob([makeSamplesCSV(records,snap.campaigns)],{type:'text/csv;charset=utf-8'})});const included=snap.campaigns.filter(c=>records.some(r=>r.campaignUid===c.uid));files.push({name:'campanas.csv',blob:new Blob(['\uFEFFuid,nombre,zona,inicio,fin,notas,archivada,estaciones\r\n'+included.map(c=>[c.uid,c.name,c.area,c.start,c.end,c.description,c.archived,records.filter(r=>r.campaignUid===c.uid).map(r=>r.id).join(';')].map(v=>csvCell(v,true)).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'})});for(const r of records){r.photos.forEach((p,i)=>files.push({name:photoName(r.id,i,p),blob:p.blob}));for(const sample of r.samples||[])sample.photos.forEach((p,i)=>files.push({name:samplePhotoName(r,sample,i,p),blob:p.blob}));}download(await makeZIP(files),'campo-'+stamp+'.zip');}
+    if(kind==='zip'){
+      const selected=records.filter(r=>!r.field?.reserved || $('include-private').checked);
+      if(!selected.length)throw Error('La selección no contiene estaciones para este paquete.');
+      download(await geologyPackage(selected,snap.campaigns),'estrato-geologia-'+stamp+'.zip');
+      notify('Paquete QGIS preparado: '+selected.length+' estaciones.');
+      return;
+    }
     if(kind==='geojson')download(new Blob([JSON.stringify(makeGeoJSON(records,snap.campaigns))],{type:'application/geo+json;charset=utf-8'}),'estaciones-'+stamp+'.geojson');
-    if(kind==='json')download(new Blob([JSON.stringify(await backupData(snap))],{type:'application/json;charset=utf-8'}),'respaldo-estrato-'+stamp+'.json');
+    if(kind==='json')download(await makeBackupBlob(snap),'respaldo-estrato-'+stamp+'.json');
     notify('Exportación preparada: '+records.length+' estaciones. Comprueba que el archivo quedó guardado en Descargas o Archivos.');
   }catch(e){notify(friendlyError(e),true);}finally{setBusy(false);}
 }
@@ -755,12 +907,35 @@ async function updateStorage(){
   }catch{$('storage').textContent='Uso no disponible';$('storage-detail').textContent='El navegador no permite estimar el espacio. Guarda respaldos frecuentes.';}
 }
 async function askPersistence(){try{const granted=await navigator.storage?.persist?.();await updateStorage();notify(granted?'Almacenamiento persistente concedido.':'El navegador no concedió almacenamiento persistente. Puedes seguir usando la app; descarga respaldos JSON.');}catch{notify('Este navegador no permite solicitar almacenamiento persistente. Descarga respaldos JSON.');}}
-function updateNetwork(){$('network').textContent=navigator.onLine?'Con conexión':'Sin conexión';}
+function updateNetwork(){const status=$('network');status.textContent=navigator.onLine?'Con conexión':'Sin conexión';status.toggleAttribute('data-offline',!navigator.onLine);}
 window.addEventListener('pagehide',()=>persistDraft().catch(()=>{}));
 function waitingUpdate(){if(registration?.waiting){$('apply-update').hidden=false;$('update-status').textContent='Hay una versión nueva lista. Guarda la estación antes de aplicarla.';}}
 async function prepareOffline(){
   if(!isSecureContext||!('serviceWorker' in navigator)){$('offline-ready').textContent='Offline no disponible';notify('Usa HTTPS o localhost para instalar y activar el modo offline.',true);return;}
-  try{registration=await navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'});waitingUpdate();registration.addEventListener('updatefound',()=>{const worker=registration.installing;worker?.addEventListener('statechange',()=>{if(worker.state==='installed')waitingUpdate();});});await navigator.serviceWorker.ready;$('offline-ready').textContent='Lista para usar offline';}
+  try{
+    registration=await navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'});
+    waitingUpdate();
+    registration.addEventListener('updatefound',()=>{
+      const worker=registration.installing;
+      worker?.addEventListener('statechange',()=>{if(worker.state==='installed')waitingUpdate();});
+    });
+    if(!registration.active){
+      const worker=registration.installing || registration.waiting;
+      if(!worker) throw new Error('Instalación interrumpida.');
+      await new Promise((resolve,reject)=>{
+        function checkState(){
+          if(worker.state!=='activated' && worker.state!=='redundant')return;
+          worker.removeEventListener('statechange',checkState);
+          if(worker.state==='activated')resolve();
+          else reject(new Error('Falló la instalación offline.'));
+        }
+        worker.addEventListener('statechange',checkState);
+        checkState();
+      });
+    }
+    await navigator.serviceWorker.ready;
+    $('offline-ready').textContent='Lista para usar offline';
+  }
   catch{$('offline-ready').textContent='Caché offline no preparada';notify('No se pudo preparar la app offline. Abre con conexión y vuelve a cargar antes de salir al campo.',true);}
 }
 // Local coordinate viewer: no remote tiles, scripts, fonts or geocoding.
@@ -783,7 +958,7 @@ function mapFit(coords){
   const span=360-largest;mapState.lon=wrapLon(start+span/2);mapState.lat=(lo+hi)/2;mapState.cos=Math.max(.02,Math.cos(mapState.lat*Math.PI/180));
   mapState.scale=Math.max(.5,Math.min(1e7,(mapState.w-90)/Math.max(.005,span*mapState.cos),(mapState.h-90)/Math.max(.005,hi-lo)));queueMap();
 }
-function fitStations(){mapFit(mapPoints().map(s=>[s.lon,s.lat]));mapReady=true;}
+function fitStations(){mapFit([...mapPoints().map(s=>[s.lon,s.lat]),...sharedPoints.map(f=>f.coords)]);mapReady=true;}
 function queueMap(){if(!mapFrame)mapFrame=requestAnimationFrame(()=>{mapFrame=0;drawMap();});}
 function zoomMap(factor,x=mapState.w/2,y=mapState.h/2){const before=mapUnproject(x,y);mapState.scale=Math.max(.5,Math.min(1e7,mapState.scale*factor));mapState.lon=wrapLon(before[0]-(x-mapState.w/2)/(mapState.cos*mapState.scale));mapState.lat=Math.max(-90,Math.min(90,before[1]+(y-mapState.h/2)/mapState.scale));queueMap();}
 function niceStep(raw){const power=10**Math.floor(Math.log10(raw)),n=raw/power;return (n<=1?1:n<=2?2:n<=5?5:10)*power;}
@@ -792,7 +967,7 @@ function drawMap(){
   const dpr=Math.min(2,window.devicePixelRatio||1);if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);}mapState.w=w;mapState.h=h;
   if(!mapReady){mapReady=true;fitStations();}
   const ctx=canvas.getContext('2d'),css=getComputedStyle(document.documentElement),ink=css.getPropertyValue('--ink').trim(),paper=css.getPropertyValue('--paper').trim(),line=css.getPropertyValue('--line').trim();ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle=paper;ctx.fillRect(0,0,w,h);ctx.font='12px system-ui';ctx.textAlign='left';ctx.textBaseline='top';
-  const empty=!stations.length&&!selectedBaseMap()&&!mapLayers.some(layer=>layer.visible)&&!mapLocation;
+  const empty=!$('napo-reference').checked&&!sharedPoints.length&&!stations.length&&!selectedBaseMap()&&!mapLayers.some(layer=>layer.visible)&&!mapLocation;
   $('map-frame').classList.toggle('is-empty',empty);$('map-empty').hidden=!empty;canvas.tabIndex=empty?-1:0;canvas.setAttribute('aria-hidden',String(empty));
   $('map-filters').hidden=!stations.length;$('map-fit').hidden=!stations.length;$('map-station-choice').hidden=!stations.length;
   $('map-measure-actions').hidden=empty;$('map-measure-status').hidden=empty;$('map-help').hidden=empty;
@@ -804,8 +979,9 @@ function drawMap(){
   for(let lat=Math.ceil(south/latStep)*latStep,i=0;lat<=north&&i<30;lat+=latStep,i++){const y=h/2-(lat-mapState.lat)*mapState.scale;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();ctx.fillText(lat.toFixed(Math.max(0,Math.min(6,-Math.floor(Math.log10(latStep)))))+'°',4,y+3);}
   const trace=coords=>{let lastLon;coords.forEach((c,i)=>{let dl=wrapLon(c[0]-mapState.lon);if(lastLon!==undefined)dl=lastLon+wrapLon(dl-lastLon);lastLon=dl;const x=w/2+dl*mapState.cos*mapState.scale,y=h/2-(c[1]-mapState.lat)*mapState.scale;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);});};
   const geometry=g=>{if(!g)return;if(g.type==='GeometryCollection'){g.geometries.forEach(geometry);return;}if(g.type==='Point'||g.type==='MultiPoint'){const ps=g.type==='Point'?[g.coordinates]:g.coordinates;for(const c of ps){const [x,y]=mapProject(c[0],c[1]);if(x< -8||x>w+8||y< -8||y>h+8)continue;ctx.beginPath();ctx.arc(x,y,5,0,Math.PI*2);ctx.fill();}return;}if(g.type==='LineString'||g.type==='MultiLineString'){for(const path of g.type==='LineString'?[g.coordinates]:g.coordinates){ctx.beginPath();trace(path);ctx.stroke();}return;}for(const rings of g.type==='Polygon'?[g.coordinates]:g.coordinates){ctx.beginPath();for(const ring of rings){trace(ring);ctx.closePath();}ctx.globalAlpha=.2;ctx.fill('evenodd');ctx.globalAlpha=1;ctx.stroke();}};
+  drawNapo(ctx,trace);
   for(const layer of mapLayers.filter(l=>l.visible)){ctx.strokeStyle=layer.color;ctx.fillStyle=layer.color;ctx.lineWidth=2;for(const f of layer.data.features)geometry(f.geometry);}
-  mapState.hits=[];const labelSpots=[];for(const s of mapPoints()){const [x,y]=mapProject(s.lon,s.lat);if(x< -20||x>w+20||y< -20||y>h+20)continue;mapState.hits.push({x,y,id:s.id});ctx.fillStyle=lithologyColor(s.litologia);ctx.strokeStyle=paper;ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,y,9,0,Math.PI*2);ctx.fill();ctx.stroke();if(mapSelected===s.id){ctx.strokeStyle=ink;ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,15,0,Math.PI*2);ctx.stroke();}if(labelSpots.length<100&&!labelSpots.some(p=>Math.abs(p.x-x)<90&&Math.abs(p.y-y)<26)){ctx.font='bold 13px system-ui';ctx.lineWidth=4;ctx.strokeStyle=paper;ctx.strokeText(s.id,x+13,y-9);ctx.fillStyle=ink;ctx.fillText(s.id,x+13,y-9);labelSpots.push({x,y});}}
+  mapState.hits=[];drawTeamPoints(ctx,w,h);const labelSpots=[];for(const s of mapPoints()){const [x,y]=mapProject(s.lon,s.lat);if(x< -20||x>w+20||y< -20||y>h+20)continue;mapState.hits.push({x,y,id:s.id});ctx.fillStyle=lithologyColor(s.litologia);ctx.strokeStyle=paper;ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,y,9,0,Math.PI*2);ctx.fill();ctx.stroke();if(mapSelected===s.id){ctx.strokeStyle=ink;ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,15,0,Math.PI*2);ctx.stroke();}if(labelSpots.length<100&&!labelSpots.some(p=>Math.abs(p.x-x)<90&&Math.abs(p.y-y)<26)){ctx.font='bold 13px system-ui';ctx.lineWidth=4;ctx.strokeStyle=paper;ctx.strokeText(s.id,x+13,y-9);ctx.fillStyle=ink;ctx.fillText(s.id,x+13,y-9);labelSpots.push({x,y});}}
   if(mapLocation){const [x,y]=mapProject(mapLocation.lon,mapLocation.lat);ctx.fillStyle='#1573d1';ctx.strokeStyle=paper;ctx.lineWidth=3;const radius=mapLocation.accuracy/111195*mapState.scale;if(radius>2){ctx.save();ctx.globalAlpha=.17;ctx.beginPath();ctx.arc(x,y,Math.min(1e5,radius),0,2*Math.PI);ctx.fill();ctx.restore();}ctx.beginPath();ctx.arc(x,y,7,0,2*Math.PI);ctx.fill();ctx.stroke();}
   drawMeasure(ctx,ink,paper);
   const edge=mapUnproject(w/2+100,h/2),meters=distanceMeters({lon:mapState.lon,lat:mapState.lat},{lon:edge[0],lat:edge[1]});ctx.fillStyle=ink;ctx.strokeStyle=ink;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(14,22);ctx.lineTo(114,22);ctx.moveTo(14,18);ctx.lineTo(14,26);ctx.moveTo(114,18);ctx.lineTo(114,26);ctx.stroke();ctx.font='12px system-ui';ctx.fillText('≈ '+mapDistance(meters),14,30);
@@ -821,15 +997,22 @@ function renderMapChoices(){
   $('map-legend').replaceChildren(...[...new Set(points.map(s=>s.litologia))].map(l=>{const e=element('span'),dot=element('i',undefined,'map-dot');dot.style.backgroundColor=lithologyColor(l);e.append(dot,document.createTextNode(l));return e;}));renderMapSelection();renderRose();queueMap();
 }
 function renderMapSelection(){const card=$('map-selected'),s=stations.find(s=>s.id===mapSelected);card.hidden=!s;card.replaceChildren();if(!s)return;card.append(element('h2',s.id+' · '+s.litologia),element('p',s.lat.toFixed(6)+', '+s.lon.toFixed(6)+' · '+s.photoCount+' fotos','hint'));if(mapLocation)card.append(element('p','Desde tu última ubicación: '+mapDistance(distanceMeters(mapLocation,s))+' en línea recta · precisión GPS ±'+Math.round(mapLocation.accuracy)+' m','hint'));const b=element('button','Ver datos y fotos','primary full');b.onclick=()=>showDetail(s.id).catch(e=>notify(friendlyError(e),true));card.append(b);}
-function selectMapStation(id,center=false){mapSelected=id;$('map-station').value=id;const s=stations.find(s=>s.id===id);if(center&&s){mapState.lon=s.lon;mapState.lat=s.lat;mapState.cos=Math.max(.02,Math.cos(s.lat*Math.PI/180));}renderMapSelection();queueMap();}
+function selectMapStation(id,center=false){if(id.startsWith('team:')){showSharedPoint(id.slice(5));return;}mapSelected=id;$('map-station').value=id;const s=stations.find(s=>s.id===id);if(center&&s){mapState.lon=s.lon;mapState.lat=s.lat;mapState.cos=Math.max(.02,Math.cos(s.lat*Math.PI/180));}renderMapSelection();queueMap();}
 function validateGeoJSON(raw){
   if(!raw||typeof raw!=='object')throw new Error('Archivo GeoJSON inválido.');if(raw.crs&&!['EPSG:4326','urn:ogc:def:crs:OGC:1.3:CRS84','urn:ogc:def:crs:EPSG::4326','CRS84'].includes(raw.crs?.properties?.name))throw new Error('Convierte la capa a WGS84 (EPSG:4326) antes de importarla.');
-  let count=0;const position=p=>{if(!Array.isArray(p)||p.length<2||!Number.isFinite(p[0])||!Number.isFinite(p[1])||Math.abs(p[0])>180||Math.abs(p[1])>90)throw new Error('Coordenadas inválidas: usa longitud, latitud en grados WGS84.');if(++count>100000)throw new Error('La capa supera 100.000 coordenadas. Simplifícala o divide la zona.');return [p[0],p[1]];};
+  let count=0;const position=p=>{if(!Array.isArray(p)||p.length<2||!Number.isFinite(p[0])||!Number.isFinite(p[1])||Math.abs(p[0])>180||Math.abs(p[1])>90)throw new Error('Coordenadas inválidas: usa longitud, latitud en grados WGS84.');if(++count>100000)throw new Error('La capa supera 100.000 coordenadas. Simplifícala o divide la zona.');if(!p.every(Number.isFinite))throw new Error('Las componentes de la coordenada deben ser números finitos.');return p.slice();};
   const line=(cs,ring=false)=>{if(!Array.isArray(cs)||cs.length<(ring?4:2))throw new Error('Línea o polígono incompleto.');const result=cs.map(position);if(ring&&(result[0][0]!==result.at(-1)[0]||result[0][1]!==result.at(-1)[1]))throw new Error('Los anillos de polígonos deben estar cerrados.');return result;};
   const multi=(cs,fn)=>{if(!Array.isArray(cs)||!cs.length)throw new Error('Geometría vacía.');return cs.map(fn);};
   const geometry=(g,depth=0)=>{if(g===null)return null;if(!g||depth>8)throw new Error('Geometría inválida o demasiado anidada.');let c;switch(g.type){case 'Point':c=position(g.coordinates);break;case 'MultiPoint':c=multi(g.coordinates,position);break;case 'LineString':c=line(g.coordinates);break;case 'MultiLineString':c=multi(g.coordinates,x=>line(x));break;case 'Polygon':c=multi(g.coordinates,x=>line(x,true));break;case 'MultiPolygon':c=multi(g.coordinates,x=>multi(x,y=>line(y,true)));break;case 'GeometryCollection':return {type:g.type,geometries:multi(g.geometries,x=>geometry(x,depth+1))};default:throw new Error('Tipo de geometría no compatible.');}return {type:g.type,coordinates:c};};
   const features=raw.type==='FeatureCollection'?raw.features:raw.type==='Feature'?[raw]:[{type:'Feature',geometry:raw,properties:{}}];if(!Array.isArray(features)||!features.length||features.length>10000)throw new Error('La capa debe contener entre 1 y 10.000 elementos.');
-  const data={type:'FeatureCollection',features:features.map(f=>{if(!f||f.type!=='Feature')throw new Error('Elemento GeoJSON inválido.');return {type:'Feature',geometry:geometry(f.geometry),properties:{name:String(f.properties?.name??f.properties?.nombre??f.properties?.id??'').slice(0,200)}};})};if(!count)throw new Error('La capa no tiene coordenadas.');return {data,count};
+  const data={type:'FeatureCollection',features:features.map(f=>{if(!f||f.type!=='Feature')throw new Error('Elemento GeoJSON inválido.');
+    if(f.properties!=null&&(typeof f.properties!=='object'||Array.isArray(f.properties)))throw new Error('Atributos GeoJSON inválidos.');
+    const feature={type:'Feature',geometry:geometry(f.geometry),properties:f.properties??null};
+    if(f.id!==undefined){
+      if(typeof f.id!=='string'&&!Number.isFinite(f.id))throw new Error('Identificador GeoJSON inválido.');
+      feature.id=f.id;
+    }
+    return feature;})};if(!count)throw new Error('La capa no tiene coordenadas.');return {data,count};
 }
 function validateMapLayers(layers){if(layers===undefined)return [];if(!Array.isArray(layers)||layers.length>8)throw new Error('El respaldo contiene demasiadas capas.');const ids=new Set();return layers.map(l=>{if(!l||!validUID(l.id)||ids.has(l.id)||typeof l.name!=='string'||!l.name.trim()||l.name.length>160||typeof l.visible!=='boolean'||!/^#[0-9a-f]{6}$/i.test(l.color)||!validDate(l.importedAt))throw new Error('Capa de respaldo inválida.');ids.add(l.id);return {...l,...validateGeoJSON(l.data)};});}
 function mergeMapLayers(local,incoming){const merged=[...local];for(const l of incoming){if(merged.some(x=>JSON.stringify(x.data)===JSON.stringify(l.data)&&x.name===l.name))continue;merged.push({...l,id:merged.some(x=>x.id===l.id)?newUID():l.id});}if(merged.length>8)throw new Error('El respaldo excedería 8 capas. Exporta y retira alguna capa antes de importar.');return merged;}
@@ -841,7 +1024,7 @@ function renderMapLayers(){
   $('map-layer-count').textContent=mapLayers.length;$('map-layers').replaceChildren();for(const l of mapLayers){const item=element('div',undefined,'map-layer'),label=element('label'),check=element('input');check.type='checkbox';check.checked=l.visible;check.setAttribute('aria-label','Mostrar capa '+l.name);check.onchange=async()=>{if(busy){check.checked=l.visible;return;}try{mapLayers=await mutateMapLayers(current=>current.map(x=>x.id===l.id?{...x,visible:check.checked}:x));queueMap();}catch(e){check.checked=l.visible;notify(friendlyError(e),true);}};const dot=element('i',undefined,'map-dot');dot.style.backgroundColor=l.color;label.append(check,dot,document.createTextNode(l.name));item.append(label,element('p',l.data.features.length+' elementos · '+l.count.toLocaleString('es')+' coordenadas','hint'));const actions=element('div',undefined,'buttons');for(const [text,action] of [['Ver zona',()=>fitLayer(l)],['Exportar capa',()=>download(new Blob([JSON.stringify(l.data)],{type:'application/geo+json'}),'capa-'+l.id+'.geojson')],['Retirar capa',async()=>{if(busy)return;if(!confirm('¿Retirar «'+l.name+'» del dispositivo? Guarda un respaldo o exporta la capa primero. No se borran estaciones.'))return;try{mapLayers=await mutateMapLayers(current=>current.filter(x=>x.id!==l.id));renderMapLayers();queueMap();await updateStorage();}catch(e){notify(friendlyError(e),true);}}]]){const b=element('button',text);b.onclick=action;actions.append(b);}item.append(actions);$('map-layers').append(item);}queueMap();
 }
 async function locateOnMap(){if(!navigator.geolocation){$('map-gps-status').textContent='Este navegador no ofrece GPS. Puedes ver las estaciones igualmente.';return;}const button=$('map-gps');button.disabled=true;$('map-gps-status').textContent='Buscando posición GPS…';navigator.geolocation.getCurrentPosition(p=>{button.disabled=false;const c=p.coords;if(!Number.isFinite(c.latitude)||!Number.isFinite(c.longitude)||Math.abs(c.latitude)>90||Math.abs(c.longitude)>180){$('map-gps-status').textContent='El dispositivo devolvió coordenadas inválidas.';return;}mapLocation={lat:c.latitude,lon:c.longitude,accuracy:Math.max(0,c.accuracy||0),time:p.timestamp};mapState.lon=c.longitude;mapState.lat=c.latitude;mapState.cos=Math.max(.02,Math.cos(c.latitude*Math.PI/180));mapState.scale=Math.max(mapState.scale,Math.min(1e7,(mapState.h-90)/Math.max(.005,c.accuracy/111195*5)));mapReady=true;$('map-gps-status').textContent='Última lectura: '+new Date(p.timestamp).toLocaleTimeString('es')+' · Precisión ±'+Math.round(mapLocation.accuracy)+' m. No se actualiza automáticamente.';renderMapSelection();queueMap();},e=>{button.disabled=false;$('map-gps-status').textContent=e.code===1?'Permiso de ubicación denegado. Habilítalo en los ajustes del navegador para mostrar tu posición.':e.code===3?'El GPS tardó demasiado. Busca cielo abierto y vuelve a intentarlo.':'No se pudo obtener tu posición. Las estaciones guardadas siguen disponibles.';},{enableHighAccuracy:true,timeout:25000,maximumAge:0});}
-function makeGeoJSON(records,source=campaigns){return {type:'FeatureCollection',features:records.map(({photos,samples,measurements,...r})=>({type:'Feature',id:r.uid,geometry:{type:'Point',coordinates:r.alt===null?[r.lon,r.lat]:[r.lon,r.lat,r.alt]},properties:{...r,mediciones_estructurales:measurementsForRecord({...r,measurements,photos}).map(m=>measurementForExport({...r,photos},m)),campana:campaignName(r.campaignUid,source),muestras:(samples||[]).map(s=>({codigo:s.code,descripcion:s.description,estado:s.state,nombres_fotos:s.photos.map((p,i)=>samplePhotoName({...r,samples},s,i,p))})),nombres_fotos:(photos||[]).map((p,i)=>photoName(r.id,i,p)).join(';')}}))};}
+function makeGeoJSON(records,source=campaigns){return {type:'FeatureCollection',features:records.map(({photos,samples,measurements,field,...r})=>({type:'Feature',id:r.uid,geometry:{type:'Point',coordinates:r.alt===null?[r.lon,r.lat]:[r.lon,r.lat,r.alt]},properties:{...r,...fieldProperties(field,r.id),...Object.fromEntries(Array.from({length:5},(_,i)=>['foto_'+(i+1),photos?.[i]?photoName(r.id,i,photos[i]):''])),mediciones_estructurales:measurementsForRecord({...r,measurements,photos}).map(m=>measurementForExport({...r,photos},m)),campana:campaignName(r.campaignUid,source),muestras:(samples||[]).map(s=>({codigo:s.code,descripcion:s.description,estado:s.state,nombres_fotos:s.photos.map((p,i)=>samplePhotoName({...r,samples},s,i,p))})),nombres_fotos:(photos||[]).map((p,i)=>photoName(r.id,i,p)).join(';')}}))};}
 function initMap(){
   const canvas=$('field-map'),pointers=new Map();let gesture=null,pinch=null,tap=null;
   const local=e=>{const r=canvas.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top};};
@@ -916,11 +1099,32 @@ async function decodeSamples(items=[],draft=false){
   const error=samplesError(items);if(error)throw new Error(error);const ids=new Set(),out=[];for(const s of items){if(ids.has(s.uid)||(!draft&&!s.code.trim()))throw new Error('Muestra sin código o identidad repetida.');ids.add(s.uid);out.push({uid:s.uid,code:s.code,description:s.description,state:s.state,photos:await decodePhotos(s.photos,'Muestra '+s.code)});}return out;
 }
 function validateCampaigns(items=[]){
-  if(!Array.isArray(items)||items.length>1000)throw new Error('Colección de campañas inválida.');const ids=new Set();return items.map(c=>{if(!c||!validUID(c.uid)||ids.has(c.uid)||typeof c.name!=='string'||!c.name.trim()||c.name.length>120||typeof c.area!=='string'||c.area.length>200||typeof c.description!=='string'||c.description.length>2000||typeof c.archived!=='boolean'||!Number.isSafeInteger(c.revision)||c.revision<1||!validDate(c.updatedAt)||[c.start,c.end].some(d=>typeof d!=='string'||(d&&(!/^\d{4}-\d{2}-\d{2}$/.test(d)||!Number.isFinite(Date.parse(d))||new Date(d).toISOString().slice(0,10)!==d)))||(c.start&&c.end&&c.start>c.end))throw new Error('Campaña inválida.');ids.add(c.uid);return {uid:c.uid,name:c.name,area:c.area,description:c.description,start:c.start,end:c.end,archived:c.archived,revision:c.revision,updatedAt:c.updatedAt,...(validUID(c.copyOfUid)?{copyOfUid:c.copyOfUid}:{})};});
+  if(!Array.isArray(items))throw new Error('Colección de campañas inválida.');const ids=new Set();return items.map(c=>{if(!c||!validUID(c.uid)||ids.has(c.uid)||typeof c.name!=='string'||!c.name.trim()||c.name.length>120||typeof c.area!=='string'||c.area.length>200||typeof c.description!=='string'||c.description.length>2000||typeof c.archived!=='boolean'||!Number.isSafeInteger(c.revision)||c.revision<1||!validDate(c.updatedAt)||[c.start,c.end].some(d=>typeof d!=='string'||(d&&(!/^\d{4}-\d{2}-\d{2}$/.test(d)||!Number.isFinite(Date.parse(d))||new Date(d).toISOString().slice(0,10)!==d)))||(c.start&&c.end&&c.start>c.end))throw new Error('Campaña inválida.');ids.add(c.uid);return {uid:c.uid,name:c.name,area:c.area,description:c.description,start:c.start,end:c.end,archived:c.archived,revision:c.revision,updatedAt:c.updatedAt,...(validUID(c.copyOfUid)?{copyOfUid:c.copyOfUid}:{})};});
 }
 function mergeCampaigns(local,incoming){
-  const merged=local.map(c=>({...c})),mapping=new Map(),content=c=>JSON.stringify([c.name,c.area,c.description,c.start,c.end,c.archived]);
-  for(const c of incoming){const match=merged.find(x=>(x.uid===c.uid||x.copyOfUid===c.uid)&&content(x)===content(c));if(match){mapping.set(c.uid,match.uid);continue;}const collision=merged.some(x=>x.uid===c.uid),uid=collision?newUID():c.uid;merged.push({...c,uid,...(collision?{copyOfUid:c.uid}:{})});mapping.set(c.uid,uid);}return {merged,mapping};
+  const merged = [...local], mapping = new Map();
+  const knownIds = new Set(), versions = new Map();
+  const key = (uid, c) => JSON.stringify([uid,c.name,c.area,c.description,c.start,c.end,c.archived]);
+  function remember(c) {
+    knownIds.add(c.uid);
+    versions.set(key(c.uid,c), c.uid);
+    if(c.copyOfUid && !versions.has(key(c.copyOfUid,c))) versions.set(key(c.copyOfUid,c), c.uid);
+  }
+  local.forEach(remember);
+  for (const campaign of incoming) {
+    const match = versions.get(key(campaign.uid,campaign));
+    if (match) {
+      mapping.set(campaign.uid,match);
+      continue;
+    }
+    const added = knownIds.has(campaign.uid)
+      ? {...campaign, uid:newUID(), copyOfUid:campaign.uid}
+      : {...campaign};
+    merged.push(added);
+    remember(added);
+    mapping.set(campaign.uid,added.uid);
+  }
+  return {merged,mapping};
 }
 function makeSamplesCSV(records,source=campaigns){
   const columns=['estacion_id','campana','codigo_bolsa','descripcion','estado','fecha_estacion','lat','lon','litologia','nombres_fotos'],rows=[];
@@ -1001,7 +1205,9 @@ function baseMapMetadata(m){if(!m||!validUID(m.id)||typeof m.name!=='string'||!m
 async function loadRaster(blob,max=2560,strict=false){if(!(blob instanceof Blob)||!['image/png','image/jpeg'].includes(blob.type)||blob.size>20*1048576)throw new Error('Usa PNG o JPEG de hasta 20 MB.');let img,url;try{if('createImageBitmap' in window)img=await createImageBitmap(blob);else{url=URL.createObjectURL(blob);img=new Image();img.src=url;await img.decode();}const w=img.width||img.naturalWidth,h=img.height||img.naturalHeight;if(!w||!h||w*h>40000000)throw new Error('La imagen supera 40 megapíxeles o no se puede leer.');if(strict&&Math.max(w,h)>max)throw new Error('Dimensiones originales del mapa fuera de rango.');const ratio=Math.min(1,max/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*ratio);c.height=Math.round(h*ratio);c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c;}finally{img?.close?.();if(url)URL.revokeObjectURL(url);}}
 function rasterBlob(c,type='image/png'){return new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(new Error('No se pudo preparar la imagen.')),type,.88));}
 async function rasterHash(blob){return [...new Uint8Array(await crypto.subtle.digest('SHA-256',await blob.arrayBuffer()))].map(n=>n.toString(16).padStart(2,'0')).join('');}
-async function encodeBaseMaps(items){const result=[];for(const m of items||[])result.push({...baseMapMetadata(m),width:m.width,height:m.height,data:await toDataURL(m.blob)});return result;}
+async function encodeBaseMap(map) {
+  return {...baseMapMetadata(map), width:map.width, height:map.height, data:await toDataURL(map.blob)};
+}
 async function decodeBaseMaps(items){if(items===undefined)return [];if(!Array.isArray(items)||items.length>4)throw new Error('Se permiten hasta 4 mapas base.');const result=[],ids=new Set();for(const m of items){const meta=baseMapMetadata(m);if(ids.has(meta.id))throw new Error('Mapa base repetido.');ids.add(meta.id);if(typeof m.data!=='string'||m.data.length>28*1048576||!/^data:image\/(png|jpeg);base64,[A-Za-z0-9+/]+={0,2}$/.test(m.data))throw new Error('Imagen de mapa base inválida.');const [prefix,data]=m.data.split(',');if(data.length%4)throw new Error('Imagen base64 incompleta.');const blob=new Blob([Uint8Array.from(atob(data),c=>c.charCodeAt(0))],{type:prefix.slice(5,prefix.indexOf(';'))}),c=await loadRaster(blob,2560,true);if(c.width!==m.width||c.height!==m.height||Math.max(m.width,m.height)>2560)throw new Error('Dimensiones del mapa inválidas; máximo 2560 px.');result.push({...meta,blob,width:c.width,height:c.height});}return result;}
 async function mergeBaseMaps(local,incoming){const merged=[...local],keys=new Set();const key=async m=>JSON.stringify([m.name,m.source,m.bounds,m.campaignUid||null,await rasterHash(m.blob)]);for(const m of local)keys.add(await key(m));for(const m of incoming){const k=await key(m);if(keys.has(k))continue;merged.push({...m,id:merged.some(x=>x.id===m.id)?newUID():m.id});keys.add(k);}if(merged.length>4)throw new Error('El respaldo excedería 4 mapas base. Guarda un respaldo y retira un fondo antes de importar.');return merged;}
 async function readBaseMaps(){const tx=db.transaction('meta','readonly'),done=txDone(tx),[row,view]=await Promise.all([request(tx.objectStore('meta').get('baseMaps')),request(tx.objectStore('meta').get('baseMapView'))]);await done;if(!baseMapViewLoaded){activeBaseMap=view?.value?.id||'';$('basemap-opacity').value=view?.value?.opacity||85;baseMapViewLoaded=true;}baseMaps=row?.value||[];const old=baseMapImages,next=new Map();for(const m of baseMaps){const cached=old.get(m.id);if(cached&&cached.hash===await rasterHash(m.blob))next.set(m.id,cached);else try{next.set(m.id,{hash:await rasterHash(m.blob),canvas:await loadRaster(m.blob)});}catch(e){notify('No se puede dibujar «'+m.name+'». '+friendlyError(e),true);}}baseMapImages=next;renderBaseMaps();}
@@ -1020,9 +1226,9 @@ function drawMeasure(ctx,ink,paper){if(!measureMode)return;ctx.save();ctx.stroke
 // Reports are self-contained HTML: images are embedded and print needs no network.
 const htmlEscape=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function reportMap(records,m){const c=document.createElement('canvas');c.width=1100;c.height=760;const ctx=c.getContext('2d'),coords=records.map(r=>[r.lon,r.lat]);if(m){const b=m.bounds;coords.push([b.west,b.south],[b.east,b.north]);}const xs=coords.map(p=>((p[0]%360)+360)%360).sort((a,b)=>a-b);let gap=-1,start=xs[0];xs.forEach((x,i)=>{const next=xs[(i+1)%xs.length]+(i===xs.length-1?360:0);if(next-x>gap){gap=next-x;start=next%360;}});const span=360-gap,lon=wrapLon(start+span/2),south=Math.min(...coords.map(p=>p[1])),north=Math.max(...coords.map(p=>p[1])),lat=(south+north)/2,cos=Math.max(.02,Math.cos(lat*Math.PI/180)),scale=Math.min(950/Math.max(.005,span*cos),610/Math.max(.005,north-south)),project=(x,y)=>[550+wrapLon(x-lon)*cos*scale,380-(y-lat)*scale];ctx.fillStyle='#fbf7ec';ctx.fillRect(0,0,c.width,c.height);if(m){const img=await loadRaster(m.blob);const b=m.bounds,[x,y]=project(b.west,b.north),[x2,y2]=project(b.east,b.south);const width=(b.east-b.west)*cos*scale,world=360*cos*scale;for(const dx of [-world,0,world])if(x+dx+width>=0&&x+dx<=1100)ctx.drawImage(img,x+dx,y,width,y2-y);}ctx.strokeStyle='#9b9d8f';ctx.lineWidth=1;for(let i=0;i<11;i++){ctx.beginPath();ctx.moveTo(i*110,0);ctx.lineTo(i*110,760);ctx.stroke();}for(let i=0;i<8;i++){ctx.beginPath();ctx.moveTo(0,i*110);ctx.lineTo(1100,i*110);ctx.stroke();}ctx.textBaseline='middle';ctx.font='bold 23px monospace';for(const r of records){const [x,y]=project(r.lon,r.lat);ctx.fillStyle=lithologyColor(r.litologia);ctx.strokeStyle='#fbf7ec';ctx.lineWidth=4;ctx.beginPath();ctx.arc(x,y,12,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.lineWidth=6;ctx.strokeText(r.id,x+18,y-17);ctx.fillStyle='#222b2c';ctx.fillText(r.id,x+18,y-17);}ctx.fillStyle='#222b2c';ctx.font='bold 24px monospace';ctx.fillText('N ↑',1010,30);const meters=distanceMeters({lon,lat},{lon:wrapLon(lon+150/(cos*scale)),lat});ctx.fillStyle='#fbf7ec';ctx.fillRect(15,680,280,65);ctx.strokeStyle='#222b2c';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(30,700);ctx.lineTo(180,700);ctx.stroke();ctx.fillStyle='#222b2c';ctx.font='20px monospace';ctx.fillText('≈ '+mapDistance(meters),30,726);return c.toDataURL('image/png');}
-async function buildReport(snap,selection){const records=snap.records.filter(r=>campaignMatch(r,selection));if(!records.length)throw new Error('No hay estaciones guardadas para este informe.');const selectedCampaign=snap.campaigns.find(c=>c.uid===selection),title=selectedCampaign?.name||(selection==='none'?'Estaciones sin campaña':'Colección de campo'),demo=snap.campaigns.some(c=>c.description?.includes('[ESTRATO-DEMO]')&&records.some(r=>r.campaignUid===c.uid)),chosen=snap.baseMaps.find(m=>m.id===activeBaseMap&&(!m.campaignUid||selection===m.campaignUid||!selection))||snap.baseMaps.find(m=>m.campaignUid===selection),map=await reportMap(records,chosen),context=qualityContext(records),bagCount=records.reduce((n,r)=>n+(r.samples||[]).length,0),warnings=records.reduce((n,r)=>n+qualityIssues(r,context).length,0),esc=htmlEscape;
-const photosHTML=async(items,label)=>{const figs=[];for(let i=0;i<items.length;i++)figs.push('<figure><img alt="'+esc(label+' · Foto '+(i+1))+'" src="'+await toDataURL(items[i].blob)+'"><figcaption>'+esc(label+' · Foto '+(i+1))+'</figcaption></figure>');return figs.join('');};let details='';for(const r of records){const issues=qualityIssues(r,context),samples=[];for(const s of r.samples||[])samples.push('<section class="sample"><h3>'+esc(s.code)+' · '+esc(s.state)+'</h3><p class="notes">'+esc(s.description)+'</p><div class="photos">'+await photosHTML(s.photos,s.code)+'</div></section>');details+='<article class="station"><p class="eyebrow">'+esc(campaignName(r.campaignUid,snap.campaigns))+'</p><h2>'+esc(r.id)+' / '+esc(r.litologia)+'</h2><dl>'+[['Fecha',new Date(r.fecha).toLocaleString('es')],['Coordenadas WGS84',r.lat.toFixed(6)+', '+r.lon.toFixed(6)],['Altitud',r.alt==null?'Sin dato':r.alt+' m'],['Precisión GPS',r.precision_m==null?'Sin lectura GPS':'±'+r.precision_m+' m'],['Medida',r.tipo],['Rumbo / buzamiento',(r.rumbo??'—')+'° / '+(r.buzamiento??'—')+'°'],['Dirección de buzamiento',r.dir_buzamiento==null?'Sin dato':r.dir_buzamiento+'°']].map(([k,v])=>'<div><dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd></div>').join('')+'</dl><h3>Observaciones</h3><p class="notes">'+esc(r.observaciones||'Sin observaciones')+'</p>'+(issues.length?'<aside><b>Pendiente de revisar</b><ul>'+issues.map(i=>'<li>'+esc(i.text)+'</li>').join('')+'</ul></aside>':'')+'<div class="photos">'+await photosHTML(r.photos,r.id)+'</div>'+samples.join('')+'</article>';}
-return '<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+' · Estrato</title><style>'+REPORT_CSS+'</style><body><div class="print-bar"><button onclick="window.print()">Imprimir / Guardar PDF</button><span>Informe autónomo · funciona sin conexión</span></div><main><header><p class="eyebrow">ESTRATO / CUADERNO DE CAMPO</p><h1>'+esc(title)+'</h1><p>Generado: '+esc(new Date().toLocaleString('es'))+'</p>'+((demo)?'<aside><b>DEMOSTRACIÓN</b> · Incluye datos, fotografías y mapa ficticios de entrenamiento. No usar los registros DEMO para navegación ni interpretación geológica.</aside>':'')+'<p>'+esc(selectedCampaign?.area||'Estaciones seleccionadas')+'</p><p class="notes">'+esc((selectedCampaign?.description||'').replace('[ESTRATO-DEMO]',''))+'</p></header><section class="overview"><p class="stats">'+records.length+' estaciones / '+bagCount+' muestras / '+warnings+' avisos</p><h2>Ubicación de estaciones</h2><img class="map" src="'+map+'" alt="Mapa de las estaciones del informe"><p class="small">WGS84 · Norte arriba · Escala aproximada · '+(chosen?'Fondo: '+esc(chosen.name)+' · Fuente: '+esc(chosen.source)+'<br>Bordes O/E/S/N: '+esc([chosen.bounds.west,chosen.bounds.east,chosen.bounds.south,chosen.bounds.north].join(' / ')):'Sin mapa base; distribución de puntos sobre cuadrícula.')+' · Las capas GeoJSON de referencia no se incluyen.</p><h2>Índice de estaciones</h2><table><thead><tr><th>ID</th><th>Litología</th><th>Mediciones</th><th>Muestras</th></tr></thead><tbody>'+records.map(r=>'<tr><td>'+esc(r.id)+'</td><td>'+esc(r.litologia)+'</td><td>'+measurementsForRecord(r).length+'<br>'+esc(r.tipo)+' · '+esc(r.rumbo??'—')+' / '+esc(r.buzamiento??'—')+'°</td><td>'+esc((r.samples||[]).map(s=>s.code).join(', ')||'—')+'</td></tr>').join('')+'</tbody></table><p class="small">Solo incluye estaciones guardadas de la selección. Borradores, papelera y versiones anteriores quedan en el respaldo JSON. Los avisos orientan la revisión y no certifican exactitud. Se incluyen todas las fotografías de estaciones y muestras.</p></section>'+reportRoses(records)+details+'<footer>Estrato v1.11 · Informe local · Sin servicios externos</footer></main></body></html>';
+async function buildReport(snap,selection){const records=snap.records.filter(r=>campaignMatch(r,selection)&&(!r.field?.reserved||$('include-private').checked));if(!records.length)throw new Error('No hay estaciones seleccionadas para este informe.');const selectedCampaign=snap.campaigns.find(c=>c.uid===selection),title=selectedCampaign?.name||(selection==='none'?'Estaciones sin campaña':'Colección de campo'),demo=snap.campaigns.some(c=>c.description?.includes('[ESTRATO-DEMO]')&&records.some(r=>r.campaignUid===c.uid)),chosen=snap.baseMaps.find(m=>m.id===activeBaseMap&&(!m.campaignUid||selection===m.campaignUid||!selection))||snap.baseMaps.find(m=>m.campaignUid===selection),map=await reportMap(records,chosen),context=qualityContext(records),bagCount=records.reduce((n,r)=>n+(r.samples||[]).length,0),warnings=records.reduce((n,r)=>n+qualityIssues(r,context).length,0),esc=htmlEscape;
+const photosHTML=async(items,label)=>{const figs=[];for(let i=0;i<items.length;i++)figs.push('<figure><img alt="'+esc(label+' · Foto '+(i+1))+'" src="'+await toDataURL(items[i].blob)+'"><figcaption>'+esc(label+' · Foto '+(i+1))+'</figcaption></figure>');return figs.join('');};let details='';for(const r of records){const issues=qualityIssues(r,context),samples=[];for(const s of r.samples||[])samples.push('<section class="sample"><h3>'+esc(s.code)+' · '+esc(s.state)+'</h3><p class="notes">'+esc(s.description)+'</p><div class="photos">'+await photosHTML(s.photos,s.code)+'</div></section>');details+='<article class="station"><p class="eyebrow">'+esc(campaignName(r.campaignUid,snap.campaigns))+'</p><h2>'+esc(r.id)+' / '+esc(r.litologia)+'</h2><dl>'+[['Fecha',new Date(r.fecha).toLocaleString('es')],['Coordenadas WGS84',r.lat.toFixed(6)+', '+r.lon.toFixed(6)],['Altitud',r.alt==null?'Sin dato':r.alt+' m'],['Precisión GPS',r.precision_m==null?'Sin lectura GPS':'±'+r.precision_m+' m'],['Medida',r.tipo],['Rumbo / buzamiento',(r.rumbo??'—')+'° / '+(r.buzamiento??'—')+'°'],['Dirección de buzamiento',r.dir_buzamiento==null?'Sin dato':r.dir_buzamiento+'°']].map(([k,v])=>'<div><dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd></div>').join('')+'</dl><h3>Observaciones</h3><p class="notes">'+esc(r.observaciones||'Sin observaciones')+'</p>'+fieldReport(r.field)+(issues.length?'<aside><b>Pendiente de revisar</b><ul>'+issues.map(i=>'<li>'+esc(i.text)+'</li>').join('')+'</ul></aside>':'')+'<div class="photos">'+await photosHTML(r.photos,r.id)+'</div>'+samples.join('')+'</article>';}
+return '<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+' · Estrato Geología</title><style>'+REPORT_CSS+'</style><body><div class="print-bar"><button onclick="window.print()">Imprimir / Guardar PDF</button><span>Informe autónomo · funciona sin conexión</span></div><main><header><p class="eyebrow">ESTRATO GEOLOGÍA / CUADERNO DE CAMPO</p><h1>'+esc(title)+'</h1><p>Generado: '+esc(new Date().toLocaleString('es'))+'</p>'+((demo)?'<aside><b>DEMOSTRACIÓN</b> · Incluye datos, fotografías y mapa ficticios de entrenamiento. No usar los registros DEMO para navegación ni interpretación geológica.</aside>':'')+'<p>'+esc(selectedCampaign?.area||'Estaciones seleccionadas')+'</p><p class="notes">'+esc((selectedCampaign?.description||'').replace('[ESTRATO-DEMO]',''))+'</p></header><div class="book-bar"><span id="current-campaign">Mi cuaderno geológico</span><button id="campaigns-jump" type="button">Cuadernos de equipo</button></div><section class="overview"><p class="stats">'+records.length+' estaciones / '+bagCount+' muestras / '+warnings+' avisos</p><h2>Ubicación de estaciones</h2><img class="map" src="'+map+'" alt="Mapa de las estaciones del informe"><p class="small">WGS84 · Norte arriba · Escala aproximada · '+(chosen?'Fondo: '+esc(chosen.name)+' · Fuente: '+esc(chosen.source)+'<br>Bordes O/E/S/N: '+esc([chosen.bounds.west,chosen.bounds.east,chosen.bounds.south,chosen.bounds.north].join(' / ')):'Sin mapa base; distribución de puntos sobre cuadrícula.')+' · Las capas GeoJSON de referencia no se incluyen.</p><h2>Índice de estaciones</h2><table><thead><tr><th>ID</th><th>Litología</th><th>Mediciones</th><th>Muestras</th></tr></thead><tbody>'+records.map(r=>'<tr><td>'+esc(r.id)+'</td><td>'+esc(r.litologia)+'</td><td>'+measurementsForRecord(r).length+'<br>'+esc(r.tipo)+' · '+esc(r.rumbo??'—')+' / '+esc(r.buzamiento??'—')+'°</td><td>'+esc((r.samples||[]).map(s=>s.code).join(', ')||'—')+'</td></tr>').join('')+'</tbody></table><p class="small">Solo incluye estaciones guardadas de la selección. Borradores, papelera y versiones anteriores quedan en el respaldo JSON. Los avisos orientan la revisión y no certifican exactitud. Se incluyen todas las fotografías de estaciones y muestras.</p></section>'+reportRoses(records)+details+'<footer>Estrato v1.11 · Informe local · Sin servicios externos</footer></main></body></html>';
 }
 const REPORT_CSS=`*{box-sizing:border-box}body{margin:0;background:#e9e2d2;color:#222b2c;font:16px/1.5 system-ui,sans-serif}.print-bar{padding:14px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:#202b2d;color:#fbf7ec}.print-bar button{min-height:52px;padding:10px 20px;font:700 16px system-ui;background:#fbf7ec;color:#222b2c;border:0}main{max-width:850px;margin:20px auto;padding:36px;background:#fbf7ec}h1,h2,h3{font-family:Georgia,serif;line-height:1.2}h1{font-size:38px;overflow-wrap:anywhere}h2{font-size:26px;overflow-wrap:anywhere}h3{font-size:20px}.eyebrow{font:700 12px monospace;letter-spacing:1px;color:#9f3d25}.stats{padding:18px;border-top:3px solid #9f3d25;border-bottom:1px solid #222b2c;font:700 18px monospace}.map{width:100%;height:auto;display:block;border:1px solid #222b2c}table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:10px 6px;border-bottom:1px solid #cabfa7;text-align:left;overflow-wrap:anywhere}th{background:#dfdecd}dl{display:grid;grid-template-columns:1fr 1fr;gap:12px}dl>div{border-bottom:1px solid #cabfa7;padding-bottom:8px}dt{font:700 11px monospace;text-transform:uppercase}dd{margin:5px 0;overflow-wrap:anywhere}.notes{white-space:pre-wrap;overflow-wrap:anywhere}.small,figcaption,footer{font-size:11px;overflow-wrap:anywhere}aside{border-left:4px solid #9f3d25;background:#dfdecd;padding:15px;margin:20px 0}aside li{overflow-wrap:anywhere}.station{margin-top:40px;padding-top:16px;border-top:3px solid #9f3d25}.sample{margin:25px 0;border-left:4px solid #d5ac59;padding-left:16px}.photos{display:grid;grid-template-columns:1fr 1fr;gap:16px}figure{margin:12px 0;break-inside:avoid}figure img{max-width:100%;max-height:260px;display:block;object-fit:contain}.overview{margin-bottom:30px}.analysis{break-before:page}.report-rose{break-inside:avoid;margin:24px 0}.rose-img{width:100%;max-height:105mm;object-fit:contain;display:block}footer{margin-top:30px;border-top:1px solid #cabfa7;padding-top:15px}@media(max-width:500px){main{padding:20px}dl,.photos{grid-template-columns:1fr}table{table-layout:fixed;font-size:11px}}@page{size:A4;margin:16mm}@media print{body{background:white;font-size:11pt;print-color-adjust:exact;-webkit-print-color-adjust:exact}.print-bar{display:none}main{margin:0;padding:0;max-width:none;background:white}.station{break-before:page;margin-top:0}h1,h2,h3,dt{break-after:avoid}dl>div,thead,tr,figure,aside{break-inside:avoid}.map{max-height:110mm;object-fit:contain}.photos{grid-template-columns:1fr 1fr}figure img{max-height:65mm}table{font-size:9pt}.stats{font-size:12pt}}`;
 async function exportReport(){if(busy||photoBusy||!db)return;setBusy(true);notify('Preparando informe con mapa y fotos…');try{await persistDraft();const html=await buildReport(await snapshot(),$('export-campaign').value);download(new Blob([html],{type:'text/html;charset=utf-8'}),'informe-estrato-'+fileStamp()+'.html');notify('Informe descargado. Ábrelo y usa «Imprimir / Guardar PDF». Conserva también el respaldo JSON.');}catch(e){notify(friendlyError(e),true);}finally{setBusy(false);}}
@@ -1083,14 +1289,14 @@ $('gps').onclick=takeGPS;$('compass').onclick=readCompass;$('camera').onclick=op
 $('gallery').onclick=()=>{if(!busy&&!photoBusy){$('photo-input').value='';$('photo-input').click();}};$('photo-input').onchange=()=>addPhotos([...$('photo-input').files]);
 $('search').oninput=renderList;$('filter').onchange=renderList;
 $('close-detail').onclick=()=>$('detail-dialog').close();$('detail-dialog').addEventListener('close',()=>revoke(detailUrls));$('detail-edit').onclick=()=>{$('detail-dialog').close();editStation(detailId).catch(e=>notify(friendlyError(e),true));};
-['csv','zip','json','geojson','samples'].forEach(kind=>$('export-'+kind).onclick=()=>exportData(kind));$('import-json').onclick=()=>{$('backup-input').value='';$('backup-input').click();};$('backup-input').onchange=()=>importBackup($('backup-input').files[0]);$('persist').onclick=askPersistence;
+['csv','zip','json','geojson','samples','measurements'].forEach(kind=>$('export-'+kind).onclick=()=>exportData(kind));$('import-json').onclick=()=>{$('backup-input').value='';$('backup-input').click();};$('backup-input').onchange=()=>importBackup($('backup-input').files[0]);$('persist').onclick=askPersistence;
 window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;$('install').textContent='Instalar Estrato';});window.addEventListener('appinstalled',()=>{installPrompt=null;$('install').textContent='App instalada';});
 $('install').onclick=async()=>{if(installPrompt){await installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('install').textContent='Cómo instalar la app';}else notify('Android/Chrome: menú → Instalar app. iPhone/Safari: Compartir → Añadir a pantalla de inicio. Primero espera «Lista para usar offline».');};
 $('update').onclick=async()=>{if(!registration){notify('El modo offline aún no está preparado.',true);return;}try{$('update').disabled=true;await registration.update();waitingUpdate();if(!registration.waiting)$('update-status').textContent=registration.installing?'Descargando una nueva versión…':'Búsqueda completada. Si aparece una versión nueva, se mostrará el botón para aplicarla.';}catch{$('update-status').textContent='No se pudo comprobar. Conéctate a internet e inténtalo de nuevo.';}finally{$('update').disabled=false;}};
 let applyingUpdate=false;$('apply-update').onclick=()=>{if(busy||photoBusy)return;if(dirty){notify('Guarda o descarta los cambios del formulario antes de actualizar.',true);return;}if(registration?.waiting){applyingUpdate=true;registration.waiting.postMessage({type:'SKIP_WAITING'});}};navigator.serviceWorker?.addEventListener('controllerchange',()=>{if(applyingUpdate)location.reload();});
 window.addEventListener('online',updateNetwork);window.addEventListener('offline',updateNetwork);window.addEventListener('beforeunload',event=>{if(dirty||busy||photoBusy){event.preventDefault();event.returnValue='';}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){persistDraft().catch(()=>{});closeCamera();stopCompass();}else if(db&&!busy){refresh().catch(e=>notify(friendlyError(e),true));}});
-(async()=>{updateNetwork();switchTab('new');$('save').disabled=true;try{db=await openDatabase();await clearForm();await refresh();$('save').disabled=false;if(recoveryDrafts.length)notify('Hay borradores recuperables en Nueva. Sus fotos también se conservaron.');if(navigator.storage?.persist)navigator.storage.persist().then(()=>updateStorage()).catch(()=>{});await prepareOffline();}catch(e){notify(friendlyError(e),true);$('storage').textContent='Almacenamiento no disponible';$('save').disabled=true;['export-csv','export-zip','export-json','export-geojson','export-samples','export-report','load-demo','basemap-save','import-json','map-import'].forEach(id=>$(id).disabled=true);}})();
+(async()=>{updateNetwork();switchTab('new');$('save').disabled=true;try{await setupTeamBook();db=await openDatabase();sharedPoints=await metaValue('team-map')||[];await clearForm();await refresh();$('save').disabled=false;if(recoveryDrafts.length)notify('Hay borradores recuperables en Nueva. Sus fotos también se conservaron.');if(navigator.storage?.persist)navigator.storage.persist().then(()=>updateStorage()).catch(()=>{});await prepareOffline();retryTeamQueue();}catch(e){notify(friendlyError(e),true);$('storage').textContent='Almacenamiento no disponible';$('save').disabled=true;['export-csv','export-zip','export-measurements','export-json','export-geojson','export-samples','export-report','load-demo','basemap-save','import-json','map-import'].forEach(id=>$(id).disabled=true);}})();
 </script>
 </body>
 </html>

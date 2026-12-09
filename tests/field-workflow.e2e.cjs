@@ -1,5 +1,5 @@
 const { chromium }=require(process.env.PLAYWRIGHT_CORE||'playwright-core'),assert=require('node:assert/strict'),fs=require('node:fs');
-(async()=>{const browser=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'}),context=await browser.newContext({viewport:{width:390,height:844},acceptDownloads:true,serviceWorkers:'allow'}),page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));try{
+(async()=>{const browser=await chromium.launch({headless:true,executablePath:process.env.ESTRATO_BROWSER||'C:/Program Files/Google/Chrome/Application/chrome.exe'}),context=await browser.newContext({viewport:{width:390,height:844},acceptDownloads:true,serviceWorkers:'allow'}),page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));try{
 await page.goto('http://127.0.0.1:8767/');await page.waitForFunction(()=>!document.querySelector('#save').disabled);assert.equal(errors.length,0,errors.join('\n'));console.log('PASS carga');
 await page.locator('#save').click();assert.equal(await page.locator('#err-lat').isVisible(),true);console.log('PASS validación');
 for(const [id,value] of Object.entries({lat:'-1.447',lon:'-78.511',litologia:'Arenisca sintética',rumbo:'115',buzamiento:'28',dir_buzamiento:'205'}))await page.locator('#'+id).fill(value);
@@ -10,8 +10,15 @@ const png=await page.evaluate(()=>{const c=document.createElement('canvas');c.wi
 await page.locator('#photo-input').setInputFiles({name:'roca-ficticia.png',mimeType:'image/png',buffer:Buffer.from(png,'base64')});await page.waitForFunction(()=>document.querySelector('#photo-count').textContent.startsWith('1 de'));
 await page.locator('#primary-measurement-evidence input[type="checkbox"]').check();await m.locator('.measurement-evidence input[type="checkbox"]').check();
 await page.locator('#save').click();await page.waitForFunction(()=>document.querySelector('#tab-list').getAttribute('aria-selected')==='true');console.log('PASS guardar');
-await page.locator('#tab-export').click();let pending=page.waitForEvent('download');await page.locator('#export-json').click();let data=JSON.parse(fs.readFileSync(await(await pending).path(),'utf8'));assert.equal(data.version,5);assert.equal(data.stations[0].measurements.length,3);assert.equal(data.stations[0].measurements[2].kind,'linear');assert.equal(data.stations[0].photos.length,1);assert.equal(data.stations[0].measurements[0].photoIds.length,1);assert.equal(data.stations[0].measurements[2].photoIds.length,1);console.log('PASS respaldo y evidencia');
+await page.locator('#tab-export').click();let pending=page.waitForEvent('download');await page.locator('#export-json').click();let data=JSON.parse(fs.readFileSync(await(await pending).path(),'utf8'));assert.equal(data.version,6);assert.equal(data.stations[0].measurements.length,3);assert.equal(data.stations[0].measurements[2].kind,'linear');assert.equal(data.stations[0].photos.length,1);assert.equal(data.stations[0].measurements[0].photoIds.length,1);assert.equal(data.stations[0].measurements[2].photoIds.length,1);console.log('PASS respaldo y evidencia');
 pending=page.waitForEvent('download');await page.locator('#export-csv').click();let csv=fs.readFileSync(await(await pending).path(),'utf8');assert.match(csv,/numero_mediciones/);assert.match(csv,/linear/);console.log('PASS CSV');
+pending=page.waitForEvent('download');
+await page.locator('#export-measurements').click();
+const measurementRows=fs.readFileSync(await(await pending).path(),'utf8').trim().split('\r\n');
+assert.equal(measurementRows.length,4);
+assert.ok(measurementRows.slice(1).every(row=>row.includes(data.stations[0].uid)));
+assert.match(measurementRows[3],/linear.*140.*20.*EST-001_01.jpg/);
+console.log('PASS CSV por medición con estación, ángulos y fotografía');
 pending=page.waitForEvent('download');await page.locator('#export-geojson').click();let geo=JSON.parse(fs.readFileSync(await(await pending).path(),'utf8'));assert.equal(geo.features[0].properties.mediciones_estructurales.length,3);console.log('PASS GeoJSON');
 pending=page.waitForEvent('download');await page.locator('#export-zip').click();let zip=fs.readFileSync(await(await pending).path());assert.equal(zip.subarray(0,4).toString('hex'),'504b0304');assert.match(zip.toString('latin1'),/EST-001_01.jpg/);console.log('PASS ZIP con fotografía');
 pending=page.waitForEvent('download');await page.locator('#export-report').click();let report=fs.readFileSync(await(await pending).path(),'utf8');assert.match(report,/Mediciones estructurales por estación/);assert.match(report,/Arenisca sintética/);console.log('PASS informe');

@@ -1,14 +1,14 @@
 {
   "id": "./",
-  "name": "Estrato · Cuaderno geológico",
-  "short_name": "Estrato",
+  "name": "Estrato Geología · Cuaderno de campo",
+  "short_name": "Estrato Geología",
   "description": "Estaciones geológicas, fotos y respaldos sin conexión.",
   "lang": "es",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#e9e2d2",
-  "theme_color": "#202b2d",
+  "background_color": "#f4efe5",
+  "theme_color": "#4a2c23",
   "icons": [
     {
       "src": "icon-192.png",

@@ -1,9 +1,9 @@
 /* Increment VERSION on every release that changes any shell file. */
-const VERSION = 'v1.11.1';
+const VERSION = 'v1.12.1';
 // Scope-specific prefix: another PWA on the same origin keeps its own caches.
 const PREFIX = 'estrato-' + encodeURIComponent(self.registration.scope) + '-';
 const CACHE = PREFIX + VERSION;
-const SHELL = ['./', './index.html', './interface.css', './manifest.webmanifest', './icon-192.png', './icon-512.png', './estrato-banner-v2.png', './estrato-logo-v2.png'];
+const SHELL = ['./', './index.html','./geologia.js','./campanas-drive.mjs','./campanas-ui.mjs','./recursos/qrcode-generator.mjs','./recursos/mapa-napo.json','./qgis/Estrato_Geologia_QGIS.zip', './interface.css', './recursos/arenisca-cuaderno.webp', './recursos/tipografia/gloock.woff2', './recursos/tipografia/dm-sans.woff2', './recursos/tipografia/simbolos.woff2', './manifest.webmanifest', './icon-192.png', './icon-512.png', './estrato-banner-v2.png', './estrato-logo-v2.png'];
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);

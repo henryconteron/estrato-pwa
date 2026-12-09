@@ -2,11 +2,11 @@
   <img src="./estrato-banner-v2.png" alt="Estrato · Cuaderno geológico de campo" width="820">
 </p>
 
-# Estrato
+# Estrato Geología
 
 **Cuaderno geológico de campo, instalable y disponible sin conexión.** Registra estaciones, mediciones estructurales, fotografías y muestras desde el teléfono. Organiza campañas, revisa tus puntos en un mapa y exporta los datos para seguir trabajando en Excel o QGIS.
 
-**[Abrir Estrato](https://henryconteron.github.io/estrato-pwa/)** · **[Ver código](https://github.com/henryconteron/estrato-pwa)**
+**[Abrir Estrato Geología](https://henryconteron.github.io/estrato-pwa/)** · **[Ver código](https://github.com/henryconteron/estrato-pwa)**
 
 Creado por **[Henry Conteron](https://github.com/henryconteron)**, geólogo y autor del proyecto.
 
@@ -27,23 +27,37 @@ Creado por **[Henry Conteron](https://github.com/henryconteron)**, geólogo y au
 3. Crea una estación en **Nueva**. Si prefieres explorar primero, carga la demostración con datos ficticios desde la app.
 4. Al terminar la jornada, descarga un **respaldo JSON** y consérvalo fuera del teléfono.
 
-El GPS y la brújula dependen de los permisos y sensores del dispositivo. Revisa las lecturas con instrumentos de campo. Estrato no sincroniza entre dispositivos: cada navegador conserva su propia colección y el JSON permite trasladarla.
+El GPS y la brújula dependen de los permisos y sensores del dispositivo. Revisa las lecturas con instrumentos de campo. Cada navegador conserva su colección. El respaldo JSON permite trasladarla y la campaña privada de Drive permite consultar salidas compartidas.
 
 ## Archivos y privacidad
 
-Estrato es una PWA en HTML, CSS y JavaScript, sin servidor de datos ni cuenta. El código de esta versión no envía estaciones, fotos ni coordenadas a un servicio externo. Borrar los datos del sitio o cambiar de navegador puede eliminar la colección local si no tienes un respaldo.
+El cuaderno local funciona sin cuenta. Al conectar Google Drive, el envío explícito de una selección guarda su paquete en la carpeta de campaña autorizada. Los enlaces de invitación requieren permiso para esa carpeta. Borrar los datos del sitio o cambiar de navegador puede eliminar la colección local si no tienes un respaldo.
 
 | Formato | Uso |
 | --- | --- |
-| CSV | Tabla de estaciones y mediciones para hoja de cálculo. |
+| CSV | Tabla por estación y tabla por medición para Excel o QGIS. El ZIP incluye ambas tablas y las fotos asociadas. |
 | GeoJSON | Puntos WGS84 y atributos para SIG. |
 | ZIP | CSV y fotografías con nombres vinculados a cada estación o muestra. |
 | HTML | Informe de campaña imprimible y utilizable sin conexión. |
-| JSON | Respaldo completo para restaurar estaciones, fotos, borradores y papelera. |
+| JSON | Respaldo completo para restaurar estaciones, fotos, borradores y papelera. La descarga solo se genera si el JSON cabe en el límite de restauración de 250 MB. |
+
+## Cuadernos de equipo
+
+En **Cuadernos de equipo**, conecta Google Drive, crea una campaña o abre una invitación. La cuenta propietaria puede conceder acceso a un correo y generar su QR. Cada combinación de cuenta y carpeta tiene su propio cuaderno local. **Mi cuaderno geológico** conserva la colección anterior en el mismo navegador y dirección.
+
+En la ficha puedes registrar equipo, observaciones, hipótesis alternativas, revisión posterior y una nota de voz de hasta 15 MiB. La comparación de rasgos sugiere observaciones complementarias para rocas sedimentarias, metamórficas e ígneas. La referencia cartográfica de Napo procede de [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) y está disponible sin señal.
+
+En **Exportar**, selecciona la salida y pulsa **Poner selección en cola para Drive**. El cuaderno conserva el paquete sin conexión. Con la app abierta y la cuenta autorizada, verifica la recepción por tamaño y SHA-256. **Actualizar mapa de equipo** guarda las estaciones compartidas y sus adjuntos para consultarlos después. Al reservar o retirar una estación previamente enviada, su retiro queda en cola para el mapa. El retiro se refleja en otros equipos al actualizar. Los ZIP ya entregados se conservan en la carpeta privada y en las copias de sus destinatarios.
+
+El respaldo JSON v6 incluye la colección local del cuaderno abierto, también las fichas reservadas y los audios. La restauración admite las versiones anteriores 1–5. Los paquetes para Drive excluyen estaciones reservadas. Puedes incluirlas expresamente en una exportación local. El respaldo de las fichas y la cola de envíos son independientes.
+
+## Recepción en QGIS
+
+Descarga [el complemento Estrato Geología](qgis/Estrato_Geologia_QGIS.zip) e instálalo desde ZIP en el administrador de complementos. **Importar paquete** convierte las estaciones en un GeoPackage y conserva los CSV de mediciones y muestras, las fotografías y los audios en una carpeta junto al proyecto. Guarda el proyecto para conservar los formularios. **Recibir de carpeta sincronizada** permite elegir la carpeta de la campaña en Drive para escritorio. Una copia idéntica reutiliza el GeoPackage.
 
 ## Estado del proyecto
 
-**Versión 1.11.1.** La app funciona como PWA y aún está en desarrollo. Las pruebas automatizadas con datos sintéticos cubren el registro, varias mediciones, fotos vinculadas, edición, exportaciones, respaldo, restauración, uso sin conexión y ancho móvil. GPS, cámara y brújula requieren comprobación en teléfonos reales antes de una publicación en tiendas.
+**Versión 1.12.1.** La app funciona como PWA y aún está en desarrollo. Las pruebas automatizadas con datos sintéticos cubren el registro, varias mediciones, fotos vinculadas, edición, exportaciones, respaldo, restauración, uso sin conexión y ancho móvil. GPS, cámara y brújula requieren comprobación en teléfonos reales antes de una publicación en tiendas.
 
 La [investigación comparativa y ruta de producto](./INVESTIGACION_COMPETITIVA_Y_RUTA.md) recoge oportunidades para convertir Estrato en una herramienta de campo más completa.
 
@@ -57,21 +71,23 @@ python -m http.server 8000 --bind 127.0.0.1
 
 Abre `http://127.0.0.1:8000/`. El modo offline y los sensores requieren HTTPS o localhost; abrir `index.html` como archivo no activa el service worker.
 
-El recorrido automatizado está en [`tests/field-workflow.e2e.cjs`](./tests/field-workflow.e2e.cjs). Requiere Chrome y `playwright-core`, un servidor local en el puerto 8767 y un perfil de navegador aislado. La app en sí no depende de Playwright.
+El recorrido automatizado está en [`tests/field-workflow.e2e.cjs`](./tests/field-workflow.e2e.cjs). [`tests/backup-size.e2e.cjs`](./tests/backup-size.e2e.cjs) restaura una campaña grande con fotos y comprueba el rechazo de una exportación por encima del límite. [`tests/campaign-recovery.e2e.cjs`](./tests/campaign-recovery.e2e.cjs) comprueba la edición de borradores restaurados, la papelera, las capas GeoJSON y la recuperación de una instalación offline interrumpida. Las pruebas requieren un servidor local en el puerto 8767, `playwright-core` y Chrome o un navegador Chromium indicado con `ESTRATO_BROWSER`. La app en sí no depende de Playwright.
 
 ## Actualizar la app
 
-Con conexión, abre **Exportar → Buscar actualización → Aplicar actualización**. Guarda primero los cambios del formulario y espera **«Lista para usar offline»** antes de desconectarte. El caché actual es **v1.11.1**; actualizar la interfaz conserva los registros de IndexedDB. Mantén un respaldo JSON externo.
+Con conexión, abre **Exportar → Buscar actualización → Aplicar actualización**. Guarda primero los cambios del formulario y espera **«Lista para usar offline»** antes de desconectarte. El caché actual es **v1.12.1**; actualizar la interfaz conserva los registros de IndexedDB. Mantén un respaldo JSON externo.
 
 ## Publicación y archivos vigentes
 
-GitHub Pages publica la rama `main` desde la raíz del repositorio, con HTTPS. Los archivos actuales de la app son `index.html`, `interface.css`, `manifest.webmanifest`, `sw.js`, los iconos de 192/512 px, `estrato-banner-v2.png` y `estrato-logo-v2.png`. El sufijo `v2` de las imágenes identifica los recursos vigentes y sigue referenciado por la app.
+GitHub Pages publica la rama `main` desde la raíz del repositorio, con HTTPS. Entre los archivos de la app están `index.html`, `interface.css`, `manifest.webmanifest`, `sw.js`, los iconos de 192/512 px, `estrato-banner-v2.png` y `estrato-logo-v2.png`. El sufijo `v2` de las imágenes identifica los recursos vigentes y sigue referenciado por la app.
 
 Se conservan las pruebas y la documentación actuales; las copias de versiones anteriores, perfiles de navegador, capturas y resultados temporales quedan fuera de la entrega. El historial de Git permite consultar cambios anteriores sin duplicar archivos en la versión publicada.
 
 Verificación del 23 de octubre de 2026: el recorrido automatizado pasó carga, validación, varias mediciones con evidencia fotográfica, edición, CSV, GeoJSON, ZIP, informe, respaldo/restauración, persistencia, recarga offline y ancho móvil. Estas pruebas usan datos sintéticos en perfiles aislados.
 
 ## Autor y créditos
+
+La interfaz comparte con Estrato Aves las fuentes Gloock y DM Sans y su tipografía de símbolos, con las licencias en [recursos/tipografia](recursos/tipografia/). La lámina de arenisca es una ilustración generada para el cuaderno.
 
 **Henry Conteron** — idea, dirección del producto y desarrollo de Estrato. [Perfil de GitHub](https://github.com/henryconteron).
 
