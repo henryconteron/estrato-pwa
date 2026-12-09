@@ -2,6 +2,55 @@
 const noteLimits = {team:100,evidence:2000,alternative:300,review:300,reviewer:100,date:10,reason:1500};
 const audioTypes = {'audio/mpeg':'mp3','audio/mp4':'m4a','audio/wav':'wav','audio/ogg':'ogg','audio/webm':'webm','audio/aac':'aac','audio/opus':'opus'};
 let fieldAudio = '', teamPanel, sending = false, sharedPoints = [], sharedMediaUrls = [];
+// Some WebKit stores reject Blob values. Store bytes there and expose Blobs to the app.
+const storedMedia = new WeakMap();
+let useBinaryBuffers = false;
+async function checkBinaryStorage(){
+  try{
+    await writeTransaction('meta',tx=>{
+      const store=tx.objectStore('meta');
+      store.put({key:'blob-storage-probe',value:new Blob(['1'])});
+      store.delete('blob-storage-probe');
+    });
+  }catch(error){
+    if(error.name!=='UnknownError')throw error;
+    useBinaryBuffers=true;
+  }
+}
+async function prepareStoredMedia(blob){
+  if(blob&&useBinaryBuffers&&!storedMedia.has(blob)){
+    storedMedia.set(blob,{estratoMediaBytes:await blob.arrayBuffer(),mime:blob.type});
+  }
+  return blob;
+}
+function mapStoredValue(value,rewrite){
+  const converted=rewrite(value);
+  if(converted!==value)return converted;
+  if(Array.isArray(value))return value.map(item=>mapStoredValue(item,rewrite));
+  if(value&&Object.getPrototypeOf(value)===Object.prototype){
+    return Object.fromEntries(Object.entries(value).map(([key,item])=>[key,mapStoredValue(item,rewrite)]));
+  }
+  return value;
+}
+function writeStoredMedia(value){
+  return useBinaryBuffers?mapStoredValue(value,item=>{
+    if(!(item instanceof Blob))return item;
+    const encoded=storedMedia.get(item);
+    if(!encoded)throw Error('No se preparó el archivo para guardarlo.');
+    return encoded;
+  }):value;
+}
+function readStoredMedia(value){
+  return mapStoredValue(value,item=>{
+    if(!(item?.estratoMediaBytes instanceof ArrayBuffer))return item;
+    const blob=new Blob([item.estratoMediaBytes],{type:item.mime});
+    storedMedia.set(blob,item);
+    return blob;
+  });
+}
+function copySamples(samples){
+  return samples.map(sample=>({...sample,photos:sample.photos.map(photo=>({...photo}))}));
+}
 function validateFieldNotes(value = {}) {
   if (!value || typeof value !== 'object') throw Error('Ficha de interpretación inválida.');
   const result = {};
@@ -57,7 +106,7 @@ async function changeMeta(key,modify){
   return writeTransaction('meta',async tx=>{
     const store=tx.objectStore('meta');
     const value=modify((await request(store.get(key)))?.value);
-    store.put({key,value});return value;
+    store.put(writeStoredMedia({key,value}));return value;
   });
 }
 function teamStatus(text){$('drive-status').textContent=text;}
@@ -130,10 +179,10 @@ async function stageTeamPackage(){
     const snap=await snapshot(), selection=$('export-campaign').value;
     const records=snap.records.filter(r=>campaignMatch(r,selection)&&!r.field?.reserved);
     if(!records.length)throw Error('La selección no tiene estaciones compartibles.');
-    const blob=await geologyPackage(records,snap.campaigns),digest=await rasterHash(blob);
+    const blob=await prepareStoredMedia(await geologyPackage(records,snap.campaigns)),digest=await rasterHash(blob);
     await writeTransaction('meta',async tx=>{
       const store=tx.objectStore('meta'),key='delivery:'+digest;
-      if(!(await request(store.get('sent:'+digest)))&&!(await request(store.get(key))))store.put({key,value:{digest,blob,revisions:Object.fromEntries(records.map(r=>[r.uid,r.revision]))}});
+      if(!(await request(store.get('sent:'+digest)))&&!(await request(store.get(key))))store.put(writeStoredMedia({key,value:{digest,blob,revisions:Object.fromEntries(records.map(r=>[r.uid,r.revision]))}}));
       for(const r of records)store.put({key:'shared:'+r.uid,value:true});
     });
     teamStatus('Paquete guardado en la cola.');
@@ -219,6 +268,10 @@ async function syncTeamMap(){
         const entries=JSON.parse(await files.get('retiros.json').text());
         for(const [id,revision] of entries)if(validUID(id)&&Number.isSafeInteger(revision))features.push({id,p:{revision},withdrawn:true});
       }
+      for(const feature of features){
+        await Promise.all((feature.photos||[]).map(prepareStoredMedia));
+        await prepareStoredMedia(feature.audio);
+      }
       await changeMeta('team-file:'+file.id,()=>({digest:file.sha256Checksum,features}));
     }
     for(const feature of features){
@@ -241,9 +294,9 @@ async function syncTeamMap(){
     for(const row of await request(store.getAll())){
       if(!row.key.startsWith('team-file:'))continue;
       const kept=row.value.features.filter(f=>f.withdrawn||!withdrawn.has(f.id));
-      if(kept.length!==row.value.features.length)store.put({...row,value:{...row.value,features:kept}});
+      if(kept.length!==row.value.features.length)store.put(writeStoredMedia({...row,value:{...row.value,features:kept}}));
     }
-    store.put({key:'team-map',value:sharedPoints});
+    store.put(writeStoredMedia({key:'team-map',value:sharedPoints}));
   });queueMap();
   if(sharedPoints.length)mapFit(sharedPoints.map(p=>p.coords));
   teamStatus(sharedPoints.length+' estaciones del equipo disponibles sin conexión.');switchTab('map');
@@ -287,7 +340,7 @@ async function withdrawalUpload(value){
     {name:'estaciones.geojson',blob:new Blob(['{"type":"FeatureCollection","features":[]}'])},
     {name:'retiros.json',blob:new Blob([JSON.stringify(value.withdrawn)])}
   ]);
-  return {...value,blob,digest:await rasterHash(blob)};
+  return {...value,blob:await prepareStoredMedia(blob),digest:await rasterHash(blob)};
 }
 
 function fieldReport(notes){
