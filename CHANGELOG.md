@@ -1,5 +1,14 @@
 # Cambios de Estrato Geología
 
+## 1.13.1 · 15 de diciembre de 2026
+
+- Las descargas CSV y PNG de la red de Schmidt y la rosa de rumbos excluyen por defecto las estaciones reservadas antes de calcular los gráficos y recuentos. La vista local y el respaldo JSON conservan las fichas.
+- El formulario y el mapa ignoran respuestas de GPS caducadas o sustituidas. Editar las coordenadas cancela la solicitud del formulario.
+- La conversión UTM rechaza latitudes fuera del intervalo de 80° S a 84° N sin modificar la ubicación. Cambiar las coordenadas limpia la altitud del GPS y respeta una altitud escrita manualmente.
+- Si los tres autovalores coinciden, el resumen señala que el tensor carece de orientación preferente. Omite la media, el cono y la clasificación de Woodcock para ese conjunto.
+- El aviso de disponibilidad sin conexión comprueba los archivos de la aplicación. Con conexión se intenta reparar una caché incompleta de la misma versión sin modificar las campañas.
+- Nuevas pruebas de regresión y ejecución de los recorridos de campo con Playwright en Chromium y WebKit.
+
 ## 1.13.0 · 13 de diciembre de 2026
 
 ### Geología estructural

@@ -126,6 +126,7 @@
 <p id="rose-summary" class="info-strip" role="status"></p><canvas id="rose-canvas" role="img" aria-label="Rosa de rumbos; valores disponibles en la tabla inferior."></canvas><p id="rose-result" class="hint"></p>
 <p class="hint">Rosa axial: 0° y 180° representan la misma línea; 360° equivale a 0°. Cada lectura planar cuenta una vez; una estación puede aportar varias. Los sectores opuestos se reflejan. El área es proporcional al número de lecturas. Los intervalos incluyen el inicio y excluyen el final. No representa dirección de buzamiento, esfuerzo ni movimiento de falla.</p>
 <details><summary>Ver recuentos y lecturas por intervalo</summary><div class="rose-table-wrap"><table class="rose-table"><thead><tr><th scope="col">Rumbo / opuesto</th><th scope="col">Lecturas</th><th scope="col">% del total</th><th scope="col">Estación · número</th></tr></thead><tbody id="rose-table"></tbody></table></div></details>
+<p class="hint" id="rose-privacy" hidden></p>
 <div class="buttons"><button id="export-rose" class="primary">Descargar rosa PNG</button><button id="export-rose-csv">Descargar recuentos CSV</button></div><p class="hint">Las lecturas sin rumbo no entran en el conteo. El informe de campaña incluye rosas separadas por tipo, con intervalos de 10°.</p>
 </details>
 <details class="card" id="stereonet-tools"><summary>Análisis estructural · Red de Schmidt</summary>
@@ -136,6 +137,7 @@
 <div id="stereo-summary" class="stereo-summary" role="status"></div><p id="stereo-result" class="hint"></p>
 <p class="hint">Si falta la dirección de buzamiento, se deduce del rumbo con la regla de la mano derecha y la lectura se marca con *. Fisher (1953): k mide la concentración y α95 el cono de confianza del 95 % de la media. Woodcock (1977): K &gt; 1 indica agrupamiento y K &lt; 1, guirnalda. Son estadísticas descriptivas: no infieren esfuerzos ni cinemática.</p>
 <details><summary>Ver lecturas representadas</summary><div class="rose-table-wrap"><table class="rose-table"><thead><tr><th scope="col">Lectura</th><th scope="col">Estructura</th><th scope="col">Dir. buz. / buz.</th><th scope="col">Polo o lineación</th><th scope="col">Control</th></tr></thead><tbody id="stereo-table"></tbody></table></div></details>
+<p class="hint" id="stereo-privacy" hidden></p>
 <div class="buttons"><button id="export-stereo" class="primary">Descargar red PNG</button><button id="export-stereo-csv">Descargar lecturas CSV</button></div>
 </details>
 
@@ -210,7 +212,7 @@
 <button type="button" id="drive-map">Actualizar mapa de equipo</button>
 <p role="status" id="drive-status"></p>
 <a href="./qgis/Estrato_Geologia_QGIS.zip" download>Descargar complemento para QGIS</a></div>
-</div><footer>Estrato Geología v1.13.0 · Creado por Henry Conteron</footer></section>
+</div><footer>Estrato Geología v1.13.1 · Creado por Henry Conteron</footer></section>
 </main>
 
 <dialog id="detail-dialog" aria-labelledby="detail-title"><div class="dialog-title"><h2 id="detail-title">Estación</h2><button type="button" id="close-detail" aria-label="Cerrar detalle">Cerrar</button></div><div id="detail-content"></div><div class="buttons"><button id="detail-edit" class="primary">Editar estación</button><button id="restore-history" hidden>Recuperar versión anterior</button></div></dialog>
@@ -374,7 +376,7 @@ async function saveRecord(record,items,existingId,expected={}) {
 function draftSnapshot() {
   const values={};FIELDS.forEach(key=>values[key]=$(key).value);
   const measurementDraft={primaryId:primaryMeasurementId||newUID(),method:$('primary-measurement-method').value,quality:$('primary-measurement-quality').value,notes:$('primary-measurement-notes').value,photoIds:[...primaryMeasurementPhotoIds],additional:structuredClone(draftMeasurements)};
-  return {field:readFieldNotes(),key:draftKey,editingId,editingUid,editingRevision,draftDate,values,campaignUid:$('campaign').value||null,templateKey:$('field-template').value,samples:copySamples(draftSamples),photos:[...draftPhotos],measurementDraft,savedAt:new Date().toISOString()};
+  return {manualAltitude,field:readFieldNotes(),key:draftKey,editingId,editingUid,editingRevision,draftDate,values,campaignUid:$('campaign').value||null,templateKey:$('field-template').value,samples:copySamples(draftSamples),photos:[...draftPhotos],measurementDraft,savedAt:new Date().toISOString()};
 }
 function persistDraft() {
   clearTimeout(draftTimer);if(!db||!dirty)return draftWrites;
@@ -404,8 +406,8 @@ async function restoreDraft(key) {
   try{
     clearTimeout(draftTimer);await draftWrites.catch(()=>{});const target=newUID(),oldKey=draftKey;
     const d=await writeTransaction('drafts',async tx=>{const store=tx.objectStore('drafts'),source=await request(store.get(key));if(!source)throw new Error('Este borrador ya se recuperó en otra pestaña.');const moved={...source,key:target};store.put(writeStoredMedia(moved));store.delete(key);store.delete(oldKey);return moved;});
-    draftEpoch++;stopCompass();closeCamera();draftKey=target;editingId=d.editingId;editingUid=d.editingUid;editingRevision=d.editingRevision;draftDate=d.draftDate;fillFieldNotes(d.field);draftPhotos=(d.photos||[]).map(photo=>validUID(photo.id)?photo:{...photo,id:newUID()});draftSamples=copySamples(d.samples||[]);const measurementDraft=d.measurementDraft||{};primaryMeasurementId=validUID(measurementDraft.primaryId)?measurementDraft.primaryId:newUID();primaryMeasurementPhotoIds=[...(measurementDraft.photoIds||[])];draftMeasurements=structuredClone(measurementDraft.additional||[]);$('primary-measurement-method').value=MEASUREMENT_METHODS.includes(measurementDraft.method)?measurementDraft.method:'not-recorded';$('primary-measurement-quality').value=MEASUREMENT_QUALITIES.includes(measurementDraft.quality)?measurementDraft.quality:'unassessed';$('primary-measurement-notes').value=measurementDraft.notes||'';$('field-template').value=d.templateKey||'';renderTemplate();selectFormCampaign(d.campaignUid);renderSamples();dirty=true;
-    FIELDS.forEach(field=>$(field).value=d.values[field]??'');$('station-id').value=editingId||await nextId();$('date-display').value=readableDate(draftDate);
+    resetStationGPS();draftEpoch++;stopCompass();closeCamera();draftKey=target;editingId=d.editingId;editingUid=d.editingUid;editingRevision=d.editingRevision;draftDate=d.draftDate;fillFieldNotes(d.field);draftPhotos=(d.photos||[]).map(photo=>validUID(photo.id)?photo:{...photo,id:newUID()});draftSamples=copySamples(d.samples||[]);const measurementDraft=d.measurementDraft||{};primaryMeasurementId=validUID(measurementDraft.primaryId)?measurementDraft.primaryId:newUID();primaryMeasurementPhotoIds=[...(measurementDraft.photoIds||[])];draftMeasurements=structuredClone(measurementDraft.additional||[]);$('primary-measurement-method').value=MEASUREMENT_METHODS.includes(measurementDraft.method)?measurementDraft.method:'not-recorded';$('primary-measurement-quality').value=MEASUREMENT_QUALITIES.includes(measurementDraft.quality)?measurementDraft.quality:'unassessed';$('primary-measurement-notes').value=measurementDraft.notes||'';$('field-template').value=d.templateKey||'';renderTemplate();selectFormCampaign(d.campaignUid);renderSamples();dirty=true;
+    manualAltitude=d.manualAltitude===true;FIELDS.forEach(field=>$(field).value=d.values[field]??'');$('station-id').value=editingId||await nextId();$('date-display').value=readableDate(draftDate);
     $('form-title').textContent=editingId?'Editar estación':'Nueva estación';$('save').textContent=editingId?'Guardar cambios':'Guardar estación';$('save-as-new').hidden=!editingId;$('reset').textContent=editingId?'Cancelar edición':'Limpiar formulario';
     clearErrors();renderPhotos();renderMeasurements();renderQuickEntry();scheduleQuality();$('draft-status').textContent='Borrador recuperado, incluyendo fotos y mediciones. Pulsa Guardar para finalizar.';await refresh();switchTab('new');notify('Borrador recuperado.');
   }finally{setBusy(false);}
@@ -513,7 +515,7 @@ function validateRecord(r,legacy=false) {
   if(!legacy&&(!validUID(r.uid)||!Number.isSafeInteger(r.revision)||r.revision<1||!validDate(r.updatedAt)))throw new Error(r.id+': identidad o versión inválida.');
   if(r.templateKey!=null&&!validTemplate(r.templateKey))throw new Error('Guía de observación inválida.');
   const measurements=r.measurements===undefined?legacyMeasurement({...fields,uid:r.uid}):validateStationMeasurements(r.measurements,fields,r.id);
-  return {...fields,field:validateFieldNotes(r.field),measurements,templateKey:r.templateKey||'',campaignUid:r.campaignUid||null,uid:legacy?null:r.uid,revision:legacy?1:r.revision,updatedAt:legacy?r.fecha:r.updatedAt,...(validID(r.originalId)?{originalId:r.originalId}:{}),...(validUID(r.copyOfUid)?{copyOfUid:r.copyOfUid}:{})};
+  return {...fields,manualAltitude:r.manualAltitude===true,field:validateFieldNotes(r.field),measurements,templateKey:r.templateKey||'',campaignUid:r.campaignUid||null,uid:legacy?null:r.uid,revision:legacy?1:r.revision,updatedAt:legacy?r.fecha:r.updatedAt,...(validID(r.originalId)?{originalId:r.originalId}:{}),...(validUID(r.copyOfUid)?{copyOfUid:r.copyOfUid}:{})};
 }
 async function validateBackup(raw) {
   if(!raw||raw.app!=='estrato'||![1,2,3,4,5,6].includes(raw.version)||!Array.isArray(raw.stations)||!Number.isSafeInteger(raw.sequence)||raw.sequence<0||raw.sequence>=Number.MAX_SAFE_INTEGER)throw new Error('Se requiere un respaldo JSON de Estrato, versión 1 a 6.');
@@ -524,7 +526,7 @@ async function validateBackup(raw) {
     if(!Array.isArray(raw.trash)||!Array.isArray(raw.history)||!Array.isArray(raw.drafts))throw new Error('El respaldo v2 debe incluir papelera, versiones y borradores.');
     for(const e of raw.trash){const record=validateRecord(e.record);record.samples=await decodeSamples(e.record.samples);if(e.uid!==record.uid||uids.has(e.uid)||!validDate(e.deletedAt))throw new Error('Entrada de papelera inválida o repetida.');uids.add(e.uid);max=Math.max(max,idNumber(record.id));const photos=await decodePhotos(e.photos,'Papelera '+record.id),photoError=measurementPhotoError(record.measurements,photos,'Papelera '+record.id);if(photoError)throw new Error(photoError);trash.push({uid:e.uid,record:{...record,photoCount:photos.length},photos,deletedAt:e.deletedAt});}
     const historyUids=new Set();for(const e of raw.history){const record=validateRecord(e.record);record.samples=await decodeSamples(e.record.samples);if(e.uid!==record.uid||historyUids.has(e.uid)||!validDate(e.savedAt)||!uids.has(e.uid))throw new Error('Versión anterior inválida o sin estación asociada.');historyUids.add(e.uid);const photos=await decodePhotos(e.photos,'Versión '+record.id),photoError=measurementPhotoError(record.measurements,photos,'Versión '+record.id);if(photoError)throw new Error(photoError);history.push({uid:e.uid,record:{...record,photoCount:photos.length},photos,savedAt:e.savedAt});}
-    const draftKeys=new Set();for(const d of raw.drafts){if(!d||!validUID(d.key)||draftKeys.has(d.key)||!validDate(d.savedAt)||!validDate(d.draftDate)||!d.values||FIELDS.some(key=>typeof d.values[key]!=='string'||d.values[key].length>(key==='observaciones'?20000:key==='litologia'?200:100))||!TYPES.includes(d.values.tipo)||!(d.editingId===null||validID(d.editingId))||!(d.editingUid===null||validUID(d.editingUid))||!(d.editingRevision===null||(Number.isSafeInteger(d.editingRevision)&&d.editingRevision>0)))throw new Error('Borrador inválido.');draftKeys.add(d.key);const values={};FIELDS.forEach(key=>values[key]=d.values[key]);const samples=await decodeSamples(d.samples,true),photos=await decodePhotos(d.photos,'Borrador'),measurementDraft=validateMeasurementDraft(d.measurementDraft,photos,'Borrador');drafts.push({field:validateFieldNotes(d.field),key:d.key,editingId:d.editingId,editingUid:d.editingUid,editingRevision:d.editingRevision,draftDate:d.draftDate,values,templateKey:validTemplate(d.templateKey)?d.templateKey:'',campaignUid:d.campaignUid||null,samples,photos,measurementDraft,savedAt:d.savedAt});}
+    const draftKeys=new Set();for(const d of raw.drafts){if(!d||!validUID(d.key)||draftKeys.has(d.key)||!validDate(d.savedAt)||!validDate(d.draftDate)||!d.values||FIELDS.some(key=>typeof d.values[key]!=='string'||d.values[key].length>(key==='observaciones'?20000:key==='litologia'?200:100))||!TYPES.includes(d.values.tipo)||!(d.editingId===null||validID(d.editingId))||!(d.editingUid===null||validUID(d.editingUid))||!(d.editingRevision===null||(Number.isSafeInteger(d.editingRevision)&&d.editingRevision>0)))throw new Error('Borrador inválido.');draftKeys.add(d.key);const values={};FIELDS.forEach(key=>values[key]=d.values[key]);const samples=await decodeSamples(d.samples,true),photos=await decodePhotos(d.photos,'Borrador'),measurementDraft=validateMeasurementDraft(d.measurementDraft,photos,'Borrador');drafts.push({manualAltitude:d.manualAltitude===true,field:validateFieldNotes(d.field),key:d.key,editingId:d.editingId,editingUid:d.editingUid,editingRevision:d.editingRevision,draftDate:d.draftDate,values,templateKey:validTemplate(d.templateKey)?d.templateKey:'',campaignUid:d.campaignUid||null,samples,photos,measurementDraft,savedAt:d.savedAt});}
   }
   if(max>=Number.MAX_SAFE_INTEGER)throw new Error('El contador está fuera de rango.');const importedCampaigns=validateCampaigns(raw.campaigns),importedBaseMaps=await decodeBaseMaps(raw.baseMaps);if(raw.version>=4&&!Array.isArray(raw.baseMaps))throw new Error('El respaldo debe incluir mapas base.');for(const m of importedBaseMaps)if(m.campaignUid&&!importedCampaigns.some(c=>c.uid===m.campaignUid))throw new Error('Mapa base con campaña inexistente.');for(const r of [...records,...trash.map(e=>e.record),...history.map(e=>e.record),...drafts])if(r.campaignUid&&!importedCampaigns.some(c=>c.uid===r.campaignUid))throw new Error('Una estación o borrador refiere a una campaña inexistente.');return {records,sequence:max,trash,history,drafts,legacy,mapLayers:validateMapLayers(raw.mapLayers),campaigns:importedCampaigns,baseMaps:importedBaseMaps};
 }
@@ -611,10 +613,9 @@ function setBusy(value) { busy = value; $('station-form').inert = value; ['save'
 function revoke(urls) { urls.splice(0).forEach(url => URL.revokeObjectURL(url)); }
 async function nextId() { const tx = db.transaction('meta','readonly'), done = txDone(tx); const r = await request(tx.objectStore('meta').get('sequence')); await done; return formatId((r?.value||0)+1); }
 async function clearForm() {
-  await forgetCurrentDraft(); draftEpoch++; stopCompass(); revoke(photoUrls);revoke(measurementPhotoUrls); draftPhotos = [];draftSamples=[];draftMeasurements=[];primaryMeasurementId=newUID();primaryMeasurementPhotoIds=[];renderSamples(); editingId = null; editingUid = null; editingRevision = null; dirty = false; $('save-as-new').hidden = true; $('draft-status').textContent='El borrador se guarda automáticamente al escribir.';
+  await forgetCurrentDraft(); resetStationGPS();draftEpoch++; stopCompass(); revoke(photoUrls);revoke(measurementPhotoUrls); draftPhotos = [];draftSamples=[];draftMeasurements=[];primaryMeasurementId=newUID();primaryMeasurementPhotoIds=[];renderSamples(); editingId = null; editingUid = null; editingRevision = null; dirty = false; $('save-as-new').hidden = true; $('draft-status').textContent='El borrador se guarda automáticamente al escribir.';
   HTMLFormElement.prototype.reset.call($('station-form'));fillFieldNotes(); draftDate = new Date().toISOString(); $('date-display').value = readableDate(draftDate);
   $('form-title').textContent = 'Nueva estación'; $('save').textContent = 'Guardar estación'; $('reset').textContent = 'Limpiar formulario';
-  $('gps-status').textContent = 'Coordenadas en grados decimales (WGS84). También puedes escribirlas.';
   $('compass-status').textContent = 'Lectura sugerida. Sostén el teléfono plano y comprueba con tu brújula de campo.';
   clearErrors(); renderPhotos();renderMeasurements();renderTemplate();renderQuickEntry();scheduleQuality(); $('station-id').value = await nextId();
 }
@@ -632,7 +633,7 @@ function validation(r) {
   return errors;
 }
 function collectForm() {
-  const r = {field:readFieldNotes(),fecha:draftDate,campaignUid:$('campaign').value||null,templateKey:$('field-template').value,samples:copySamples(draftSamples)};
+  const r = {manualAltitude,field:readFieldNotes(),fecha:draftDate,campaignUid:$('campaign').value||null,templateKey:$('field-template').value,samples:copySamples(draftSamples)};
   FIELDS.forEach(key => { const input = $(key); r[key] = ['litologia','tipo','observaciones'].includes(key) ? input.value.trim() : input.validity.badInput ? NaN : input.value === '' ? null : Number(input.value); });
   const method=$('primary-measurement-method').value,quality=$('primary-measurement-quality').value,notes=$('primary-measurement-notes').value.trim(),primaryHasValues=[r.rumbo,r.buzamiento,r.dir_buzamiento].some(value=>value!==null),primaryHasMetadata=method!=='compass'||quality!=='unassessed'||notes.length>0||primaryMeasurementPhotoIds.length>0;
   r.measurements=primaryHasValues||primaryHasMetadata?[{id:primaryMeasurementId||newUID(),kind:'planar',feature:r.tipo,strike:r.rumbo,dip:r.buzamiento,dipDirection:r.dir_buzamiento,trend:null,plunge:null,method,quality,notes,photoIds:[...primaryMeasurementPhotoIds]},...structuredClone(draftMeasurements)]:structuredClone(draftMeasurements);
@@ -716,10 +717,10 @@ async function showDetail(id) {
 async function editStation(id) {
   if(dirty && !confirm('Hay cambios sin guardar. ¿Descartarlos para editar '+id+'?'))return;
   const s=stations.find(r=>r.id===id);if(!s)return;
-  const items=await readPhotos(id),measurements=measurementsForRecord(s),primary=measurements.find(m=>isPrimaryMeasurement(m,s));await forgetCurrentDraft();draftEpoch++;stopCompass();revoke(photoUrls);draftPhotos=items;primaryMeasurementId=primary?.id||newUID();primaryMeasurementPhotoIds=[...(primary?.photoIds||[])];draftMeasurements=measurements.filter(m=>m!==primary).map(m=>structuredClone(m));$('primary-measurement-method').value=MEASUREMENT_METHODS.includes(primary?.method)?primary.method:'not-recorded';$('primary-measurement-quality').value=MEASUREMENT_QUALITIES.includes(primary?.quality)?primary.quality:'unassessed';$('primary-measurement-notes').value=primary?.notes||'';fillFieldNotes(s.field);editingId=id;editingUid=s.uid;editingRevision=s.revision;draftDate=s.fecha;dirty=false;$('save-as-new').hidden=false;clearErrors();
+  const items=await readPhotos(id),measurements=measurementsForRecord(s),primary=measurements.find(m=>isPrimaryMeasurement(m,s));await forgetCurrentDraft();resetStationGPS();draftEpoch++;stopCompass();revoke(photoUrls);draftPhotos=items;primaryMeasurementId=primary?.id||newUID();primaryMeasurementPhotoIds=[...(primary?.photoIds||[])];draftMeasurements=measurements.filter(m=>m!==primary).map(m=>structuredClone(m));$('primary-measurement-method').value=MEASUREMENT_METHODS.includes(primary?.method)?primary.method:'not-recorded';$('primary-measurement-quality').value=MEASUREMENT_QUALITIES.includes(primary?.quality)?primary.quality:'unassessed';$('primary-measurement-notes').value=primary?.notes||'';fillFieldNotes(s.field);editingId=id;editingUid=s.uid;editingRevision=s.revision;draftDate=s.fecha;dirty=false;$('save-as-new').hidden=false;clearErrors();
   draftSamples=copySamples(s.samples||[]);fillCampaignSelect('campaign');if(s.campaignUid&&!$('campaign').querySelector('option[value="'+s.campaignUid+'"]')){const o=element('option',campaignName(s.campaignUid)+' · archivada');o.value=s.campaignUid;$('campaign').append(o);}$('campaign').value=s.campaignUid||'';renderSamples();
   $('field-template').value=s.templateKey||'';renderTemplate();renderQuickEntry();scheduleQuality();
-  FIELDS.forEach(key=>$(key).value=s[key]??'');$('station-id').value=id;$('date-display').value=readableDate(s.fecha);$('form-title').textContent='Editar estación';$('save').textContent='Guardar cambios';$('reset').textContent='Cancelar edición';renderPhotos();renderMeasurements();switchTab('new');
+  manualAltitude=s.manualAltitude===true;FIELDS.forEach(key=>$(key).value=s[key]??'');$('station-id').value=id;$('date-display').value=readableDate(s.fecha);$('form-title').textContent='Editar estación';$('save').textContent='Guardar cambios';$('reset').textContent='Cancelar edición';renderPhotos();renderMeasurements();switchTab('new');
 }
 
 function measurementEvidence(container,measurementIndex=null,photoIds=[]) {
@@ -837,16 +838,58 @@ async function openCamera(){
 }
 async function capturePhoto(){const v=$('camera-video');if(!v.videoWidth){notify('Espera a que la cámara esté lista.',true);return;}$('capture').disabled=true;try{const scale=Math.min(1,1280/Math.max(v.videoWidth,v.videoHeight)),c=document.createElement('canvas');c.width=Math.round(v.videoWidth*scale);c.height=Math.round(v.videoHeight*scale);c.getContext('2d').drawImage(v,0,0,c.width,c.height);const blob=await canvasBlob(c);closeCamera();await addPhotos([blob]);}catch(e){notify(e.message,true);}finally{$('capture').disabled=false;}}
 const GPS_WATCHDOG_MS=35000;
+// getCurrentPosition no ofrece cancelación. Solo la petición vigente puede
+// modificar su botón y los datos, incluso después del aviso de permiso.
+const pendingGPS=new Map();
+let manualAltitude=false;
+function cancelGPS(id){
+  const token=pendingGPS.get(id);
+  if(!token)return;
+  clearTimeout(token.timer);
+  pendingGPS.delete(id);
+  $(id).disabled=false;
+}
+function resetStationGPS(){
+  cancelGPS('gps');
+  manualAltitude=false;
+  $('utm-entry-status').textContent='';
+  $('gps-status').textContent='Coordenadas en grados decimales (WGS84). También puedes escribirlas.';
+}
+function requestGPS(id,onPosition,onError){
+  cancelGPS(id);
+  const token={};
+  pendingGPS.set(id,token);
+  $(id).disabled=true;
+  const finish=handler=>result=>{
+    if(pendingGPS.get(id)!==token)return;
+    cancelGPS(id);
+    handler(result);
+  };
+  const fail=finish(onError);
+  token.timer=setTimeout(()=>fail({expired:true}),GPS_WATCHDOG_MS);
+  try{
+    navigator.geolocation.getCurrentPosition(finish(position=>{
+      const {latitude,longitude,accuracy}=position.coords;
+      if(!Number.isFinite(latitude)||!Number.isFinite(longitude)||Math.abs(latitude)>90||Math.abs(longitude)>180||!Number.isFinite(accuracy)||accuracy<0){
+        onError({code:2});
+        return;
+      }
+      onPosition(position);
+    }),fail,{enableHighAccuracy:true,timeout:25000,maximumAge:0});
+  }catch(error){fail(error);}
+}
 function takeGPS(){
   if(!navigator.geolocation){$('gps-status').textContent='GPS no disponible. Escribe las coordenadas manualmente.';return;}
-  const epoch=draftEpoch;$('gps').disabled=true;$('gps-status').textContent='Buscando posición de alta precisión…';
-  // Some browsers never answer when the permission prompt is ignored; the timeout option starts only after permission.
-  const watchdog=setTimeout(()=>{$('gps').disabled=false;if(epoch===draftEpoch)$('gps-status').textContent='El GPS no respondió. Revisa el permiso de ubicación del navegador o escribe las coordenadas.';},GPS_WATCHDOG_MS);
-  navigator.geolocation.getCurrentPosition(position=>{
-    clearTimeout(watchdog);$('gps').disabled=false;if(epoch!==draftEpoch)return;
-    const c=position.coords;$('lat').value=c.latitude;$('lon').value=c.longitude;$('alt').value=c.altitude??'';$('precision_m').value=c.accuracy;markDirty();
-    $('gps-status').textContent='Posición capturada · Precisión ± '+c.accuracy.toFixed(1)+' m'+(c.altitude===null?' · Altitud no disponible.':'');
-  },error=>{clearTimeout(watchdog);$('gps').disabled=false;if(epoch!==draftEpoch)return;$('gps-status').textContent=error.code===1?'Permiso de ubicación denegado. Habilítalo en los ajustes del sitio o escribe las coordenadas.':error.code===3?'El GPS tardó demasiado. Busca cielo abierto y vuelve a intentar o escribe las coordenadas.':'No se pudo obtener una posición. Enciende la ubicación del teléfono o escribe las coordenadas.';},{enableHighAccuracy:true,timeout:25000,maximumAge:0});
+  $('gps-status').textContent='Buscando posición de alta precisión…';
+  requestGPS('gps',position=>{
+    const c=position.coords;
+    $('utm-entry-status').textContent='';
+    $('lat').value=c.latitude;$('lon').value=c.longitude;
+    manualAltitude=false;$('alt').value=c.altitude??'';$('precision_m').value=c.accuracy;markDirty();
+    $('gps-status').textContent='Posición capturada · Precisión ± '+c.accuracy.toFixed(1)+' m'+(c.altitude==null?' · Altitud no disponible.':'');
+  },error=>{
+    $('gps-status').textContent=error.expired?'El GPS no respondió. Revisa el permiso de ubicación del navegador o escribe las coordenadas.':error.code===1?'Permiso de ubicación denegado. Habilítalo en los ajustes del sitio o escribe las coordenadas.':error.code===3?'El GPS tardó demasiado. Busca cielo abierto y vuelve a intentar o escribe las coordenadas.':'No se pudo obtener una posición. Enciende la ubicación del teléfono o escribe las coordenadas.';
+  });
 }
 async function readCompass(){
   stopCompass();if(!window.DeviceOrientationEvent){$('compass-status').textContent='Este dispositivo no ofrece brújula. Escribe el rumbo manualmente.';return;}
@@ -907,15 +950,14 @@ async function geologyPackage(records,campaigns){
 }
 async function exportData(kind){
   if(busy||photoBusy)return;setBusy(true);notify('Preparando exportación…');
-  try{await persistDraft();const snap=await snapshot(),records=kind==='json'?snap.records:snap.records.filter(r=>campaignMatch(r,$('export-campaign').value)&&(!r.field?.reserved||$('include-private').checked)),stamp=fileStamp();
+  try{await persistDraft();const snap=await snapshot(),records=kind==='json'?snap.records:snap.records.filter(r=>campaignMatch(r,$('export-campaign').value)&&exportableStation(r)),stamp=fileStamp();
     if(kind==='measurements')download(new Blob([makeMeasurementsCSV(records)],{type:'text/csv;charset=utf-8'}),'mediciones-'+stamp+'.csv');
     if(kind==='samples')download(new Blob([makeSamplesCSV(records,snap.campaigns)],{type:'text/csv;charset=utf-8'}),'muestras-'+stamp+'.csv');
     if(kind==='csv')download(new Blob([makeCSV(records)],{type:'text/csv;charset=utf-8'}),'estaciones-'+stamp+'.csv');
     if(kind==='zip'){
-      const selected=records.filter(r=>!r.field?.reserved || $('include-private').checked);
-      if(!selected.length)throw Error('La selección no contiene estaciones para este paquete.');
-      download(await geologyPackage(selected,snap.campaigns),'estrato-geologia-'+stamp+'.zip');
-      notify('Paquete QGIS preparado: '+selected.length+' estaciones.');
+      if(!records.length)throw Error('La selección no contiene estaciones para este paquete.');
+      download(await geologyPackage(records,snap.campaigns),'estrato-geologia-'+stamp+'.zip');
+      notify('Paquete QGIS preparado: '+records.length+' estaciones.');
       return;
     }
     if(kind==='geojson')download(new Blob([JSON.stringify(makeGeoJSON(records,snap.campaigns))],{type:'application/geo+json;charset=utf-8'}),'estaciones-'+stamp+'.geojson');
@@ -939,6 +981,23 @@ async function askPersistence(){try{const granted=await navigator.storage?.persi
 function updateNetwork(){const status=$('network');status.textContent=navigator.onLine?'Con conexión':'Sin conexión';status.toggleAttribute('data-offline',!navigator.onLine);}
 window.addEventListener('pagehide',()=>persistDraft().catch(()=>{}));
 function waitingUpdate(){if(registration?.waiting){$('apply-update').hidden=false;$('update-status').textContent='Hay una versión nueva lista. Guarda la estación antes de aplicarla.';}}
+let offlineCheckId=0;
+function checkOffline(){
+  if(!registration?.active)return;
+  const worker=registration.active, id=++offlineCheckId;
+  const out=$('offline-ready'),channel=new MessageChannel();
+  out.textContent='Verificando uso offline…';
+  const timer=setTimeout(()=>finish(false),20000);
+  function finish(ok){
+    clearTimeout(timer);
+    channel.port1.close();
+    if(id!==offlineCheckId)return;
+    out.textContent=ok?'Lista para usar offline':'Caché incompleta · vuelve a conectar y busca actualizaciones';
+  }
+  channel.port1.onmessage=({data})=>finish(data?.ok===true&&data.version==='v'+APP_VERSION&&worker===navigator.serviceWorker.controller);
+  try{worker.postMessage({type:'CHECK_SHELL'},[channel.port2]);}
+  catch{finish(false);}
+}
 async function prepareOffline(){
   if(!isSecureContext||!('serviceWorker' in navigator)){$('offline-ready').textContent='Offline no disponible';notify('Usa HTTPS o localhost para instalar y activar el modo offline.',true);return;}
   try{
@@ -963,7 +1022,7 @@ async function prepareOffline(){
       });
     }
     await navigator.serviceWorker.ready;
-    $('offline-ready').textContent='Lista para usar offline';
+    checkOffline();
   }
   catch{$('offline-ready').textContent='Caché offline no preparada';notify('No se pudo preparar la app offline. Abre con conexión y vuelve a cargar antes de salir al campo.',true);}
 }
@@ -1052,7 +1111,16 @@ function fitLayer(layer){const coords=[];layer.data.features.forEach(f=>eachCoor
 function renderMapLayers(){
   $('map-layer-count').textContent=mapLayers.length;$('map-layers').replaceChildren();for(const l of mapLayers){const item=element('div',undefined,'map-layer'),label=element('label'),check=element('input');check.type='checkbox';check.checked=l.visible;check.setAttribute('aria-label','Mostrar capa '+l.name);check.onchange=async()=>{if(busy){check.checked=l.visible;return;}try{mapLayers=await mutateMapLayers(current=>current.map(x=>x.id===l.id?{...x,visible:check.checked}:x));queueMap();}catch(e){check.checked=l.visible;notify(friendlyError(e),true);}};const dot=element('i',undefined,'map-dot');dot.style.backgroundColor=l.color;label.append(check,dot,document.createTextNode(l.name));item.append(label,element('p',l.data.features.length+' elementos · '+l.count.toLocaleString('es')+' coordenadas','hint'));const actions=element('div',undefined,'buttons');for(const [text,action] of [['Ver zona',()=>fitLayer(l)],['Exportar capa',()=>download(new Blob([JSON.stringify(l.data)],{type:'application/geo+json'}),'capa-'+l.id+'.geojson')],['Retirar capa',async()=>{if(busy)return;if(!confirm('¿Retirar «'+l.name+'» del dispositivo? Guarda un respaldo o exporta la capa primero. No se borran estaciones.'))return;try{mapLayers=await mutateMapLayers(current=>current.filter(x=>x.id!==l.id));renderMapLayers();queueMap();await updateStorage();}catch(e){notify(friendlyError(e),true);}}]]){const b=element('button',text);b.onclick=action;actions.append(b);}item.append(actions);$('map-layers').append(item);}queueMap();
 }
-async function locateOnMap(){if(!navigator.geolocation){$('map-gps-status').textContent='Este navegador no ofrece GPS. Puedes ver las estaciones igualmente.';return;}const button=$('map-gps');button.disabled=true;$('map-gps-status').textContent='Buscando posición GPS…';const watchdog=setTimeout(()=>{button.disabled=false;$('map-gps-status').textContent='El GPS no respondió. Revisa el permiso de ubicación del navegador.';},GPS_WATCHDOG_MS);navigator.geolocation.getCurrentPosition(p=>{clearTimeout(watchdog);button.disabled=false;const c=p.coords;if(!Number.isFinite(c.latitude)||!Number.isFinite(c.longitude)||Math.abs(c.latitude)>90||Math.abs(c.longitude)>180){$('map-gps-status').textContent='El dispositivo devolvió coordenadas inválidas.';return;}mapLocation={lat:c.latitude,lon:c.longitude,accuracy:Math.max(0,c.accuracy||0),time:p.timestamp};mapState.lon=c.longitude;mapState.lat=c.latitude;mapState.cos=Math.max(.02,Math.cos(c.latitude*Math.PI/180));mapState.scale=Math.max(mapState.scale,Math.min(1e7,(mapState.h-90)/Math.max(.005,c.accuracy/111195*5)));mapReady=true;$('map-gps-status').textContent='Última lectura: '+new Date(p.timestamp).toLocaleTimeString('es')+' · Precisión ±'+Math.round(mapLocation.accuracy)+' m. No se actualiza automáticamente.';renderMapSelection();queueMap();},e=>{clearTimeout(watchdog);button.disabled=false;$('map-gps-status').textContent=e.code===1?'Permiso de ubicación denegado. Habilítalo en los ajustes del navegador para mostrar tu posición.':e.code===3?'El GPS tardó demasiado. Busca cielo abierto y vuelve a intentarlo.':'No se pudo obtener tu posición. Las estaciones guardadas siguen disponibles.';},{enableHighAccuracy:true,timeout:25000,maximumAge:0});}
+function locateOnMap(){
+  if(!navigator.geolocation){$('map-gps-status').textContent='Este navegador no ofrece GPS. Puedes ver las estaciones igualmente.';return;}
+  $('map-gps-status').textContent='Buscando posición GPS…';
+  requestGPS('map-gps',p=>{
+    const c=p.coords;
+    mapLocation={lat:c.latitude,lon:c.longitude,accuracy:Math.max(0,c.accuracy||0),time:p.timestamp};mapState.lon=c.longitude;mapState.lat=c.latitude;mapState.cos=Math.max(.02,Math.cos(c.latitude*Math.PI/180));mapState.scale=Math.max(mapState.scale,Math.min(1e7,(mapState.h-90)/Math.max(.005,c.accuracy/111195*5)));mapReady=true;$('map-gps-status').textContent='Última lectura: '+new Date(p.timestamp).toLocaleTimeString('es')+' · Precisión ±'+Math.round(mapLocation.accuracy)+' m. No se actualiza automáticamente.';renderMapSelection();queueMap();
+  },e=>{
+    $('map-gps-status').textContent=e.expired?'El GPS no respondió. Revisa el permiso de ubicación del navegador.':e.code===1?'Permiso de ubicación denegado. Habilítalo en los ajustes del navegador para mostrar tu posición.':e.code===3?'El GPS tardó demasiado. Busca cielo abierto y vuelve a intentarlo.':'No se pudo obtener tu posición. Las estaciones guardadas siguen disponibles.';
+  });
+}
 function makeGeoJSON(records,source=campaigns){return {type:'FeatureCollection',features:records.map(({photos,samples,measurements,field,...r})=>({type:'Feature',id:r.uid,geometry:{type:'Point',coordinates:r.alt===null?[r.lon,r.lat]:[r.lon,r.lat,r.alt]},properties:{...r,...utmFields(r),...fieldProperties(field,r.id),...Object.fromEntries(Array.from({length:5},(_,i)=>['foto_'+(i+1),photos?.[i]?photoName(r.id,i,photos[i]):''])),mediciones_estructurales:measurementsForRecord({...r,measurements,photos}).map(m=>measurementForExport({...r,photos},m)),campana:campaignName(r.campaignUid,source),muestras:(samples||[]).map(s=>({codigo:s.code,descripcion:s.description,estado:s.state,nombres_fotos:s.photos.map((p,i)=>samplePhotoName({...r,samples},s,i,p))})),nombres_fotos:(photos||[]).map((p,i)=>photoName(r.id,i,p)).join(';')}}))};}
 function initMap(){
   const canvas=$('field-map'),pointers=new Map();let gesture=null,pinch=null,tap=null;
@@ -1256,7 +1324,7 @@ function drawMeasure(ctx,ink,paper){if(!measureMode)return;ctx.save();ctx.stroke
 // Reports are self-contained HTML: images are embedded and print needs no network.
 const htmlEscape=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function reportMap(records,m){const c=document.createElement('canvas');c.width=1100;c.height=760;const ctx=c.getContext('2d'),coords=records.map(r=>[r.lon,r.lat]);if(m){const b=m.bounds;coords.push([b.west,b.south],[b.east,b.north]);}const xs=coords.map(p=>((p[0]%360)+360)%360).sort((a,b)=>a-b);let gap=-1,start=xs[0];xs.forEach((x,i)=>{const next=xs[(i+1)%xs.length]+(i===xs.length-1?360:0);if(next-x>gap){gap=next-x;start=next%360;}});const span=360-gap,lon=wrapLon(start+span/2),south=Math.min(...coords.map(p=>p[1])),north=Math.max(...coords.map(p=>p[1])),lat=(south+north)/2,cos=Math.max(.02,Math.cos(lat*Math.PI/180)),scale=Math.min(950/Math.max(.005,span*cos),610/Math.max(.005,north-south)),project=(x,y)=>[550+wrapLon(x-lon)*cos*scale,380-(y-lat)*scale];ctx.fillStyle='#fbf7ec';ctx.fillRect(0,0,c.width,c.height);if(m){const img=await loadRaster(m.blob);const b=m.bounds,[x,y]=project(b.west,b.north),[x2,y2]=project(b.east,b.south);const width=(b.east-b.west)*cos*scale,world=360*cos*scale;for(const dx of [-world,0,world])if(x+dx+width>=0&&x+dx<=1100)ctx.drawImage(img,x+dx,y,width,y2-y);}ctx.strokeStyle='#9b9d8f';ctx.lineWidth=1;for(let i=0;i<11;i++){ctx.beginPath();ctx.moveTo(i*110,0);ctx.lineTo(i*110,760);ctx.stroke();}for(let i=0;i<8;i++){ctx.beginPath();ctx.moveTo(0,i*110);ctx.lineTo(1100,i*110);ctx.stroke();}ctx.textBaseline='middle';ctx.font='bold 23px monospace';for(const r of records){const [x,y]=project(r.lon,r.lat);ctx.fillStyle=lithologyColor(r.litologia);ctx.strokeStyle='#fbf7ec';ctx.lineWidth=4;ctx.beginPath();ctx.arc(x,y,12,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.lineWidth=6;ctx.strokeText(r.id,x+18,y-17);ctx.fillStyle='#222b2c';ctx.fillText(r.id,x+18,y-17);}ctx.fillStyle='#222b2c';ctx.font='bold 24px monospace';ctx.fillText('N ↑',1010,30);const meters=distanceMeters({lon,lat},{lon:wrapLon(lon+150/(cos*scale)),lat});ctx.fillStyle='#fbf7ec';ctx.fillRect(15,680,280,65);ctx.strokeStyle='#222b2c';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(30,700);ctx.lineTo(180,700);ctx.stroke();ctx.fillStyle='#222b2c';ctx.font='20px monospace';ctx.fillText('≈ '+mapDistance(meters),30,726);return c.toDataURL('image/png');}
-async function buildReport(snap,selection){const records=snap.records.filter(r=>campaignMatch(r,selection)&&(!r.field?.reserved||$('include-private').checked));if(!records.length)throw new Error('No hay estaciones seleccionadas para este informe.');const selectedCampaign=snap.campaigns.find(c=>c.uid===selection),title=selectedCampaign?.name||(selection==='none'?'Estaciones sin campaña':'Colección de campo'),demo=snap.campaigns.some(c=>c.description?.includes('[ESTRATO-DEMO]')&&records.some(r=>r.campaignUid===c.uid)),chosen=snap.baseMaps.find(m=>m.id===activeBaseMap&&(!m.campaignUid||selection===m.campaignUid||!selection))||snap.baseMaps.find(m=>m.campaignUid===selection),map=await reportMap(records,chosen),context=qualityContext(records),bagCount=records.reduce((n,r)=>n+(r.samples||[]).length,0),warnings=records.reduce((n,r)=>n+qualityIssues(r,context).length,0),esc=htmlEscape;
+async function buildReport(snap,selection){const records=snap.records.filter(r=>campaignMatch(r,selection)&&exportableStation(r));if(!records.length)throw new Error('No hay estaciones seleccionadas para este informe.');const selectedCampaign=snap.campaigns.find(c=>c.uid===selection),title=selectedCampaign?.name||(selection==='none'?'Estaciones sin campaña':'Colección de campo'),demo=snap.campaigns.some(c=>c.description?.includes('[ESTRATO-DEMO]')&&records.some(r=>r.campaignUid===c.uid)),chosen=snap.baseMaps.find(m=>m.id===activeBaseMap&&(!m.campaignUid||selection===m.campaignUid||!selection))||snap.baseMaps.find(m=>m.campaignUid===selection),map=await reportMap(records,chosen),context=qualityContext(records),bagCount=records.reduce((n,r)=>n+(r.samples||[]).length,0),warnings=records.reduce((n,r)=>n+qualityIssues(r,context).length,0),esc=htmlEscape;
 const photosHTML=async(items,label)=>{const figs=[];for(let i=0;i<items.length;i++)figs.push('<figure><img alt="'+esc(label+' · Foto '+(i+1))+'" src="'+await toDataURL(items[i].blob)+'"><figcaption>'+esc(label+' · Foto '+(i+1))+'</figcaption></figure>');return figs.join('');};let details='';for(const r of records){const issues=qualityIssues(r,context),samples=[];for(const s of r.samples||[])samples.push('<section class="sample"><h3>'+esc(s.code)+' · '+esc(s.state)+'</h3><p class="notes">'+esc(s.description)+'</p><div class="photos">'+await photosHTML(s.photos,s.code)+'</div></section>');details+='<article class="station"><p class="eyebrow">'+esc(campaignName(r.campaignUid,snap.campaigns))+'</p><h2>'+esc(r.id)+' / '+esc(r.litologia)+'</h2><dl>'+[['Fecha',new Date(r.fecha).toLocaleString('es')],['Coordenadas WGS84',r.lat.toFixed(6)+', '+r.lon.toFixed(6)],['Altitud',r.alt==null?'Sin dato':r.alt+' m'],['Precisión GPS',r.precision_m==null?'Sin lectura GPS':'±'+r.precision_m+' m'],['Medida',r.tipo],['Rumbo / buzamiento',(r.rumbo??'—')+'° / '+(r.buzamiento??'—')+'°'],['Dirección de buzamiento',r.dir_buzamiento==null?'Sin dato':r.dir_buzamiento+'°']].map(([k,v])=>'<div><dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd></div>').join('')+'</dl><h3>Observaciones</h3><p class="notes">'+esc(r.observaciones||'Sin observaciones')+'</p>'+fieldReport(r.field)+(issues.length?'<aside><b>Pendiente de revisar</b><ul>'+issues.map(i=>'<li>'+esc(i.text)+'</li>').join('')+'</ul></aside>':'')+'<div class="photos">'+await photosHTML(r.photos,r.id)+'</div>'+samples.join('')+'</article>';}
 return '<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+' · Estrato Geología</title><style>'+REPORT_CSS+'</style><body><div class="print-bar"><button onclick="window.print()">Imprimir / Guardar PDF</button><span>Informe autónomo · funciona sin conexión</span></div><main><header><p class="eyebrow">ESTRATO GEOLOGÍA / CUADERNO DE CAMPO</p><h1>'+esc(title)+'</h1><p>Generado: '+esc(new Date().toLocaleString('es'))+'</p>'+((demo)?'<aside><b>DEMOSTRACIÓN</b> · Incluye datos, fotografías y mapa ficticios de entrenamiento. No usar los registros DEMO para navegación ni interpretación geológica.</aside>':'')+'<p>'+esc(selectedCampaign?.area||'Estaciones seleccionadas')+'</p><p class="notes">'+esc((selectedCampaign?.description||'').replace('[ESTRATO-DEMO]',''))+'</p></header><section class="overview"><p class="stats">'+records.length+' estaciones / '+bagCount+' muestras / '+warnings+' avisos</p><h2>Ubicación de estaciones</h2><img class="map" src="'+map+'" alt="Mapa de las estaciones del informe"><p class="small">WGS84 · Norte arriba · Escala aproximada · '+(chosen?'Fondo: '+esc(chosen.name)+' · Fuente: '+esc(chosen.source)+'<br>Bordes O/E/S/N: '+esc([chosen.bounds.west,chosen.bounds.east,chosen.bounds.south,chosen.bounds.north].join(' / ')):'Sin mapa base; distribución de puntos sobre cuadrícula.')+' · Las capas GeoJSON de referencia no se incluyen.</p><h2>Índice de estaciones</h2><table><thead><tr><th>ID</th><th>Litología</th><th>Mediciones</th><th>Muestras</th></tr></thead><tbody>'+records.map(r=>'<tr><td>'+esc(r.id)+'</td><td>'+esc(r.litologia)+'</td><td>'+measurementsForRecord(r).length+'<br>'+esc(r.tipo)+' · '+esc(r.rumbo??'—')+' / '+esc(r.buzamiento??'—')+'°</td><td>'+esc((r.samples||[]).map(s=>s.code).join(', ')||'—')+'</td></tr>').join('')+'</tbody></table><p class="small">Solo incluye estaciones guardadas de la selección. Borradores, papelera y versiones anteriores quedan en el respaldo JSON. Los avisos orientan la revisión y no certifican exactitud. Se incluyen todas las fotografías de estaciones y muestras.</p></section>'+reportRoses(records)+reportStereonet(records)+details+'<footer>Estrato Geología v'+APP_VERSION+' · Creado por Henry Conteron · Informe local · Sin servicios externos</footer></main></body></html>';
 }
@@ -1290,10 +1358,20 @@ function drawRose(canvas,data,caption='',palette=null){
 }
 function roseConclusion(data){if(!data.n)return 'Registra un rumbo válido para empezar. Los campos vacíos no se cuentan como 0°.';const winners=data.bins.filter(b=>b.count===data.max),names=winners.slice(0,3).map(roseInterval);return (winners.length===1?'Intervalo con más medidas: ':'Intervalos empatados: ')+names.join('; ')+(winners.length>3?' y '+(winners.length-3)+' más':'')+' · '+data.max+' de '+data.n+' medidas por intervalo.'+(data.n<5?' Pocas medidas: úsalo como descripción del registro, sin inferir una tendencia regional.':' Cambiar el ancho de los intervalos puede cambiar el pico.');}
 function roseCaption(){const value=$('map-campaign').value;return (value?campaignName(value==='none'?null:value):'Todas las campañas')+' / '+($('map-filter').value||'Todas las litologías');}
-function currentRose(){return roseData(mapPoints(),Number($('rose-bin').value),$('rose-type').value);}
-function renderRose(){const data=currentRose(),canvas=$('rose-canvas');canvas.width=600;canvas.height=620;drawRose(canvas,data);canvas.setAttribute('aria-label','Rosa de rumbos axial. '+roseTypeLabel(data.type)+'. '+data.n+' lecturas; '+data.missing+' sin rumbo válido. '+roseConclusion(data));$('rose-summary').textContent=data.n+' rumbos válidos · '+data.missing+' sin rumbo válido · '+data.excludedType+' estaciones sin lecturas del tipo';$('rose-result').textContent=[roseConclusion(data),roseStatisticsText(roseStatistics(mapPoints(),data.type))].filter(Boolean).join(' ');const rows=data.bins.map(b=>{const tr=element('tr');for(const v of [roseInterval(b),b.count,data.n?(100*b.count/data.n).toLocaleString('es',{maximumFractionDigits:1})+' %':'—',b.ids.join(', ')||'—'])tr.append(element('td',String(v)));return tr;});$('rose-table').replaceChildren(...rows);$('export-rose').disabled=!data.n||busy;$('export-rose-csv').disabled=!data.n||busy;}
+function exportableStation(record){return !record.field?.reserved||$('include-private').checked;}
+function exportMapPoints(){return mapPoints().filter(exportableStation);}
+function currentRose(records=mapPoints()){return roseData(records,Number($('rose-bin').value),$('rose-type').value);}
+function showAnalysisPrivacy(id){
+  const hint=$(id);
+  hint.hidden=!mapPoints().some(record=>record.field?.reserved);
+  if(!hint.hidden)hint.textContent=$('include-private').checked
+    ?'Las descargas incluirán las estaciones reservadas. Puedes excluirlas en Exportar.'
+    :'La vista incluye estaciones reservadas. El PNG y el CSV se calculan sin ellas. Puedes incluirlas en Exportar.';
+}
+$('include-private').addEventListener('change',()=>{renderRose();renderStereonet();});
+function renderRose(){showAnalysisPrivacy('rose-privacy');const data=currentRose(),canvas=$('rose-canvas');canvas.width=600;canvas.height=620;drawRose(canvas,data);canvas.setAttribute('aria-label','Rosa de rumbos axial. '+roseTypeLabel(data.type)+'. '+data.n+' lecturas; '+data.missing+' sin rumbo válido. '+roseConclusion(data));$('rose-summary').textContent=data.n+' rumbos válidos · '+data.missing+' sin rumbo válido · '+data.excludedType+' estaciones sin lecturas del tipo';$('rose-result').textContent=[roseConclusion(data),roseStatisticsText(roseStatistics(mapPoints(),data.type))].filter(Boolean).join(' ');const rows=data.bins.map(b=>{const tr=element('tr');for(const v of [roseInterval(b),b.count,data.n?(100*b.count/data.n).toLocaleString('es',{maximumFractionDigits:1})+' %':'—',b.ids.join(', ')||'—'])tr.append(element('td',String(v)));return tr;});$('rose-table').replaceChildren(...rows);$('export-rose').disabled=!data.n||busy;$('export-rose-csv').disabled=!data.n||busy;}
 function roseCSV(data,caption){return '\uFEFF'+[['seleccion','tipo','intervalo_grados','desde_grados','hasta_grados_excluido','opuesto_desde','opuesto_hasta_excluido','recuento','porcentaje','lecturas'],...data.bins.map(b=>[caption,roseTypeLabel(data.type),data.binSize,b.start,b.end,b.start+180,b.end+180,b.count,data.n?(100*b.count/data.n).toFixed(6):0,b.ids.join(';')])].map(row=>row.map(v=>csvCell(v,true)).join(',')).join('\r\n');}
-async function exportRose(kind){if(busy||photoBusy||!db)return;setBusy(true);try{const data=currentRose(),caption=roseCaption();if(!data.n)throw new Error('No hay rumbos para exportar.');if(kind==='csv')download(new Blob([roseCSV(data,caption)],{type:'text/csv;charset=utf-8'}),'rumbos-'+fileStamp()+'.csv');else{const c=document.createElement('canvas');c.width=1200;c.height=1240;drawRose(c,data,caption,{paper:'#fbf7ec',ink:'#222b2c',line:'#9b9d8f',accent:'#9f3d25',muted:'#58605a'});download(await rasterBlob(c),'rosa-rumbos-'+fileStamp()+'.png');}notify('Rosa exportada con '+data.n+' medidas de la selección actual.');}catch(e){notify(friendlyError(e),true);}finally{setBusy(false);renderRose();}}
+async function exportRose(kind){if(busy||photoBusy||!db)return;setBusy(true);try{const data=currentRose(exportMapPoints()),caption=roseCaption();if(!data.n)throw new Error('No hay rumbos para exportar con la selección y privacidad actuales.');if(kind==='csv')download(new Blob([roseCSV(data,caption)],{type:'text/csv;charset=utf-8'}),'rumbos-'+fileStamp()+'.csv');else{const c=document.createElement('canvas');c.width=1200;c.height=1240;drawRose(c,data,caption,{paper:'#fbf7ec',ink:'#222b2c',line:'#9b9d8f',accent:'#9f3d25',muted:'#58605a'});download(await rasterBlob(c),'rosa-rumbos-'+fileStamp()+'.png');}notify('Rosa exportada con '+data.n+' medidas de la selección actual.');}catch(e){notify(friendlyError(e),true);}finally{setBusy(false);renderRose();}}
 function reportRoses(records){let content='';for(const type of PLANAR_TYPES){const data=roseData(records,10,type);if(!data.considered)continue;const c=document.createElement('canvas');c.width=900;c.height=930;drawRose(c,data,'',{paper:'#ffffff',ink:'#222b2c',line:'#9b9d8f',accent:'#9f3d25',muted:'#58605a'});content+='<section class="report-rose"><h3>'+htmlEscape(roseTypeLabel(type))+'</h3><img class="rose-img" src="'+c.toDataURL('image/png')+'" alt="'+htmlEscape('Rosa axial de '+type+', '+data.n+' rumbos válidos')+'"><p class="small">'+data.n+' rumbos válidos / '+data.missing+' sin rumbo válido. '+htmlEscape([roseConclusion(data),roseStatisticsText(roseStatistics(records,type))].filter(Boolean).join(' '))+'</p></section>';}
   let measurementContent='';for(const record of records){const readings=measurementsForRecord(record);if(!readings.length)continue;measurementContent+='<article class="sample"><h3>'+htmlEscape(record.id)+' · '+htmlEscape(record.litologia)+'</h3>';for(const [index,m] of readings.entries()){const kind=m.kind==='planar'?'Plano':'Lineación',angles=m.kind==='planar'?'Rumbo '+(m.strike??'—')+'° · Buzamiento '+(m.dip??'—')+'° · Dirección '+(m.dipDirection??'—')+'°':'Tendencia '+(m.trend??'—')+'° · Inmersión '+(m.plunge??'—')+'°',methods={compass:'Brújula / clinómetro',phone:'Sensor del teléfono',map:'Mapa o imagen',other:'Otro método','not-recorded':'No registrado'},qualities={unassessed:'Sin evaluar',good:'Buena exposición / lectura',fair:'Aceptable con limitaciones',poor:'Baja confianza'},evidence=(m.photoIds||[]).map(id=>record.photos.findIndex(p=>p.id===id)+1).filter(n=>n>0).map(n=>'Foto '+String(n).padStart(2,'0')).join(', ');measurementContent+='<div class="sample"><b>M'+String(index+1).padStart(2,'0')+' · '+htmlEscape(kind+' · '+m.feature)+'</b><p>'+htmlEscape(angles)+'</p><p class="small">'+htmlEscape((methods[m.method]||m.method)+' · '+(qualities[m.quality]||m.quality)+(evidence?' · Evidencia: '+evidence:''))+'</p>'+(m.notes?'<p class="notes">'+htmlEscape(m.notes)+'</p>':'')+'</div>'; }measurementContent+='</article>';}
   const roses=content?'<section class="analysis"><h2>Distribución de rumbos</h2><p class="small">Rosas axiales por tipo de plano; intervalos de 10°. Cada lectura planar cuenta una vez; una estación puede aportar varias. Sectores opuestos reflejados: 0° y 180° equivalen. Área proporcional al recuento. Sin datos inventados ni interpretación de esfuerzos; Otra no se incluye.</p>'+content+'</section>':'';
@@ -1310,7 +1388,17 @@ $('reuse-last').onclick=()=>{const source=previousFieldStation();if(source)reuse
 $('station-form').addEventListener('input',event=>{syncMeasurementInput(event,'input');markDirty();});
 $('station-form').addEventListener('change',event=>{syncMeasurementInput(event,'change');markDirty();});
 $('add-measurement').onclick=addMeasurement;
-['lat','lon'].forEach(id=>$(id).addEventListener('input',()=>{$('precision_m').value='';$('gps-status').textContent='Coordenadas manuales · Precisión GPS no aplicable.';}));
+$('alt').addEventListener('input',()=>{
+  manualAltitude=$('alt').value!=='';
+  if(pendingGPS.has('gps')){cancelGPS('gps');$('gps-status').textContent='Lectura GPS cancelada al editar la altitud.';}
+});
+['lat','lon'].forEach(id=>$(id).addEventListener('input',()=>{
+  cancelGPS('gps');
+  if(!manualAltitude&&$('precision_m').value!=='')$('alt').value='';
+  $('precision_m').value='';
+  $('utm-entry-status').textContent='';
+  $('gps-status').textContent='Coordenadas manuales · Precisión GPS no aplicable.';
+}));
 $('station-form').addEventListener('submit',e=>{e.preventDefault();submitStation();});
 $('save-as-new').onclick=()=>submitStation(true);
 $('confirm-import').onclick=()=>$('import-dialog').close('confirm');$('cancel-import').onclick=()=>$('import-dialog').close('cancel');
@@ -1322,13 +1410,16 @@ $('close-detail').onclick=()=>$('detail-dialog').close();$('detail-dialog').addE
 ['csv','zip','json','geojson','samples','measurements'].forEach(kind=>$('export-'+kind).onclick=()=>exportData(kind));$('import-json').onclick=()=>{$('backup-input').value='';$('backup-input').click();};$('backup-input').onchange=()=>importBackup($('backup-input').files[0]);$('persist').onclick=askPersistence;
 window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;$('install').textContent='Instalar Estrato';});window.addEventListener('appinstalled',()=>{installPrompt=null;$('install').textContent='App instalada';});
 $('install').onclick=async()=>{if(installPrompt){await installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('install').textContent='Cómo instalar la app';}else notify('Android/Chrome: menú → Instalar app. iPhone/Safari: Compartir → Añadir a pantalla de inicio. Primero espera «Lista para usar offline».');};
-$('update').onclick=async()=>{if(!registration){notify('El modo offline aún no está preparado.',true);return;}try{$('update').disabled=true;await registration.update();waitingUpdate();if(!registration.waiting)$('update-status').textContent=registration.installing?'Descargando una nueva versión…':'Búsqueda completada. Si aparece una versión nueva, se mostrará el botón para aplicarla.';}catch{$('update-status').textContent='No se pudo comprobar. Conéctate a internet e inténtalo de nuevo.';}finally{$('update').disabled=false;}};
-let applyingUpdate=false;$('apply-update').onclick=()=>{if(busy||photoBusy)return;if(dirty){notify('Guarda o descarta los cambios del formulario antes de actualizar.',true);return;}if(registration?.waiting){applyingUpdate=true;registration.waiting.postMessage({type:'SKIP_WAITING'});}};navigator.serviceWorker?.addEventListener('controllerchange',()=>{if(applyingUpdate)location.reload();});
+$('update').onclick=async()=>{if(!registration){notify('El modo offline aún no está preparado.',true);return;}try{$('update').disabled=true;await registration.update();waitingUpdate();checkOffline();if(!registration.waiting)$('update-status').textContent=registration.installing?'Descargando una nueva versión…':'Búsqueda completada. Si aparece una versión nueva, se mostrará el botón para aplicarla.';}catch{$('update-status').textContent='No se pudo comprobar. Conéctate a internet e inténtalo de nuevo.';}finally{$('update').disabled=false;}};
+let applyingUpdate=false;$('apply-update').onclick=()=>{if(busy||photoBusy)return;if(dirty){notify('Guarda o descarta los cambios del formulario antes de actualizar.',true);return;}if(registration?.waiting){applyingUpdate=true;registration.waiting.postMessage({type:'SKIP_WAITING'});}};navigator.serviceWorker?.addEventListener('controllerchange',()=>{if(applyingUpdate)location.reload();else checkOffline();});
+window.addEventListener('online',checkOffline);
+window.addEventListener('pageshow',e=>{if(e.persisted)checkOffline();});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkOffline();});
 window.addEventListener('online',updateNetwork);window.addEventListener('offline',updateNetwork);window.addEventListener('beforeunload',event=>{if(dirty||busy||photoBusy){event.preventDefault();event.returnValue='';}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){persistDraft().catch(()=>{});closeCamera();stopCompass();}else if(db&&!busy){refresh().catch(e=>notify(friendlyError(e),true));}});
 // ---------- 1.13: ayudas de orientación, UTM y red de Schmidt ----------
 const GEO=window.EstratoEstructural;
-const APP_VERSION='1.13.0';
+const APP_VERSION='1.13.1';
 function fieldNumber(id){const input=$(id);if(!input||input.value===''||input.validity.badInput)return null;const value=Number(input.value);return Number.isFinite(value)?value:null;}
 const degreeText=value=>GEO.round(value,1).toLocaleString('es',{maximumFractionDigits:1})+'°';
 function planeAdvice(strike,dip,dipDirection){
@@ -1368,7 +1459,7 @@ function convertUTMEntry(){
   if(busy)return;
   if([$('utm-zone'),$('utm-easting'),$('utm-northing')].some(input=>input.value===''||input.validity.badInput)){status.textContent='Completa zona, este y norte.';status.dataset.tone='error';return;}
   const result=GEO.fromUTM(zone,hemisphere,easting,northing);
-  if(!result){status.textContent='Coordenadas UTM fuera de rango. Zona 1–60, este 100 000–900 000 m y norte 0–10 000 000 m.';status.dataset.tone='error';return;}
+  if(!result){status.textContent='Coordenadas UTM fuera de rango. Revisa zona (1–60), hemisferio, este y norte. La latitud debe estar entre 80° S y 84° N.';status.dataset.tone='error';return;}
   $('lat').value=result.lat.toFixed(7);$('lon').value=result.lon.toFixed(7);
   for(const id of ['lat','lon'])$(id).dispatchEvent(new Event('input',{bubbles:true}));
   status.textContent='Convertido a '+result.lat.toFixed(7)+', '+result.lon.toFixed(7)+' (WGS84). Revisa que la zona y el hemisferio sean los de tu GPS o mapa.';status.dataset.tone='ok';markDirty();updateUTMDisplay();
@@ -1387,7 +1478,7 @@ function stereonetItems(records,planeType='planar',lineType='linear'){
     if(measurement.kind==='linear'&&lineType!=='none'&&(lineType==='linear'||measurement.feature===lineType))items.push({record,measurement,index,label});
   });return items;
 }
-function currentStereonet(){return GEO.stereonetData(stereonetItems(mapPoints(),$('stereo-planes').value,$('stereo-lines').value));}
+function currentStereonet(records=mapPoints()){return GEO.stereonetData(stereonetItems(records,$('stereo-planes').value,$('stereo-lines').value));}
 function coneLines(mean,alpha,steps=72){
   const m=GEO.lineToVector(mean.trend,mean.plunge),helper=Math.abs(m[2])<.9?[0,0,1]:[1,0,0];
   const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],unit=v=>{const l=Math.hypot(...v);return v.map(x=>x/l);};
@@ -1409,7 +1500,7 @@ function drawStereonet(canvas,data,options={},palette=null){
   ctx.beginPath();ctx.moveTo(cx-r,cy);ctx.lineTo(cx+r,cy);ctx.moveTo(cx,cy-r);ctx.lineTo(cx,cy+r);ctx.stroke();ctx.globalAlpha=1;
   if(show.circles){ctx.strokeStyle=colors.accent;ctx.lineWidth=Math.max(1,1.4*unit);ctx.globalAlpha=data.planes.length>60?.45:.8;for(const plane of data.planes){ctx.beginPath();GEO.greatCircle(plane.dipDirection,plane.dip,90).forEach((p,i)=>{const [x,y]=xy(p);i?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.stroke();}ctx.globalAlpha=1;}
   const statsOn=show.stats;
-  if(statsOn&&data.poles.piAxis&&data.poles.woodcockK<1){const girdle=GEO.planeFromPole(data.poles.piAxis.trend,data.poles.piAxis.plunge);ctx.setLineDash([8*unit,6*unit]);ctx.strokeStyle=colors.ink;ctx.lineWidth=Math.max(1,1.6*unit);ctx.beginPath();GEO.greatCircle(girdle.dipDirection,girdle.dip,90).forEach((p,i)=>{const [x,y]=xy(p);i?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.stroke();ctx.setLineDash([]);}
+  if(statsOn&&data.poles.piAxis&&data.poles.woodcockK!=null&&data.poles.woodcockK<1){const girdle=GEO.planeFromPole(data.poles.piAxis.trend,data.poles.piAxis.plunge);ctx.setLineDash([8*unit,6*unit]);ctx.strokeStyle=colors.ink;ctx.lineWidth=Math.max(1,1.6*unit);ctx.beginPath();GEO.greatCircle(girdle.dipDirection,girdle.dip,90).forEach((p,i)=>{const [x,y]=xy(p);i?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.stroke();ctx.setLineDash([]);}
   const drawCone=(stats,color)=>{if(!statsOn||!stats.mean||!Number.isFinite(stats.alpha95)||stats.alpha95>=90)return;ctx.strokeStyle=color;ctx.lineWidth=Math.max(1,1.6*unit);ctx.beginPath();let last=null;for(const v of coneLines(stats.mean,stats.alpha95)){const line=GEO.vectorToLine(v),[x,y]=xy(GEO.schmidtProject(line.trend,line.plunge));if(last&&Math.hypot(x-last[0],y-last[1])>r*.5)ctx.moveTo(x,y);else if(last)ctx.lineTo(x,y);else ctx.moveTo(x,y);last=[x,y];}ctx.stroke();};
   if(show.poles){for(const plane of data.planes){const [x,y]=xy(GEO.schmidtProject(plane.pole.trend,plane.pole.plunge));ctx.beginPath();ctx.arc(x,y,4.2*unit,0,Math.PI*2);ctx.fillStyle=plane.check.status==='inconsistent'?colors.paper:colors.accent;ctx.fill();ctx.strokeStyle=colors.ink;ctx.lineWidth=Math.max(1,unit);ctx.stroke();}}
   for(const line of data.lines){const [x,y]=xy(GEO.schmidtProject(line.trend,line.plunge)),s=5.5*unit;ctx.beginPath();ctx.moveTo(x,y-s);ctx.lineTo(x+s*.9,y+s*.6);ctx.lineTo(x-s*.9,y+s*.6);ctx.closePath();ctx.fillStyle=lineColor;ctx.fill();ctx.strokeStyle=colors.paper;ctx.lineWidth=Math.max(1,unit*.8);ctx.stroke();}
@@ -1417,14 +1508,15 @@ function drawStereonet(canvas,data,options={},palette=null){
   const marker=(line,label,color)=>{if(!line)return;const [x,y]=xy(GEO.schmidtProject(line.trend,line.plunge)),s=8*unit;ctx.strokeStyle=color;ctx.lineWidth=Math.max(1.5,2.2*unit);ctx.beginPath();ctx.moveTo(x-s,y);ctx.lineTo(x+s,y);ctx.moveTo(x,y-s);ctx.lineTo(x,y+s);ctx.stroke();ctx.font='bold '+Math.round(13*unit)+'px system-ui';ctx.lineWidth=4*unit;ctx.strokeStyle=colors.paper;ctx.strokeText(label,x+s+12*unit,y-s);ctx.fillStyle=color;ctx.fillText(label,x+s+12*unit,y-s);};
   if(statsOn&&data.poles.n>=2)marker(data.poles.mean,'Polo medio',colors.ink);
   if(statsOn&&data.lines.length>=2)marker(data.lineations.mean,'L media',lineColor);
-  if(statsOn&&data.poles.piAxis&&data.poles.woodcockK<1)marker(data.poles.piAxis,'π',colors.ink);
+  if(statsOn&&data.poles.piAxis&&data.poles.woodcockK!=null&&data.poles.woodcockK<1)marker(data.poles.piAxis,'π',colors.ink);
   ctx.restore();
   ctx.strokeStyle=colors.ink;ctx.lineWidth=Math.max(1.5,2*unit);ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.stroke();
   ctx.lineWidth=Math.max(1,unit);for(let a=0;a<360;a+=10){const t=a*Math.PI/180,inner=a%90===0?r-14*unit:r-7*unit;ctx.beginPath();ctx.moveTo(cx+inner*Math.sin(t),cy-inner*Math.cos(t));ctx.lineTo(cx+r*Math.sin(t),cy-r*Math.cos(t));ctx.stroke();}
   ctx.fillStyle=colors.ink;ctx.font='bold '+Math.round(16*unit)+'px monospace';for(const [a,label] of [[0,'N'],[90,'E'],[180,'S'],[270,'O']]){const t=a*Math.PI/180;ctx.fillText(label,cx+(r+20*unit)*Math.sin(t),cy-(r+20*unit)*Math.cos(t));}
   if(!data.planes.length&&!data.lines.length){ctx.fillStyle=colors.paper;ctx.fillRect(cx-r*.8,cy-22*unit,r*1.6,44*unit);ctx.fillStyle=colors.ink;ctx.font=Math.round(16*unit)+'px system-ui';ctx.fillText('Sin orientaciones completas',cx,cy);}
   ctx.font=Math.round(12.5*unit)+'px system-ui';ctx.fillStyle=colors.muted;
-  const legend=['● Polo de plano'+(data.inconsistent?' · ○ rumbo y dirección no concuerdan':''),'▲ Lineación'+(statsOn?' · + media · círculo: cono α95'+(data.poles.woodcockK<1?' · línea discontinua: guirnalda y eje π':''):'')];
+  const hasMean=statsOn&&((data.poles.n>=2&&data.poles.mean)||(data.lineations.n>=2&&data.lineations.mean));
+  const legend=['● Polo de plano'+(data.inconsistent?' · ○ rumbo y dirección no concuerdan':''),'▲ Lineación'+(hasMean?' · + media · círculo: cono α95'+(data.poles.woodcockK!=null&&data.poles.woodcockK<1?' · línea discontinua: guirnalda y eje π':''):'')];
   legend.forEach((text,i)=>ctx.fillText(text,cx,h*(.915+i*.032)));
   if(options.caption){ctx.font=Math.round(12*unit)+'px system-ui';let text=options.caption;while(ctx.measureText(text).width>w*.92&&text.length>1)text=text.slice(0,-1);ctx.fillText(text+(text!==options.caption?'…':''),cx,h*.982);}
 }
@@ -1435,23 +1527,29 @@ function stereonetSummary(data){
   const rows=[],p=data.poles,l=data.lineations;
   if(p.n){rows.push(['Planos con orientación completa',String(p.n)+(data.assumedRHR?' · '+data.assumedRHR+' sin dirección medida (se usó la regla de la mano derecha)':'')]);
     if(data.inconsistent)rows.push(['Rumbo y dirección no concuerdan',data.inconsistent+' lecturas. Revisa esas estaciones antes de interpretar.']);
-    if(p.n>=2){rows.push(['Polo medio (tendencia / inmersión)',axisText(p.mean)],['Plano medio (dir. buzamiento / buzamiento)',planeText(p.meanPlane)],['R̄ · k de Fisher',fixed(p.meanResultant,3)+' · '+fixed(p.kappa,1)]);}
-    if(p.n>=3){rows.push(['Cono de confianza α95',fixed(p.alpha95,1)+'°'],['Autovalores S1 / S2 / S3',p.eigen.map(e=>fixed(e.value,3)).join(' / ')],['K de Woodcock · C',fixed(p.woodcockK,2)+' · '+fixed(p.woodcockC,2)+(Number.isFinite(p.woodcockK)||p.woodcockK===Infinity?(p.woodcockK>1?' · tendencia a agrupamiento':' · tendencia a guirnalda'):'')]);
+    if(p.isotropic){
+      rows.push(['Polos','Sin orientación preferente definida'],['Autovalores S1 / S2 / S3',p.eigen.map(e=>fixed(e.value,3)).join(' / ')],['K de Woodcock · C','Indefinido · '+fixed(p.woodcockC,2)]);
+    }
+    if(p.n>=2&&!p.isotropic){rows.push(['Polo medio (tendencia / inmersión)',axisText(p.mean)],['Plano medio (dir. buzamiento / buzamiento)',planeText(p.meanPlane)],['R̄ · k de Fisher',fixed(p.meanResultant,3)+' · '+fixed(p.kappa,1)]);}
+    if(p.n>=3&&!p.isotropic){rows.push(['Cono de confianza α95',fixed(p.alpha95,1)+'°'],['Autovalores S1 / S2 / S3',p.eigen.map(e=>fixed(e.value,3)).join(' / ')],['K de Woodcock · C',fixed(p.woodcockK,2)+' · '+fixed(p.woodcockC,2)+(Number.isFinite(p.woodcockK)||p.woodcockK===Infinity?(p.woodcockK>1?' · tendencia a agrupamiento':p.woodcockK<1?' · tendencia a guirnalda':''):'')]);
       if(p.woodcockK<1)rows.push(['Eje π (normal a la guirnalda de polos)',axisText(p.piAxis)]);}
   }
-  if(l.n){rows.push(['Lineaciones con tendencia e inmersión',String(l.n)]);if(l.n>=2)rows.push(['Lineación media · k de Fisher',axisText(l.mean)+' · '+fixed(l.kappa,1)]);if(l.n>=3)rows.push(['α95 de lineaciones',fixed(l.alpha95,1)+'°']);}
+  if(l.n){rows.push(['Lineaciones con tendencia e inmersión',String(l.n)]);if(l.isotropic)rows.push(['Lineaciones','Sin orientación preferente definida']);else if(l.n>=2)rows.push(['Lineación media · k de Fisher',axisText(l.mean)+' · '+fixed(l.kappa,1)]);if(l.n>=3&&!l.isotropic)rows.push(['α95 de lineaciones',fixed(l.alpha95,1)+'°']);}
   if(data.skipped.length)rows.push(['Lecturas incompletas sin representar',String(data.skipped.length)]);
   return rows;
 }
 function stereonetConclusion(data){
   const n=data.planes.length+data.lines.length;if(!n)return 'Registra buzamiento y dirección de buzamiento (o rumbo con la regla de la mano derecha) para ver planos y polos. Las lineaciones necesitan tendencia e inmersión.';
-  const notes=[];if(data.poles.n&&data.poles.n<10)notes.push('Con menos de 10 planos, usa la media y el cono α95 como descripción, no como tendencia regional.');
-  if(data.poles.n>=3&&data.poles.woodcockK<1)notes.push('Los polos se distribuyen en guirnalda: la media de Fisher no representa bien el conjunto; el eje π puede aproximar un eje de pliegue cilíndrico si los planos pertenecen a un mismo pliegue.');
+  const notes=[];
+  if(data.poles.isotropic||data.lineations.isotropic)notes.push('Los tres autovalores coinciden en '+(data.poles.isotropic&&data.lineations.isotropic?'ambos conjuntos':data.poles.isotropic?'los polos':'las lineaciones')+'. El tensor no permite definir una orientación preferente para esos datos.');
+  if(!data.poles.isotropic&&data.poles.n&&data.poles.n<10)notes.push('Con menos de 10 planos, usa la media y el cono α95 como descripción, no como tendencia regional.');
+  if(data.poles.n>=3&&data.poles.woodcockK!=null&&data.poles.woodcockK<1)notes.push('Los polos se distribuyen en guirnalda: la media de Fisher no representa bien el conjunto; el eje π puede aproximar un eje de pliegue cilíndrico si los planos pertenecen a un mismo pliegue.');
   if(data.planes.some(p=>p.measurement.feature!==data.planes[0].measurement.feature))notes.push('La selección mezcla tipos de estructura; filtra por tipo para una estadística con sentido geológico.');
   return notes.join(' ')||'Estadística descriptiva de Fisher (distribución unimodal). Revisa los datos atípicos antes de interpretar.';
 }
 function renderStereonet(){
   const canvas=$('stereo-canvas');if(!canvas||!$('stereonet-tools').open)return;
+  showAnalysisPrivacy('stereo-privacy');
   const data=currentStereonet();canvas.width=600;canvas.height=640;drawStereonet(canvas,data,{circles:$('stereo-circles').checked,poles:$('stereo-poles').checked,stats:$('stereo-stats').checked});
   canvas.setAttribute('aria-label','Red de Schmidt con '+data.planes.length+' planos y '+data.lines.length+' lineaciones. Valores en la tabla inferior.');
   const dl=element('dl','', 'stereo-stats');for(const [term,value] of stereonetSummary(data))dl.append(element('dt',term),element('dd',value));$('stereo-summary').replaceChildren(dl);$('stereo-result').textContent=stereonetConclusion(data);
@@ -1465,7 +1563,7 @@ function stereonetCSV(data,caption){
   const stats=stereonetSummary(data).map(([k,v])=>['# '+k,v]);
   return '﻿'+[...rows,...stats].map(row=>row.map(value=>csvCell(value,typeof value==='string')).join(',')).join('\r\n')+'\r\n';
 }
-async function exportStereonet(kind){if(busy||photoBusy||!db)return;setBusy(true);try{const data=currentStereonet(),caption=roseCaption();if(!data.planes.length&&!data.lines.length)throw new Error('No hay orientaciones completas para exportar.');if(kind==='csv')download(new Blob([stereonetCSV(data,caption)],{type:'text/csv;charset=utf-8'}),'red-schmidt-'+fileStamp()+'.csv');else{const c=document.createElement('canvas');c.width=1200;c.height=1280;drawStereonet(c,data,{circles:$('stereo-circles').checked,poles:$('stereo-poles').checked,stats:$('stereo-stats').checked,caption},{paper:'#ffffff',ink:'#222b2c',line:'#9b9d8f',accent:'#9f3d25',muted:'#58605a'});const blob=await new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(new Error('No se pudo crear la imagen.')),'image/png'));download(blob,'red-schmidt-'+fileStamp()+'.png');}notify('Red de Schmidt descargada.');}catch(e){notify(friendlyError(e),true);}finally{setBusy(false);}}
+async function exportStereonet(kind){if(busy||photoBusy||!db)return;setBusy(true);try{const data=currentStereonet(exportMapPoints()),caption=roseCaption();if(!data.planes.length&&!data.lines.length)throw new Error('No hay orientaciones completas para exportar con la selección y privacidad actuales.');if(kind==='csv')download(new Blob([stereonetCSV(data,caption)],{type:'text/csv;charset=utf-8'}),'red-schmidt-'+fileStamp()+'.csv');else{const c=document.createElement('canvas');c.width=1200;c.height=1280;drawStereonet(c,data,{circles:$('stereo-circles').checked,poles:$('stereo-poles').checked,stats:$('stereo-stats').checked,caption},{paper:'#ffffff',ink:'#222b2c',line:'#9b9d8f',accent:'#9f3d25',muted:'#58605a'});const blob=await new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(new Error('No se pudo crear la imagen.')),'image/png'));download(blob,'red-schmidt-'+fileStamp()+'.png');}notify('Red de Schmidt descargada.');}catch(e){notify(friendlyError(e),true);}finally{setBusy(false);}}
 function reportStereonet(records){
   const data=GEO.stereonetData(stereonetItems(records));if(!data.planes.length&&!data.lines.length)return '';
   const c=document.createElement('canvas');c.width=900;c.height=960;drawStereonet(c,data,{},{paper:'#ffffff',ink:'#222b2c',line:'#9b9d8f',accent:'#9f3d25',muted:'#58605a'});

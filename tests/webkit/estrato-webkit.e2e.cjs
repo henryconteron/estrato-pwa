@@ -8,10 +8,12 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
-const {Session} = require('./webdriver-lite.cjs');
+const engine = process.env.ESTRATO_ENGINE;
+const {Session} = engine ? require('./playwright-session.cjs') : require('./webdriver-lite.cjs');
+const platform = engine || 'WebKitGTK';
 
 const ROOT = path.resolve(__dirname, '..', '..');
-const OUT = path.join(ROOT, 'test-results', 'webkit');
+const OUT = path.join(ROOT, 'test-results', engine || 'webkitgtk');
 fs.mkdirSync(OUT, {recursive: true});
 const TYPES = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
   '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2', '.zip': 'application/zip'};
@@ -48,13 +50,13 @@ async function main() {
   const A = await serve(8767);
   const s = await Session.create();
   const version = s.capabilities.browserVersion;
-  console.log('WebKitGTK', version);
+  console.log(platform, version);
   try {
     await step('Arranque, versión y caché offline', async () => {
       await boot(s, 'http://127.0.0.1:8767/');
       await s.waitFor(() => document.getElementById('offline-ready').textContent === 'Lista para usar offline', 60000);
       const info = await s.run(() => ({footer: document.querySelector('footer').textContent, binary: useBinaryBuffers, records: stations.length, ua: navigator.userAgent}));
-      assert.match(info.footer, /v1\.13\.0 · Creado por Henry Conteron/);
+      assert.match(info.footer, /v1\.13\.1 · Creado por Henry Conteron/);
       assert.equal(info.records, 0);
       return 'Blob en IndexedDB ' + (info.binary ? 'rechazado: modo ArrayBuffer' : 'aceptado') + ' · ' + info.ua.replace(/.*(AppleWebKit\/[\d.]+).*/, '$1');
     });
@@ -115,7 +117,7 @@ async function main() {
 
     await step('Informe de campaña con red de Schmidt y versión', async () => {
       const html = await s.run(async () => buildReport(await snapshot(), ''));
-      assert.match(html, /Red de Schmidt/); assert.match(html, /v1\.13\.0/); assert.doesNotMatch(html, /campaigns-jump/);
+      assert.match(html, /Red de Schmidt/); assert.match(html, /v1\.13\.1/); assert.doesNotMatch(html, /campaigns-jump/);
       fs.writeFileSync(path.join(OUT, 'informe-demo.html'), html);
       return Math.round(html.length / 1024) + ' KiB';
     });
@@ -324,6 +326,8 @@ async function main() {
       await s.waitFor(() => document.getElementById('offline-ready').textContent === 'Lista para usar offline', 60000);
       const before = await s.run(() => stations.length);
       const controlled = await s.run(() => !!navigator.serviceWorker.controller);
+      const cached = await s.run(async () => !!await caches.match('./index.html'));
+      assert.ok(cached, 'Falta index.html aunque se anunció disponibilidad offline');
       await A.stop();
       await s.go('http://127.0.0.1:8767/?sin-red');
       await new Promise(r => setTimeout(r, 1500));
@@ -372,8 +376,8 @@ async function main() {
     await A.stop().catch(() => {});
   }
   const failed = results.filter(r => !r.ok);
-  fs.writeFileSync(path.join(OUT, 'resultados.json'), JSON.stringify({browser: 'WebKitGTK ' + version, date: new Date().toISOString(), results}, null, 2));
-  console.log(`\n${results.length - failed.length}/${results.length} pruebas WebKit superadas`);
+  fs.writeFileSync(path.join(OUT, 'resultados.json'), JSON.stringify({browser: platform + ' ' + version, date: new Date().toISOString(), results}, null, 2));
+  console.log(`\n${results.length - failed.length}/${results.length} pruebas ${platform} superadas`);
   if (failed.length) process.exitCode = 1;
 }
 main().catch(e => { console.error(e); process.exitCode = 1; });

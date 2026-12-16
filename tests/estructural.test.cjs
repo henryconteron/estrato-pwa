@@ -116,3 +116,28 @@ test('UTM WGS84 frente a PROJ 9.8.1 (pyproj)', () => {
   assert.equal(S.fromUTM(17, 'S', 50000, 9800000), null); assert.equal(S.fromUTM(61, 'S', 500000, 9800000), null);
   assert.equal(S.toUTM(-1.4, -78.5).epsg, 32717);
 });
+
+test('tensor isotrópico sin orientación preferente, invariante al orden y al redondeo', () => {
+  const group = Array.from({length:12}, (_,i) => ({measurement:{
+    kind:'planar', feature:'falla', dipDirection:[0,90,180][i%3], dip:[90,90,0][i%3]
+  }}));
+  for (const orientation of [group,group.slice().reverse(),group.map(({measurement},i)=>({
+    measurement:{...measurement,dipDirection:measurement.dipDirection + i * 1e-10}
+  }))]) {
+    const {poles} = S.stereonetData(orientation);
+    assert.equal(poles.isotropic,true);
+    assert.equal(poles.woodcockK,null);
+    assert.equal(poles.mean,null);
+    for (const key of ['kappa','alpha95','meanPlane','piAxis']) assert.equal(poles[key],undefined);
+    for (const axis of poles.eigen) close(axis.value,1/3,1e-10,'autovalor');
+  }
+});
+
+test('UTM inversa respeta los bordes y descarta posiciones polares', () => {
+  assert.equal(S.fromUTM(17,'N',500000,9900000),null);
+  assert.equal(S.fromUTM(17,'S',500000,100000),null);
+  for (const lat of [-80,0,84]) {
+    const u = S.toUTM(lat,-81);
+    close(S.fromUTM(u.zone,u.hemisphere,u.easting,u.northing).lat,lat,1e-9,'latitud');
+  }
+});

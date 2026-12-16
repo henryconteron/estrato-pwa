@@ -1,4 +1,4 @@
-# Guía para agentes de código (Codex y otros)
+# Guía para agentes de código
 
 Proyecto de Henry Conteron: **Estrato Geología**, PWA offline para levantamiento geológico de campo. Publicada en GitHub Pages desde `main` (https://henryconteron.github.io/estrato-pwa/). Sin compilación: HTML, CSS y JavaScript servidos tal cual.
 
@@ -26,12 +26,12 @@ Proyecto de Henry Conteron: **Estrato Geología**, PWA offline para levantamient
 - WebKit real (Linux): `xvfb-run -a WebKitWebDriver --port=4444 --host=127.0.0.1 &` y luego `node tests/webkit/estrato-webkit.e2e.cjs`.
 - Chromium (Playwright): `tests/*.e2e.cjs`, con servidor local en el puerto 8767 y `ESTRATO_BROWSER` apuntando a Chrome.
 
-## Nota de traspaso (13 de diciembre de 2026)
+## Nota de traspaso (15 de diciembre de 2026)
 
-La versión **1.13.0** está en la rama `desarrollo/estrato-geologia-1.13`, sin fusionar con `main`. El detalle está en `CHANGELOG.md`.
+La versión **1.13.1** está en la rama `desarrollo/estrato-geologia-1.13`, sin fusionar con `main`. El detalle está en `CHANGELOG.md`.
 
 - Hecho: red de Schmidt (PNG, CSV e informe), control de la regla de la mano derecha (avisa, no bloquea), UTM en formulario y exportaciones, símbolos de rumbo y buzamiento en el mapa, estadística de la rosa, lista paginada, caché de mapas base, registro del último respaldo, aviso de almacenamiento bajo, límite de espera de 35 s del GPS y corrección de un toque perdido en WebKit.
-- Probado: 9/9 unitarias y 15/15 en WebKitGTK 2.52.6 con datos sintéticos.
-- **Pendiente de verificar**: ejecutar las pruebas Playwright en Chrome o Chromium (no se pudieron ejecutar en el entorno anterior); probar GPS, brújula, cámara y audio en iPhone y Android reales; importar el paquete ZIP en QGIS con el complemento.
+- Se añadieron pruebas de regresión para privacidad, GPS, UTM, estadística y reparación de la caché. Ver los comandos en README.md.
+- Se comprobó la importación del ZIP en QGIS 3.44.16 y 4.4.0. Quedan por probar los sensores de teléfonos físicos y la sesión real de Drive.
 - Ideas para la próxima versión: respaldo binario v7 en ZIP leído por partes, declinación magnética offline, contornos de Kamb, columna estratigráfica y diagrama QAPF.
 - Antes de fusionar o publicar, pedir la aprobación de Henry.

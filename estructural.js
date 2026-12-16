@@ -146,13 +146,19 @@
     for (const v of vectors) { const sign = v[0] * principal[0] + v[1] * principal[1] + v[2] * principal[2] < 0 ? -1 : 1; for (let i = 0; i < 3; i++) sum[i] += sign * v[i]; }
     const R = Math.hypot(...sum), result = {n, R, meanResultant: R / n, mean: vectorToLine(sum),
       eigen: eigen.map(item => ({value: Math.max(0, item.value), line: vectorToLine(item.vector)}))};
+    const [s1, s2, s3] = result.eigen.map(item => item.value);
+    // Si el tensor es proporcional a la identidad, Jacobi elige ejes arbitrarios.
+    // El cociente K es 0/0 y la elección de signos no define una media.
+    if (n >= 3 && s1 - s3 <= 1e-10) {
+      return {n, eigen: result.eigen, isotropic: true, mean: null,
+        woodcockK: null, woodcockC: 0};
+    }
     if (n >= 2 && n - R > 1e-12) result.kappa = (n - 1) / (n - R);
     else if (n >= 2) result.kappa = Infinity;
     if (n >= 3) {
       const argument = 1 - (n - R) / R * (Math.pow(20, 1 / (n - 1)) - 1);
       result.alpha95 = argument <= -1 ? 180 : Math.acos(Math.min(1, argument)) * DEG;
     }
-    const [s1, s2, s3] = result.eigen.map(item => item.value);
     /* Límites: S3 → 0 con S2 > 0 es una guirnalda perfecta (K → 0); S2 y S3 → 0, un agrupamiento perfecto (K → ∞). */
     if (n >= 3) {
       if (s2 <= 1e-12) { result.woodcockK = Infinity; result.woodcockC = Infinity; }
@@ -173,7 +179,7 @@
     if (!n) return {n: 0};
     let c = 0, s = 0;
     for (const angle of values) { c += Math.cos(2 * angle * RAD); s += Math.sin(2 * angle * RAD); }
-    const Rn = Math.hypot(c, s), meanResultant = Rn / n;
+    const Rn = Math.hypot(c, s), meanResultant = Math.min(1, Rn / n);
     const mean = meanResultant < 1e-12 ? null : norm360(Math.atan2(s, c) * DEG / 2) % 180;
     const deviation = meanResultant > 0 ? Math.sqrt(-2 * Math.log(meanResultant)) * DEG / 2 : Infinity;
     const rayleighP = Math.min(1, Math.exp(Math.sqrt(1 + 4 * n + 4 * (n * n - Rn * Rn)) - (1 + 2 * n)));
@@ -201,7 +207,7 @@
     const poles = axialStatistics(planes.map(plane => plane.pole)), lineations = axialStatistics(lines);
     if (poles.mean) poles.meanPlane = planeFromPole(poles.mean.trend, poles.mean.plunge);
     /* Eje β/π: autovector menor de los polos; útil solo si los polos forman guirnalda. */
-    if (poles.n >= 3 && poles.eigen) poles.piAxis = poles.eigen[2].line;
+    if (poles.n >= 3 && !poles.isotropic && poles.eigen) poles.piAxis = poles.eigen[2].line;
     return {planes, lines, skipped, poles, lineations, assumedRHR: planes.filter(plane => plane.assumedRHR).length,
       inconsistent: planes.filter(plane => plane.check.status === 'inconsistent').length,
       leftHanded: planes.filter(plane => plane.check.status === 'lhr').length};
@@ -263,7 +269,10 @@
     }
     const lat = Math.atan(tau) * DEG, lon0 = (zone - 1) * 6 - 180 + 3;
     const lon = lon0 + Math.atan2(Math.sinh(etaPrime), Math.cos(xiPrime)) * DEG;
-    return {lat, lon: ((lon + 540) % 360) - 180};
+    // La caja numérica UTM también incluye puntos fuera de la cobertura.
+    // Admitir solo el redondeo de coma flotante en los dos límites.
+    if (!finite(lat) || !finite(lon) || lat < -80 - 1e-10 || lat > 84 + 1e-10) return null;
+    return {lat: Math.min(84, Math.max(-80, lat)), lon: ((lon + 540) % 360) - 180};
   }
   function formatUTM(utm) {
     if (!utm) return '';
