@@ -401,3 +401,36 @@ dd { margin: .18rem 0 0; padding-bottom: .5rem; border-bottom: 1px solid var(--r
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto !important; }
 }
+
+/* 1.13 · Ayudas de orientación, UTM y red de Schmidt */
+.plane-check { margin-top: .5rem; padding: .5rem .7rem; border-left: 3px solid var(--line); background: var(--moss); font-size: .87rem; display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .8rem; }
+.plane-check p, .plane-check span { flex: 1 1 16rem; }
+.plane-check[data-tone="ok"] { border-left-color: #3f6f52; }
+.plane-check[data-tone="info"] { border-left-color: var(--ochre); }
+.plane-check[data-tone="warn"] { border-left-color: #a56300; background: #fbefdc; }
+.plane-check[data-tone="error"] { border-left-color: var(--error); background: var(--danger-bg); color: var(--error); }
+button.compact { min-height: 40px; padding: .35rem .7rem; font-size: .9rem; }
+.utm-display { font-variant-numeric: tabular-nums; color: var(--ink); }
+.utm-entry { margin-top: .8rem; border-top: 1px solid var(--line); padding-top: .55rem; }
+.utm-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 .7rem; }
+#utm-entry-status[data-tone="error"] { color: var(--error); }
+.stereo-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 .8rem; }
+.check-row { display: flex; flex-wrap: wrap; gap: .2rem 1.2rem; margin-top: .6rem; }
+.check-row label { display: inline-flex; align-items: center; min-height: 44px; margin: 0; font-weight: 600; }
+#stereo-canvas { display: block; width: 100%; max-width: 600px; height: auto; border: 1px solid var(--line); margin-block: .75rem; }
+.stereo-stats { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: .25rem .8rem; margin: 0; font-size: .9rem; font-variant-numeric: tabular-nums; }
+.stereo-stats dt { color: var(--muted); }
+.stereo-stats dd { margin: 0; font-weight: 650; color: var(--ink); }
+.list-more { margin-top: .9rem; }
+@media (max-width: 420px) {
+  .stereo-controls, .stereo-stats { grid-template-columns: 1fr; }
+  .stereo-stats dd { margin-bottom: .35rem; }
+}
+#backup-status { margin-top: .8rem; }
+#backup-status[data-tone="warn"] { border-left-color: #a56300; background: #fbefdc; }
+#backup-status[data-tone="ok"] { border-left-color: #3f6f52; }
+#storage[data-low] { color: var(--error); font-weight: 700; }
+
+/* El estado del borrador cambia de longitud mientras se escribe: se reserva su altura
+   para que el formulario no se desplace bajo el dedo al pulsar un botón cercano. */
+@media (max-width: 640px) { #draft-status { min-height: calc(2 * 1.5em + 1.2rem); } }

@@ -16,7 +16,10 @@ Creado por **[Henry Conteron](https://github.com/henryconteron)**, geólogo y au
 - **Estructuras:** una orientación principal y mediciones adicionales planares o lineales, con método, calidad, notas y fotos vinculadas a cada lectura.
 - **Muestras y campañas:** códigos de bolsa, estados, fotografías, filtros y búsqueda.
 - **Mapa offline:** puntos guardados, capas GeoJSON y una imagen georreferenciada como fondo local. No descarga mapas remotos.
-- **Revisión:** avisos para datos que conviene comprobar y rosa de rumbos con recuento por lectura planar.
+- **Revisión:** avisos para datos que conviene comprobar, control de la regla de la mano derecha (rumbo y dirección de buzamiento) y rosa de rumbos con recuento, rumbo medio axial y prueba de Rayleigh.
+- **Red estereográfica:** red de Schmidt (igual área, hemisferio inferior) con círculos máximos, polos, lineaciones, polo medio de Fisher con cono α95, autovalores de Woodcock y eje π de pliegue cuando los polos forman una guirnalda. Se exporta en PNG y CSV y aparece en el informe.
+- **Coordenadas UTM:** conversión WGS84 ↔ UTM (zona, hemisferio, EPSG 326xx/327xx) en el formulario, en la ficha y en CSV, GeoJSON y el paquete QGIS.
+- **Mapa:** símbolos opcionales de rumbo y buzamiento orientados sobre cada estación.
 - **Salidas de trabajo:** CSV, GeoJSON, ZIP con fotografías, informe HTML imprimible y respaldo JSON completo.
 - **Uso sin conexión:** la interfaz se guarda en el dispositivo; los registros y fotografías permanecen en IndexedDB del navegador.
 
@@ -57,7 +60,7 @@ Descarga [el complemento Estrato Geología](qgis/Estrato_Geologia_QGIS.zip) e in
 
 ## Estado del proyecto
 
-**Versión 1.12.1.** La app funciona como PWA y aún está en desarrollo. Las pruebas automatizadas con datos sintéticos cubren el registro, varias mediciones, fotos vinculadas, edición, exportaciones, respaldo, restauración, uso sin conexión y ancho móvil. GPS, cámara y brújula requieren comprobación en teléfonos reales antes de una publicación en tiendas.
+**Versión 1.13.1.** La app funciona como PWA y aún está en desarrollo. Las pruebas automatizadas con datos sintéticos cubren el registro, varias mediciones, fotos vinculadas, edición, exportaciones, respaldo, restauración, uso sin conexión y ancho móvil. GPS, cámara y brújula requieren comprobación en teléfonos reales antes de una publicación en tiendas.
 
 La [investigación comparativa y ruta de producto](./INVESTIGACION_COMPETITIVA_Y_RUTA.md) recoge oportunidades para convertir Estrato en una herramienta de campo más completa.
 
@@ -73,15 +76,35 @@ Abre `http://127.0.0.1:8000/`. El modo offline y los sensores requieren HTTPS o 
 
 El recorrido automatizado está en [`tests/field-workflow.e2e.cjs`](./tests/field-workflow.e2e.cjs). [`tests/backup-size.e2e.cjs`](./tests/backup-size.e2e.cjs) restaura una campaña grande con fotos y comprueba el rechazo de una exportación por encima del límite. [`tests/campaign-recovery.e2e.cjs`](./tests/campaign-recovery.e2e.cjs) comprueba la edición de borradores restaurados, la papelera, las capas GeoJSON y la recuperación de una instalación offline interrumpida. Las pruebas requieren un servidor local en el puerto 8767, `playwright-core` y Chrome o un navegador Chromium indicado con `ESTRATO_BROWSER`. La app en sí no depende de Playwright.
 
+Los cálculos estructurales y de coordenadas de [`estructural.js`](./estructural.js) tienen pruebas unitarias sin dependencias, contrastadas con valores de referencia de NumPy y PROJ:
+
+```sh
+node --test tests/estructural.test.cjs
+```
+
+[`tests/webkit/estrato-webkit.e2e.cjs`](./tests/webkit/estrato-webkit.e2e.cjs) ejecuta el recorrido en WebKit real (el motor de Safari) mediante WebKitWebDriver, sin Playwright: formulario, regla de la mano derecha, UTM, red de Schmidt, informe, paquete QGIS (convertido a GeoPackage con GDAL si `ogr2ogr` está instalado), 520 estaciones con fotos, respaldo y restauración en un origen limpio con comparación SHA-256 de fotos, archivos corruptos, migración v1, modo ArrayBuffer de WebKit, campaña compartida con Drive simulado, recarga sin servidor, pantallas de 320 a 1280 px y GPS sin respuesta o denegado. En Linux:
+
+```sh
+sudo apt install webkit2gtk-driver xvfb
+xvfb-run -a WebKitWebDriver --port=4444 --host=127.0.0.1 &
+node tests/webkit/estrato-webkit.e2e.cjs
+```
+
+También puedes ejecutar los mismos 15 escenarios con Playwright. Define `ESTRATO_ENGINE` como `webkit` o `chromium` y ejecuta `node tests/webkit/estrato-webkit.e2e.cjs`. El recorrido inicia sus propios servidores en los puertos 8767 a 8769. Mantén esos puertos libres. Las capturas y resultados quedan en `test-results/`, separados por motor.
+
+Para repetir los casos de privacidad, GPS, UTM, orientación y recuperación de caché, sirve la app en el puerto 8767 y ejecuta `node tests/regresiones-1131.e2e.cjs` con el mismo motor. Todas las pruebas usan datos sintéticos en perfiles aislados.
+
 ## Actualizar la app
 
-Con conexión, abre **Exportar → Buscar actualización → Aplicar actualización**. Guarda primero los cambios del formulario y espera **«Lista para usar offline»** antes de desconectarte. El caché actual es **v1.12.1**; actualizar la interfaz conserva los registros de IndexedDB. Mantén un respaldo JSON externo.
+Con conexión, abre **Exportar → Buscar actualización → Aplicar actualización**. Guarda primero los cambios del formulario y espera **«Lista para usar offline»** antes de desconectarte. La versión de la caché es **v1.13.1**. Si aparece «Caché incompleta», vuelve a conectar el teléfono y abre de nuevo la app para que intente recuperar los archivos. La reparación conserva los registros de IndexedDB. Mantén un respaldo JSON externo.
 
 ## Publicación y archivos vigentes
 
 GitHub Pages publica la rama `main` desde la raíz del repositorio, con HTTPS. Entre los archivos de la app están `index.html`, `interface.css`, `manifest.webmanifest`, `sw.js`, los iconos de 192/512 px, `estrato-banner-v2.png` y `estrato-logo-v2.png`. El sufijo `v2` de las imágenes identifica los recursos vigentes y sigue referenciado por la app.
 
 Se conservan las pruebas y la documentación actuales; las copias de versiones anteriores, perfiles de navegador, capturas y resultados temporales quedan fuera de la entrega. El historial de Git permite consultar cambios anteriores sin duplicar archivos en la versión publicada.
+
+El 15 de diciembre de 2026, la versión 1.13.1 superó 11 pruebas unitarias y 15 escenarios en cada motor de Playwright (Chromium y WebKit). Se restauraron 524 estaciones con 1044 mediciones y 55 fotos, y en otra prueba se restauró un respaldo de 147,19 MiB. El paquete de prueba se abrió en QGIS 3.44.16 y 4.4.0. Drive se simuló. La prueba con sensores en teléfonos físicos sigue pendiente. Consulta [CHANGELOG.md](./CHANGELOG.md).
 
 Verificación del 23 de octubre de 2026: el recorrido automatizado pasó carga, validación, varias mediciones con evidencia fotográfica, edición, CSV, GeoJSON, ZIP, informe, respaldo/restauración, persistencia, recarga offline y ancho móvil. Estas pruebas usan datos sintéticos en perfiles aislados.
 
